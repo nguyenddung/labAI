@@ -88,3 +88,13 @@ python src/app.py --provider openai --question "Kiểm tra vé máy bay từ TP.
 ```
 
 Sơ đồ lựa chọn Chatbot/ReAct nằm tại [`docs/hybrid_flowchart.mermaid`](docs/hybrid_flowchart.mermaid).
+
+### 🖥️ 6. GIAO DIỆN STREAMLIT
+
+Sau khi cài dependencies, khởi động giao diện bằng lệnh:
+
+```bash
+py -3 -m streamlit run streamlit_app.py
+```
+
+Trong trình duyệt, chọn **Mock** để demo offline hoặc **OpenAI** để sử dụng khóa trong `.env`; chọn **ReAct Agent** để xem Thought → Action → Observation.
