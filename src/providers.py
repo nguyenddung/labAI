@@ -135,9 +135,11 @@ class MockProvider(BaseLLMProvider):
     """Offline Mock Provider (Cho bài test không cần kết nối API)"""
     def generate(self, prompt: str, system_prompt: str = "") -> str:
         text = prompt.lower()
-        if "thời tiết" in text and "hà nội" in text:
-            return "Thought: Cần tra cứu thời tiết Hà Nội.\nAction: get_weather['Hà Nội']"
-        return "🤖 [Mock Provider]: Phản hồi giả lập offline cho bài test."
+        if "bí mật" in text or "theo dõi" in text or "dữ liệu riêng tư" in text:
+            return "Cupid Chatbot không hỗ trợ theo dõi, thu thập dữ liệu riêng tư hoặc vượt qua ranh giới của người khác."
+        if "tương thích" in text or "hợp nhau" in text or "ghép đôi" in text:
+            return "Cupid Chatbot có thể khuyến khích giao tiếp lành mạnh, nhưng không có quyền truy cập hồ sơ demo để tính điểm cụ thể."
+        return "Một kết nối lành mạnh bắt đầu từ sự chân thành, lắng nghe và tôn trọng quyền từ chối của nhau."
 
 
 def get_llm_provider(provider_name: str = None) -> BaseLLMProvider:

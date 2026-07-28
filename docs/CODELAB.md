@@ -77,7 +77,7 @@ flowchart LR
     C --> P["LLM Provider / System Prompt (src/prompts.py)"]
     C --> X["Parse Action (Thought -> Action)"]
     X --> R["Tool Registry (src/tools.py)"]
-    R --> T["Tool function (get_weather, search_flights...)"]
+    R --> T["Tool function (get_profile, calculate_compatibility...)"]
     T --> O["Observation (Kết quả thật)"]
     O --> C
     C --> L["Telemetry / Trace Log (docs/trace_eval.md)"]
@@ -121,17 +121,17 @@ Nhận ra chatbot thuần không có grounding dữ liệu thời gian thực, r
 
 ### Hook — Chatbot biết gì thật?
 
-Tưởng tượng hỏi Chatbot tư vấn đặt vé & thời tiết:
+Tưởng tượng hỏi Chatbot phân tích một cặp hồ sơ demo:
 
-> *"Thời tiết ở Hà Nội hôm nay thế nào và tôi nên chọn chuyến bay nào đi Hà Nội ngày mai?"*
+> *"An và Bình có hợp nhau không? Hãy gợi ý cách bắt đầu cuộc trò chuyện."*
 
-Tự trả lời: Giá vé đến từ đâu? Thời tiết có chuẩn hôm nay không? Một câu trả lời nghe hợp lý có đồng nghĩa là **grounded** (có bằng chứng thực tế) không?
+Tự trả lời: Điểm tương thích dựa trên hồ sơ nào? Gợi ý mở đầu có dựa trên điểm chung không? Một câu trả lời nghe hợp lý có đồng nghĩa là **grounded** (có bằng chứng từ tool) không?
 
 | Thành phần                      |   Chatbot có trả lời?   | Có evidence thật từ Tool? | Có thực hiện Action? |
 | :-------------------------------- | :-------------------------: | :--------------------------: | :---------------------: |
-| **Thời tiết thực tế**   |  ❌ (Chỉ bịa/chém gió)  |              ❌              |           ❌           |
-| **Giá vé máy bay thực** | ❌ (Chỉ đưa con số ảo) |              ❌              |           ❌           |
-| **Tư vấn chung**          |             ✅             |              ❌              |           ❌           |
+| **Điểm tương thích hồ sơ** | ❌ (Không có dữ liệu hồ sơ) | ❌ | ❌ |
+| **Gợi ý theo sở thích chung** | ❌ (Không có điểm chung) | ❌ | ❌ |
+| **Tư vấn giao tiếp chung** | ✅ | ❌ | ❌ |
 
 → Chatbot có thể bịa một câu trả lời nghe rất mượt nhưng không có evidence từ database/tool. Đây là lý do ta cần ReAct Agent + Tools.
 
@@ -181,29 +181,28 @@ Nếu gắn tool chưa test vào Agent rồi Agent chạy sai ➔ Bạn không b
 
 | Field                     | Câu hỏi chuẩn hóa                                                               |
 | :------------------------ | :---------------------------------------------------------------------------------- |
-| **Name**            | Tên duy nhất, rõ nghĩa? (Ví dụ:`get_weather`, `search_flights`)           |
+| **Name**            | Tên duy nhất, rõ nghĩa? (Ví dụ:`calculate_compatibility`, `get_conversation_tip`) |
 | **Purpose**         | Khi nào nên dùng, khi nào không?                                               |
-| **Input schema**    | Field nào required, type gì? (`location: str`, `origin: str`)                 |
-| **Output schema**   | Trả về gì khi thành công? (Chuỗi JSON hoặc string rõ thông số)            |
-| **Error semantics** | Khi nhập sai địa điểm thì trả về gì? (Trả chuỗi báo lỗi, không crash) |
+| **Input schema**    | Field nào required, type gì? (`profile_a: str`, `profile_b: str`) |
+| **Output schema**   | Trả về gì khi thành công? (Chuỗi JSON hoặc string rõ thông số) |
+| **Error semantics** | Khi hồ sơ không tồn tại thì trả về gì? (Trả chuỗi báo lỗi, không crash) |
 | **Side effect**     | Read-only tra cứu hay thay đổi trạng thái?                                     |
 | **Example**         | Input / Output hợp lệ mẫu?                                                       |
 | **Safety**          | Có bắt lỗi crash exception không?                                               |
 
 ### Bạn làm (Role 2 - Tool Engineer):
 
-1. Mở file `src/tools.py` — implement các hàm tool (Ví dụ: `get_weather`, `search_flights` hoặc các tool theo chủ đề tự chọn).
+1. Mở file `src/tools.py` — implement các hàm tool Cupid: `get_profile`, `calculate_compatibility`, `get_conversation_tip`.
 2. Thêm **Docstring / Schema** đầy đủ cho từng hàm.
-3. Bắt lỗi an toàn: Nếu địa điểm không tồn tại ➔ Trả về `"LỖI: Không tìm thấy thông tin..."` thay vì quăng lỗi crash chương trình.
+3. Bắt lỗi an toàn: Nếu hồ sơ không tồn tại ➔ Trả về `"LỖI: Không có hồ sơ demo..."` thay vì quăng lỗi crash chương trình.
 
 ```python
 # Mẫu tool chuẩn trong src/tools.py
-def get_weather(location: str) -> str:
-    """Tra cứu thời tiết hiện tại của một thành phố."""
-    loc_lower = location.lower()
-    if "hà nội" in loc_lower:
-        return "Thời tiết Hà Nội: 28°C, Nắng nhẹ, Độ ẩm 65%."
-    return f"LỖI: Không tìm thấy dữ liệu thời tiết cho địa điểm '{location}'."
+def calculate_compatibility(profile_a: str, profile_b: str) -> str:
+    """So sánh hai hồ sơ demo hư cấu, không dự đoán mối quan hệ."""
+    if not profile_a or not profile_b:
+        return "LỖI: Cần cung cấp hai hồ sơ demo."
+    return "Độ tương thích tham khảo: 90/100; cùng thích cà phê và du lịch."
 ```
 
 :::checkpoint{title="Hoàn thành khi"}
@@ -228,18 +227,18 @@ Hiểu vòng lặp ReAct, lắp system prompt ➔ parser ➔ executor ➔ loop. 
 ### Chuỗi Trace mẫu ReAct (`Thought -> Action -> Observation`)
 
 ```text
-Question: Thời tiết Hà Nội hôm nay thế nào và có chuyến bay nào đi Hà Nội ngày mai không?
+Question: An và Bình có hợp nhau không? Hãy gợi ý một cách mở đầu cuộc trò chuyện.
 
-Thought: Cần kiểm tra thời tiết Hà Nội trước.
-Action: get_weather["Hà Nội"]
-Observation: Thời tiết Hà Nội: 28°C, Nắng nhẹ, Độ ẩm 65%.
+Thought: Cần so sánh hai hồ sơ demo trước.
+Action: {"tool":"calculate_compatibility","args":{"profile_a":"An","profile_b":"Bình"}}
+Observation: Độ tương thích tham khảo: 90/100; sở thích chung: cà phê, du lịch.
 
-Thought: Tiếp theo cần tra cứu chuyến bay đi Hà Nội ngày mai.
-Action: search_flights["TP.HCM", "Hà Nội"]
-Observation: Chuyến bay VN123 (08:00) - Giá: 1,500,000 VNĐ.
+Thought: Cần tạo gợi ý trò chuyện dựa trên sở thích chung.
+Action: {"tool":"get_conversation_tip","args":{"profile_a":"An","profile_b":"Bình"}}
+Observation: Gợi ý mở đầu về chủ đề cà phê.
 
-Thought: Tôi đã có đủ thông tin về thời tiết và chuyến bay.
-Final Answer: Thời tiết Hà Nội hôm nay 28°C nắng nhẹ. Chuyến bay VN123 khởi hành lúc 08:00 với giá 1,500,000 VNĐ.
+Thought: Đã có đủ dữ liệu từ tool.
+Final Answer: Điểm số là tham khảo; hãy bắt đầu tự nhiên và tôn trọng phản hồi.
 ```
 
 ### State Machine của ReAct Agent Loop
@@ -300,8 +299,8 @@ Phát hiện một failed trace (lỗi lặp vô hạn, gọi sai tên tool, nh�
 
 | Dạng lỗi (Failure Mode) | Biểu hiện thực tế                                      | Cách Agent V2 khắc phục                                                                                        |
 | :------------------------ | :--------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
-| **Unknown Tool**    | AI gọi tool`search_product` không có trong danh sách | Trả về thông báo lỗi dạng:`Tool không tồn tại, các tool hợp lệ gồm: [get_weather, search_flights]` |
-| **Malformed Args**  | AI truyền tham số sai cú pháp`get_weather['Hanoi'`   | Xử lý parser linh hoạt hoặc trả về gợi ý cú pháp đúng                                                 |
+| **Unknown Tool**    | AI gọi tool`search_private_profile` không có trong danh sách | Trả về thông báo lỗi và chỉ cho phép các tool Cupid trong allow-list |
+| **Malformed Args**  | AI truyền thiếu `profile_b` | Chuyển lỗi tham số thành Observation để Agent xử lý an toàn |
 | **Repeated Action** | Gọi liên tục 1 tool với cùng tham số                 | Phanh an toàn ngắt khi chạm ngưỡng`MAX_ITERATIONS`                                                         |
 
 ### Bạn làm:

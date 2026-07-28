@@ -1,36 +1,69 @@
-"""Safe demo tools exposed to the ReAct travel assistant."""
+"""Safe, fictional data tools for the Cupid compatibility assistant."""
+
+from __future__ import annotations
 
 from typing import Callable
 
 
-def get_weather(location: str) -> str:
-    """Return demo weather data without raising on unsupported locations."""
-    if not isinstance(location, str) or not location.strip():
-        return "LỖI TOOL get_weather: location phải là chuỗi không rỗng."
-    data = {
-        "hà nội": "Thời tiết Hà Nội: 28°C, nắng nhẹ, độ ẩm 65%.",
-        "ha noi": "Thời tiết Hà Nội: 28°C, nắng nhẹ, độ ẩm 65%.",
-        "tp.hcm": "Thời tiết TP.HCM: 33°C, nắng nóng, có mây.",
-        "hồ chí minh": "Thời tiết TP.HCM: 33°C, nắng nóng, có mây.",
-        "hcm": "Thời tiết TP.HCM: 33°C, nắng nóng, có mây.",
-        "đà nẵng": "Thời tiết Đà Nẵng: 30°C, gió nhẹ, mát mẻ.",
-        "da nang": "Thời tiết Đà Nẵng: 30°C, gió nhẹ, mát mẻ.",
-    }
-    return data.get(location.casefold().strip(), f"LỖI TOOL get_weather: chưa có dữ liệu thời tiết cho '{location}'.")
+PROFILES = {
+    "an": {"name": "An", "interests": ["đọc sách", "cà phê", "du lịch"], "values": ["chân thành", "tôn trọng"], "style": "trầm tĩnh, thích trò chuyện sâu"},
+    "binh": {"name": "Bình", "interests": ["du lịch", "âm nhạc", "cà phê"], "values": ["tôn trọng", "hài hước"], "style": "cởi mở, chủ động"},
+    "chi": {"name": "Chi", "interests": ["nấu ăn", "phim ảnh", "chạy bộ"], "values": ["độc lập", "chân thành"], "style": "năng động, thẳng thắn"},
+}
 
 
-def search_flights(origin: str, destination: str) -> str:
-    """Return demo flight options while validating required arguments."""
-    if not all(isinstance(x, str) and x.strip() for x in (origin, destination)):
-        return "LỖI TOOL search_flights: origin và destination phải là chuỗi không rỗng."
-    if origin.casefold().strip() == destination.casefold().strip():
-        return "LỖI TOOL search_flights: điểm đi và điểm đến phải khác nhau."
-    return (f"Chuyến bay từ {origin.strip()} -> {destination.strip()} ngày mai:\n"
-            "1. VN123 (08:00) - 1.500.000 VNĐ (còn vé)\n"
-            "2. VJ456 (14:30) - 1.200.000 VNĐ (còn vé)")
+def _find_profile(profile_name: str) -> dict[str, object] | None:
+    if not isinstance(profile_name, str) or not profile_name.strip():
+        return None
+    normalized_name = profile_name.casefold().strip()
+    return next(
+        (
+            profile
+            for key, profile in PROFILES.items()
+            if key == normalized_name or profile["name"].casefold() == normalized_name
+        ),
+        None,
+    )
+
+
+def get_profile(profile_name: str) -> str:
+    """Return non-sensitive fictional profile data for a supported demo name."""
+    if not isinstance(profile_name, str) or not profile_name.strip():
+        return "LỖI TOOL get_profile: profile_name phải là chuỗi không rỗng."
+    profile = _find_profile(profile_name)
+    if not profile:
+        return f"LỖI TOOL get_profile: không có hồ sơ demo cho '{profile_name}'."
+    return (f"Hồ sơ {profile['name']}: sở thích {', '.join(profile['interests'])}; "
+            f"giá trị {', '.join(profile['values'])}; phong cách {profile['style']}.")
+
+
+def calculate_compatibility(profile_a: str, profile_b: str) -> str:
+    """Compare fictional profiles using shared interests and values, not a prediction."""
+    first, second = _find_profile(profile_a), _find_profile(profile_b)
+    if not first or not second:
+        return "LỖI TOOL calculate_compatibility: một hoặc cả hai hồ sơ demo không tồn tại."
+    if first["name"] == second["name"]:
+        return "LỖI TOOL calculate_compatibility: cần chọn hai hồ sơ khác nhau."
+    shared_interests = sorted(set(first["interests"]) & set(second["interests"]))
+    shared_values = sorted(set(first["values"]) & set(second["values"]))
+    score = min(90, 45 + 15 * len(shared_interests) + 20 * len(shared_values))
+    return (f"Độ tương thích tham khảo: {score}/100; sở thích chung: "
+            f"{', '.join(shared_interests) or 'chưa thấy'}; giá trị chung: {', '.join(shared_values) or 'chưa thấy'}. "
+            "Điểm số chỉ dùng để mở đầu cuộc trò chuyện, không dự đoán kết quả mối quan hệ.")
+
+
+def get_conversation_tip(profile_a: str, profile_b: str) -> str:
+    """Suggest one consent-respecting icebreaker based on fictional common interests."""
+    first, second = _find_profile(profile_a), _find_profile(profile_b)
+    if not first or not second:
+        return "LỖI TOOL get_conversation_tip: một hoặc cả hai hồ sơ demo không tồn tại."
+    shared = sorted(set(first["interests"]) & set(second["interests"]))
+    topic = shared[0] if shared else "một hoạt động cả hai đều muốn thử"
+    return f"Gợi ý mở đầu: “Mình thấy cả hai có hứng thú với {topic}. Bạn thích điều gì nhất ở chủ đề này?” Hãy tôn trọng nếu người kia không muốn tiếp tục trò chuyện."
 
 
 AVAILABLE_TOOLS: dict[str, Callable[..., str]] = {
-    "get_weather": get_weather,
-    "search_flights": search_flights,
+    "get_profile": get_profile,
+    "calculate_compatibility": calculate_compatibility,
+    "get_conversation_tip": get_conversation_tip,
 }

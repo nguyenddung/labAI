@@ -16,17 +16,17 @@ class AutonomousGoalAgent:
             print(f"\n--- Vòng lặp tự chủ Planning & Action (Step {step}/{self.max_steps}) ---")
             
             if step == 1:
-                plan = "Bước 1: Tra cứu lịch rảnh và thời tiết điểm đến"
-                action = "Call Tool: get_weather('Hà Nội')"
-                result = "Hà Nội 28°C, nắng nhẹ."
+                plan = "Bước 1: Kiểm tra hai hồ sơ demo có hợp lệ và khác nhau"
+                action = "Call Tool: get_profile('An'), get_profile('Bình')"
+                result = "Đã xác nhận hai hồ sơ demo hư cấu."
             elif step == 2:
-                plan = "Bước 2: Tìm chuyến bay phù hợp với ngân sách"
-                action = "Call Tool: search_flights('TP.HCM', 'Hà Nội')"
-                result = "Chuyến bay VN123 giá 1.500.000 VNĐ."
+                plan = "Bước 2: So sánh sở thích và giá trị chung"
+                action = "Call Tool: calculate_compatibility('An', 'Bình')"
+                result = "Điểm tham khảo 90/100, có sở thích và giá trị chung."
             elif step == 3:
-                plan = "Bước 3: Tổng hợp lập lịch trình 3 ngày 2 đêm"
-                action = "Generate Itinerary"
-                result = "Lịch trình hoàn tất: Khách sạn + Quán cafe sống ảo."
+                plan = "Bước 3: Đề xuất cách mở đầu tôn trọng đồng thuận"
+                action = "Call Tool: get_conversation_tip('An', 'Bình')"
+                result = "Đề xuất một câu hỏi mở về sở thích chung."
             else:
                 print("🎯 [Goal Evaluation]: Mục tiêu đã hoàn thành 100%!")
                 break
@@ -37,5 +37,5 @@ class AutonomousGoalAgent:
             print(f"💾 [Memory Saved]: Logged step {step} to memory.")
 
 if __name__ == "__main__":
-    agent = AutonomousGoalAgent("Lên kế hoạch du lịch Hà Nội 3 ngày 2 đêm")
+    agent = AutonomousGoalAgent("Phân tích tương thích tham khảo cho An và Bình")
     agent.execute()

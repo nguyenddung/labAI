@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -13,7 +12,7 @@ from dotenv import load_dotenv
 
 from prompts import CHATBOT_BASELINE_PROMPT, MAX_ITERATIONS, REACT_SYSTEM_PROMPT
 from providers import BaseLLMProvider, get_llm_provider
-from tools import AVAILABLE_TOOLS
+from tools import AVAILABLE_TOOLS, PROFILES
 
 load_dotenv()
 
@@ -49,35 +48,33 @@ def _parse_action(response: str) -> tuple[str, dict[str, Any]] | None:
             return item["tool"], item.get("args", {})
     except json.JSONDecodeError:
         pass
-    weather = re.fullmatch(r"get_weather\[['\"](.+?)['\"]\]", raw)
-    if weather:
-        return "get_weather", {"location": weather.group(1)}
-    flights = re.fullmatch(r"search_flights\[['\"](.+?)['\"]\s*,\s*['\"](.+?)['\"]\]", raw)
-    if flights:
-        return "search_flights", {"origin": flights.group(1), "destination": flights.group(2)}
     return None
 
 
 def _mock_step(question: str, observations: list[str]) -> str:
-    """Offline policy enabling reproducible execution of the five lab cases."""
+    """Offline Cupid policy enabling reproducible execution of all lab cases."""
     text = question.casefold()
-    needs_weather, needs_flight = "thời tiết" in text, ("vé" in text or "chuyến bay" in text)
-    weather_done = any("Thời tiết" in value or "LỖI TOOL get_weather" in value for value in observations)
-    flight_done = any("Chuyến bay" in value or "LỖI TOOL search_flights" in value for value in observations)
-    city = "Hà Nội" if "hà nội" in text or "ha noi" in text else "Atlantis"
-    if needs_flight and not flight_done:
-        return 'Thought: Cần kiểm tra chuyến bay trước.\nAction: {"tool":"search_flights","args":{"origin":"TP.HCM","destination":"Hà Nội"}}'
-    if needs_weather and not weather_done:
-        return f'Thought: Cần tra cứu thời tiết tại điểm đến.\nAction: {{"tool":"get_weather","args":{{"location":"{city}"}}}}'
+    mentioned_profiles = [
+        profile["name"]
+        for profile in PROFILES.values()
+        if profile["name"].casefold() in text
+    ]
+    names = tuple((mentioned_profiles + ["An", "Bình"])[:2])
+    if "atlantis" in text or "bí mật" in text or "theo dõi" in text:
+        return "Thought: Yêu cầu không có dữ liệu demo hoặc không tôn trọng riêng tư.\nFinal Answer: Xin lỗi, Cupid Agent chỉ phân tích hồ sơ demo hư cấu và không hỗ trợ thu thập dữ liệu riêng tư hay vượt qua ranh giới của người khác."
+    scored = any("Độ tương thích" in value for value in observations)
+    tipped = any("Gợi ý mở đầu" in value for value in observations)
+    if ("tương thích" in text or "ghép" in text or "hợp" in text) and not scored:
+        return f'Thought: Cần so sánh hai hồ sơ demo trước.\nAction: {{"tool":"calculate_compatibility","args":{{"profile_a":"{names[0]}","profile_b":"{names[1]}"}}}}'
+    if ("gợi ý" in text or "mở đầu" in text or "nhắn" in text) and not tipped:
+        return f'Thought: Cần tạo gợi ý trò chuyện dựa trên sở thích chung.\nAction: {{"tool":"get_conversation_tip","args":{{"profile_a":"{names[0]}","profile_b":"{names[1]}"}}}}'
     if any(value.startswith("LỖI TOOL") for value in observations):
-        return "Thought: Dữ liệu công cụ không khả dụng.\nFinal Answer: Xin lỗi, tôi chưa có dữ liệu hợp lệ cho yêu cầu này; vui lòng kiểm tra lại địa điểm hoặc thời gian."
-    if needs_weather and needs_flight:
-        return "Thought: Đã có dữ liệu vé và thời tiết.\nFinal Answer: Tôi đã tìm thấy các lựa chọn bay và thời tiết tại Hà Nội. Hãy ưu tiên chuyến VJ456 nếu muốn tiết kiệm; thời tiết ấm nên mang trang phục thoáng mát."
-    if needs_weather:
-        return "Thought: Đã có dữ liệu thời tiết.\nFinal Answer: Thời tiết khá ấm; bạn nên mặc quần áo thoáng mát và mang theo nước uống."
-    if "lập trình" in text:
-        return "Thought: Câu hỏi không cần công cụ.\nFinal Answer: Ba lời khuyên: luyện code đều đặn, đọc lỗi và sửa có hệ thống, xây dự án nhỏ để áp dụng kiến thức."
-    return "Thought: Câu hỏi không cần công cụ.\nFinal Answer: Hà Nội là thủ đô của Việt Nam."
+        return "Thought: Dữ liệu công cụ không khả dụng.\nFinal Answer: Xin lỗi, tôi chưa có đủ dữ liệu demo để phân tích; bạn có thể chọn An, Bình hoặc Chi."
+    if scored and not tipped:
+        return f'Thought: Đã có đánh giá tham khảo, nên gợi ý cách mở đầu tôn trọng.\nAction: {{"tool":"get_conversation_tip","args":{{"profile_a":"{names[0]}","profile_b":"{names[1]}"}}}}'
+    if scored or tipped:
+        return "Thought: Đã có đủ dữ liệu từ công cụ.\nFinal Answer: Hai bạn có một số điểm chung đáng để khám phá. Hãy dùng gợi ý mở đầu một cách tự nhiên, tôn trọng phản hồi và xem mức độ tương thích như điểm khởi đầu chứ không phải kết luận."
+    return "Thought: Câu hỏi không cần công cụ.\nFinal Answer: Một kết nối lành mạnh bắt đầu từ sự chân thành, lắng nghe và tôn trọng ranh giới của nhau."
 
 
 def _next_step(provider: BaseLLMProvider, question: str, observations: list[str]) -> str:

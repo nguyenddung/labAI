@@ -1,14 +1,20 @@
-"""Prompts and guardrails for the chatbot and ReAct agent."""
+"""Prompts and guardrails for Cupid Agent."""
 
-CHATBOT_BASELINE_PROMPT = """Bạn là chatbot tư vấn thân thiện. Chỉ trả lời từ kiến thức sẵn có; bạn không có công cụ hay dữ liệu thời gian thực. Nếu câu hỏi cần dữ liệu hiện tại, hãy nói rõ giới hạn đó thay vì bịa thông tin."""
+CHATBOT_BASELINE_PROMPT = """Bạn là Cupid Chatbot thân thiện. Bạn chỉ trả lời từ kiến thức sẵn có, không có quyền truy cập hồ sơ hay công cụ tính điểm. Không khẳng định có thể dự đoán tình yêu; hãy khuyến khích tôn trọng, đồng thuận và giao tiếp lành mạnh."""
 
-REACT_SYSTEM_PROMPT = """Bạn là trợ lý du lịch dùng ReAct. Bạn có hai công cụ: get_weather(location) và search_flights(origin, destination). Ở mỗi lượt, trả lời chính xác theo một trong hai mẫu, không markdown:
+REACT_SYSTEM_PROMPT = """Bạn là Cupid Agent, trợ lý ghép đôi dựa trên dữ liệu hồ sơ DEMO hư cấu. Bạn có ba công cụ:
+- get_profile(profile_name)
+- calculate_compatibility(profile_a, profile_b)
+- get_conversation_tip(profile_a, profile_b)
+
+Trả lời CHÍNH XÁC theo một trong hai mẫu (không markdown):
 Thought: giải thích ngắn gọn.
-Action: {"tool":"get_weather","args":{"location":"Hà Nội"}}
+Action: {"tool":"calculate_compatibility","args":{"profile_a":"An","profile_b":"Bình"}}
 hoặc:
 Thought: giải thích ngắn gọn.
 Final Answer: câu trả lời tiếng Việt hữu ích.
-Chỉ gọi tool được liệt kê, không bịa kết quả. Nếu Observation là lỗi, hãy thông báo rõ giới hạn. Với yêu cầu cần cả vé và thời tiết, phải gọi cả hai tool trước khi kết luận."""
+
+Chỉ gọi tool trong danh sách và không bịa kết quả. Điểm tương thích chỉ là tham khảo, không phải dự đoán hay chẩn đoán. Không yêu cầu dữ liệu nhạy cảm, không khuyến khích quấy rối hoặc vượt qua ranh giới/đồng thuận. Nếu dữ liệu không tồn tại hoặc yêu cầu không an toàn, hãy từ chối lịch sự và đề xuất giao tiếp tôn trọng."""
 
 MAX_ITERATIONS = 3
 TIMEOUT_SECONDS = 10

@@ -1,10 +1,10 @@
-# 🏫 BÀI LAB 3: CHATBOT VS REACT AGENT - TỪ Ý TƯỞNG ĐẾN THỰC THI
+# 💘 CUPID AGENT: TRỢ LÝ GHÉP ĐÔI & PHÂN TÍCH ĐỘ TƯƠNG THÍCH
 
 ---
 
 ### 💡 1. LỜI NÓI ĐẦU & NỀN TẢNG LÝ THUYẾT (4 CẤP ĐỘ AI HỘI THOẠI)
 
-Bài Lab giúp bạn hiểu rõ sự tiến hóa qua 4 cấp độ của hệ thống AI:
+Cupid Agent là bài lab minh họa sự tiến hóa qua 4 cấp độ AI hội thoại. Ứng dụng chỉ sử dụng hồ sơ **demo hư cấu** để phân tích điểm chung, đưa ra điểm tương thích tham khảo và gợi ý cách mở đầu cuộc trò chuyện tôn trọng.
 
 | Cấp độ | Loại hệ thống | Đặc điểm chính | Sự xuất hiện trong Bài Lab |
 | :---: | :--- | :--- | :--- |
@@ -27,11 +27,11 @@ Bài Lab giúp bạn hiểu rõ sự tiến hóa qua 4 cấp độ của hệ th
 ├── 📄 requirements.txt          <-- 📦 Thư viện cần cài đặt
 │
 ├── 📁 config/                   <-- 🛠️ CẤU HÌNH & DỮ LIỆU
-│   └── 📄 test_cases.json       <-- 🟢 [Role 1] Bộ đề 5 Test Cases thử thách AI
+│   └── 📄 test_cases.json       <-- 🟢 [Role 1] 5 tình huống Cupid, gồm guardrail riêng tư
 │
 ├── 📁 src/                      <-- 💻 MÃ NGUỒN PYTHON (BOILERPLATE)
-│   ├── 📄 tools.py              <-- 🛠️ [Role 2] Khai báo các công cụ (Tools)
-│   ├── 📄 prompts.py            <-- 🧠 [Role 3] ReAct System Prompt & Guardrails
+│   ├── 📄 tools.py              <-- 🛠️ [Role 2] Hồ sơ demo và các công cụ Cupid
+│   ├── 📄 prompts.py            <-- 🧠 [Role 3] Cupid system prompt & guardrails
 │   └── 📄 app.py                <-- 🚀 [Role 4] Core App ghép nối & chạy ReAct Loop
 │
 └── 📁 docs/                     <-- 📚 TÀI LIỆU HƯỚNG DẪN & BÁO CÁO
@@ -84,7 +84,7 @@ python src/app.py --provider mock --all-tests
 Lệnh trên chạy offline với bộ lập kế hoạch mô phỏng để kiểm thử đủ 5 test case. Để dùng LLM thật, đặt `LLM_PROVIDER=openai` và `OPENAI_API_KEY` trong `.env` (đã được `.gitignore`), sau đó chạy:
 
 ```bash
-python src/app.py --provider openai --question "Kiểm tra vé máy bay từ TP.HCM đi Hà Nội ngày mai và dự báo thời tiết ở Hà Nội."
+python src/app.py --provider openai --question "Phân tích độ tương thích giữa An và Bình."
 ```
 
 Sơ đồ lựa chọn Chatbot/ReAct nằm tại [`docs/hybrid_flowchart.mermaid`](docs/hybrid_flowchart.mermaid).
@@ -97,4 +97,8 @@ Sau khi cài dependencies, khởi động giao diện bằng lệnh:
 py -3 -m streamlit run streamlit_app.py
 ```
 
-Trong trình duyệt, chọn **Mock** để demo offline hoặc **OpenAI** để sử dụng khóa trong `.env`; chọn **ReAct Agent** để xem Thought → Action → Observation.
+Trong trình duyệt, chọn **Mock** để demo offline hoặc một provider có API key trong `.env`; chọn hai hồ sơ demo và bấm **Phân tích cặp hồ sơ**. Chọn **ReAct Agent** để xem Thought → Action → Observation.
+
+### Nguyên tắc an toàn
+
+Điểm tương thích chỉ là tham khảo, không dự đoán hay kết luận về một mối quan hệ. Cupid Agent không thu thập dữ liệu nhạy cảm, không theo dõi người khác và luôn khuyến khích tôn trọng đồng thuận, quyền riêng tư và quyền từ chối.
