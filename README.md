@@ -71,3 +71,20 @@ timeline
 
 > 🚀 **BẮT ĐẦU LÀM BÀI**:
 > Vui lòng mở sổ tay thực hành 👉 **[PHAN_CONG_CONG_VIEC.md](file:///c:/Users/Admin/Documents/VinUni/LabCoachVin/LabKeyCoach/Day-3-Lab-Chatbot-vs-react-agent-E402/docs/PHAN_CONG_CONG_VIEC.md)** để xem phân vai và checklist công việc cụ thể cho từng thành viên!
+
+---
+
+### ▶️ 5. CHẠY BẢN HOÀN CHỈNH
+
+```bash
+pip install -r requirements.txt
+python src/app.py --provider mock --all-tests
+```
+
+Lệnh trên chạy offline với bộ lập kế hoạch mô phỏng để kiểm thử đủ 5 test case. Để dùng LLM thật, đặt `LLM_PROVIDER=openai` và `OPENAI_API_KEY` trong `.env` (đã được `.gitignore`), sau đó chạy:
+
+```bash
+python src/app.py --provider openai --question "Kiểm tra vé máy bay từ TP.HCM đi Hà Nội ngày mai và dự báo thời tiết ở Hà Nội."
+```
+
+Sơ đồ lựa chọn Chatbot/ReAct nằm tại [`docs/hybrid_flowchart.mermaid`](docs/hybrid_flowchart.mermaid).

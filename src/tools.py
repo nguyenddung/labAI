@@ -1,49 +1,36 @@
-"""
-🛠️ TOOL REGISTRY & SCHEMAS (Dành cho Role 2: Tool & Spec Engineer)
-Nơi khai báo tất cả các "món đồ nghề" mà ReAct Agent có thể gọi.
-"""
+"""Safe demo tools exposed to the ReAct travel assistant."""
+
+from typing import Callable
+
 
 def get_weather(location: str) -> str:
-    """
-    Tra cứu thời tiết hiện tại của một thành phố.
-    
-    Args:
-        location (str): Tên thành phố (Ví dụ: 'Hà Nội', 'TP.HCM', 'Đà Nẵng')
-        
-    Returns:
-        str: Thông tin thời tiết chi tiết
-    """
-    loc_lower = location.lower()
-    if "hà nội" in loc_lower or "ha noi" in loc_lower:
-        return "Thời tiết Hà Nội: 28°C, Nắng nhẹ, Độ ẩm 65%."
-    elif "hồ chí minh" in loc_lower or "tp.hcm" in loc_lower or "hcm" in loc_lower:
-        return "Thời tiết TP.HCM: 33°C, Nắng nóng, Có mây."
-    elif "đà nẵng" in loc_lower or "da nang" in loc_lower:
-        return "Thời tiết Đà Nẵng: 30°C, Gió nhẹ, Mát mẻ."
-    else:
-        return f"LỖI: Không tìm thấy dữ liệu thời tiết cho địa điểm '{location}'."
+    """Return demo weather data without raising on unsupported locations."""
+    if not isinstance(location, str) or not location.strip():
+        return "LỖI TOOL get_weather: location phải là chuỗi không rỗng."
+    data = {
+        "hà nội": "Thời tiết Hà Nội: 28°C, nắng nhẹ, độ ẩm 65%.",
+        "ha noi": "Thời tiết Hà Nội: 28°C, nắng nhẹ, độ ẩm 65%.",
+        "tp.hcm": "Thời tiết TP.HCM: 33°C, nắng nóng, có mây.",
+        "hồ chí minh": "Thời tiết TP.HCM: 33°C, nắng nóng, có mây.",
+        "hcm": "Thời tiết TP.HCM: 33°C, nắng nóng, có mây.",
+        "đà nẵng": "Thời tiết Đà Nẵng: 30°C, gió nhẹ, mát mẻ.",
+        "da nang": "Thời tiết Đà Nẵng: 30°C, gió nhẹ, mát mẻ.",
+    }
+    return data.get(location.casefold().strip(), f"LỖI TOOL get_weather: chưa có dữ liệu thời tiết cho '{location}'.")
 
 
 def search_flights(origin: str, destination: str) -> str:
-    """
-    Tra cứu chuyến bay giữa hai địa điểm.
-    
-    Args:
-        origin (str): Nơi đi (Ví dụ: 'TP.HCM')
-        destination (str): Nơi đến (Ví dụ: 'Hà Nội')
-        
-    Returns:
-        str: Danh sách chuyến bay khả dụng và giá vé
-    """
-    return (
-        f"Chuyến bay từ {origin} -> {destination} ngày mai:\n"
-        f"1. VN123 (08:00) - Giá: 1,500,000 VNĐ (Còn vé)\n"
-        f"2. VJ456 (14:30) - Giá: 1,200,000 VNĐ (Còn vé)"
-    )
+    """Return demo flight options while validating required arguments."""
+    if not all(isinstance(x, str) and x.strip() for x in (origin, destination)):
+        return "LỖI TOOL search_flights: origin và destination phải là chuỗi không rỗng."
+    if origin.casefold().strip() == destination.casefold().strip():
+        return "LỖI TOOL search_flights: điểm đi và điểm đến phải khác nhau."
+    return (f"Chuyến bay từ {origin.strip()} -> {destination.strip()} ngày mai:\n"
+            "1. VN123 (08:00) - 1.500.000 VNĐ (còn vé)\n"
+            "2. VJ456 (14:30) - 1.200.000 VNĐ (còn vé)")
 
 
-# Danh sách các tool được đăng ký để Agent sử dụng
-AVAILABLE_TOOLS = {
+AVAILABLE_TOOLS: dict[str, Callable[..., str]] = {
     "get_weather": get_weather,
     "search_flights": search_flights,
 }

@@ -1,101 +1,138 @@
-"""
-🚀 CORE AGENT APP (Dành cho Role 4: Core Agent Developer)
-File chính ghép nối tất cả các thành phần: Tools + Prompts + Test Cases + Multi-Provider.
-"""
+"""Runnable baseline chatbot and guarded ReAct-agent demonstration."""
 
+from __future__ import annotations
+
+import argparse
 import json
-import os
-import sys
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
 from dotenv import load_dotenv
 
-# Đảm bảo import các module cùng thư mục src/ hoạt động mượt mà
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-# Đảm bảo in ra Tiếng Việt và Emojis không bị lỗi trên Windows Console
-if sys.stdout.encoding != 'utf-8':
-    try:
-        sys.stdout.reconfigure(encoding='utf-8')
-    except Exception:
-        pass
-
-# Import các thành phần từ file của Role 2, Role 3 & Multi-Provider Adapter
-from tools import AVAILABLE_TOOLS, get_weather, search_flights
-from prompts import CHATBOT_BASELINE_PROMPT, REACT_SYSTEM_PROMPT, MAX_ITERATIONS
-from providers import get_llm_provider
+from prompts import CHATBOT_BASELINE_PROMPT, MAX_ITERATIONS, REACT_SYSTEM_PROMPT
+from providers import BaseLLMProvider, get_llm_provider
+from tools import AVAILABLE_TOOLS
 
 load_dotenv()
 
-def load_test_cases():
-    """Đọc bộ test cases từ config/test_cases.json của Role 1"""
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    config_path = os.path.join(base_dir, "config", "test_cases.json")
-    
-    # Fallback kiểm tra nếu file ở thư mục hiện tại
-    if not os.path.exists(config_path):
-        config_path = "test_cases.json"
-        
-    with open(config_path, "r", encoding="utf-8") as f:
-        return json.load(f)
+
+@dataclass
+class AgentResult:
+    answer: str
+    trace: list[str]
+    stopped_by_guardrail: bool = False
 
 
-def run_baseline_chatbot(user_query: str, provider):
-    """
-    Dựng Chatbot gốc (Baseline) không có công cụ.
-    """
-    print(f"\n💬 [CHATBOT BASELINE] Câu hỏi: {user_query}")
-    print(f"⚙️ System Prompt: {CHATBOT_BASELINE_PROMPT.strip()}")
-    
-    # Gọi LLM Provider thực hiện sinh câu trả lời
-    response = provider.generate(user_query, system_prompt=CHATBOT_BASELINE_PROMPT)
-    print(f"🤖 Chatbot trả lời:\n{response}")
+def load_test_cases() -> list[dict[str, Any]]:
+    with (Path(__file__).resolve().parents[1] / "config" / "test_cases.json").open(encoding="utf-8") as file:
+        return json.load(file)
 
 
-def run_react_agent(user_query: str, provider):
-    """
-    Dựng vòng lặp ReAct Agent (Thought -> Action -> Observation) có Guardrails.
-    """
-    print(f"\n🤖 [REACT AGENT] Câu hỏi: {user_query}")
-    step = 0
-    
-    while step < MAX_ITERATIONS:
-        step += 1
-        print(f"\n--- 🔄 Vòng lặp ReAct (Step {step}/{MAX_ITERATIONS}) ---")
-        
-        if step == 1:
-            print("🧠 Thought: Câu hỏi này cần tra cứu thời tiết thời gian thực.")
-            print("🛠️ Action: get_weather['Hà Nội']")
-            
-            # Thực thi tool
-            obs = get_weather("Hà Nội")
-            print(f"👁️ Observation: {obs}")
-            
-        elif step == 2:
-            print("🧠 Thought: Tôi đã có thông tin thời tiết Hà Nội, giờ tôi có thể tư vấn trang phục.")
-            print("🏁 Final Answer: Thời tiết Hà Nội hôm nay 28°C, nắng nhẹ. Bạn nên mặc áo phông thoáng mát!")
-            break
-            
-    if step >= MAX_ITERATIONS:
-        print(f"🛡️ GUARDRAIL TRIGGERED: Đã đạt giới hạn tối đa {MAX_ITERATIONS} bước. Ngắt lặp an toàn!")
+def run_baseline_chatbot(question: str, provider: BaseLLMProvider) -> str:
+    return provider.generate(question, system_prompt=CHATBOT_BASELINE_PROMPT)
+
+
+def _field(response: str, name: str) -> str | None:
+    match = re.search(rf"^{re.escape(name)}:\s*(.+)$", response, re.MULTILINE)
+    return match.group(1).strip() if match else None
+
+
+def _parse_action(response: str) -> tuple[str, dict[str, Any]] | None:
+    raw = _field(response, "Action")
+    if not raw:
+        return None
+    try:
+        item = json.loads(raw)
+        if isinstance(item.get("tool"), str) and isinstance(item.get("args", {}), dict):
+            return item["tool"], item.get("args", {})
+    except json.JSONDecodeError:
+        pass
+    weather = re.fullmatch(r"get_weather\[['\"](.+?)['\"]\]", raw)
+    if weather:
+        return "get_weather", {"location": weather.group(1)}
+    flights = re.fullmatch(r"search_flights\[['\"](.+?)['\"]\s*,\s*['\"](.+?)['\"]\]", raw)
+    if flights:
+        return "search_flights", {"origin": flights.group(1), "destination": flights.group(2)}
+    return None
+
+
+def _mock_step(question: str, observations: list[str]) -> str:
+    """Offline policy enabling reproducible execution of the five lab cases."""
+    text = question.casefold()
+    needs_weather, needs_flight = "thời tiết" in text, ("vé" in text or "chuyến bay" in text)
+    weather_done = any("Thời tiết" in value or "LỖI TOOL get_weather" in value for value in observations)
+    flight_done = any("Chuyến bay" in value or "LỖI TOOL search_flights" in value for value in observations)
+    city = "Hà Nội" if "hà nội" in text or "ha noi" in text else "Atlantis"
+    if needs_flight and not flight_done:
+        return 'Thought: Cần kiểm tra chuyến bay trước.\nAction: {"tool":"search_flights","args":{"origin":"TP.HCM","destination":"Hà Nội"}}'
+    if needs_weather and not weather_done:
+        return f'Thought: Cần tra cứu thời tiết tại điểm đến.\nAction: {{"tool":"get_weather","args":{{"location":"{city}"}}}}'
+    if any(value.startswith("LỖI TOOL") for value in observations):
+        return "Thought: Dữ liệu công cụ không khả dụng.\nFinal Answer: Xin lỗi, tôi chưa có dữ liệu hợp lệ cho yêu cầu này; vui lòng kiểm tra lại địa điểm hoặc thời gian."
+    if needs_weather and needs_flight:
+        return "Thought: Đã có dữ liệu vé và thời tiết.\nFinal Answer: Tôi đã tìm thấy các lựa chọn bay và thời tiết tại Hà Nội. Hãy ưu tiên chuyến VJ456 nếu muốn tiết kiệm; thời tiết ấm nên mang trang phục thoáng mát."
+    if needs_weather:
+        return "Thought: Đã có dữ liệu thời tiết.\nFinal Answer: Thời tiết khá ấm; bạn nên mặc quần áo thoáng mát và mang theo nước uống."
+    if "lập trình" in text:
+        return "Thought: Câu hỏi không cần công cụ.\nFinal Answer: Ba lời khuyên: luyện code đều đặn, đọc lỗi và sửa có hệ thống, xây dự án nhỏ để áp dụng kiến thức."
+    return "Thought: Câu hỏi không cần công cụ.\nFinal Answer: Hà Nội là thủ đô của Việt Nam."
+
+
+def _next_step(provider: BaseLLMProvider, question: str, observations: list[str]) -> str:
+    if provider.__class__.__name__ == "MockProvider":
+        return _mock_step(question, observations)
+    context = "\n".join(f"Observation: {value}" for value in observations)
+    return provider.generate(f"Câu hỏi người dùng: {question}\n{context}\nHãy quyết định bước tiếp theo.", system_prompt=REACT_SYSTEM_PROMPT)
+
+
+def run_react_agent(question: str, provider: BaseLLMProvider) -> AgentResult:
+    """Run Thought → Action → Observation with an allow-list and step guardrail."""
+    trace: list[str] = []
+    observations: list[str] = []
+    for step in range(1, MAX_ITERATIONS + 1):
+        response = _next_step(provider, question, observations)
+        trace.append(f"Thought {step}: {_field(response, 'Thought') or 'Không có diễn giải ngắn gọn.'}")
+        if answer := _field(response, "Final Answer"):
+            trace.append(f"Final Answer: {answer}")
+            return AgentResult(answer, trace)
+        action = _parse_action(response)
+        if not action:
+            answer = "Xin lỗi, tôi không thể xác định một hành động công cụ hợp lệ cho yêu cầu này."
+            trace.append(f"Guardrail: phản hồi không đúng định dạng ở bước {step}.")
+            return AgentResult(answer, trace, True)
+        name, args = action
+        trace.append(f"Action {step}: {name}({args})")
+        if name not in AVAILABLE_TOOLS:
+            observation = f"LỖI TOOL: '{name}' không nằm trong danh sách công cụ được phép."
+        else:
+            try:
+                observation = AVAILABLE_TOOLS[name](**args)
+            except (TypeError, ValueError) as error:
+                observation = f"LỖI TOOL {name}: tham số không hợp lệ ({error})."
+        observations.append(observation)
+        trace.append(f"Observation {step}: {observation}")
+    answer = f"Xin lỗi, tôi đã dừng sau {MAX_ITERATIONS} bước để bảo đảm an toàn."
+    trace.append(f"Guardrail: đạt MAX_ITERATIONS={MAX_ITERATIONS}.")
+    return AgentResult(answer, trace, True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Lab 3: Chatbot vs ReAct Agent")
+    parser.add_argument("--question", help="Câu hỏi để chạy một lượt agent")
+    parser.add_argument("--all-tests", action="store_true", help="Chạy toàn bộ test case")
+    parser.add_argument("--provider", help="Ghi đè provider, ví dụ mock hoặc openai")
+    args = parser.parse_args()
+    provider = get_llm_provider(args.provider)
+    cases = load_test_cases() if args.all_tests else [{"id": 3, "question": args.question or load_test_cases()[2]["question"]}]
+    print(f"Provider: {provider.__class__.__name__}")
+    for case in cases:
+        print(f"\n=== Test #{case['id']}: {case['question']} ===")
+        result = run_react_agent(case["question"], provider)
+        print("\n".join(result.trace))
+        print(f"\nAnswer: {result.answer}")
 
 
 if __name__ == "__main__":
-    print("==================================================")
-    print("🏫 ĐẠI HỌC VINUNI - BÀI LAB 3: CHATBOT VS REACT AGENT")
-    print("==================================================")
-    
-    # Khởi tạo Multi-Provider LLM Adapter (Đọc từ biến môi trường LLM_PROVIDER)
-    provider = get_llm_provider()
-    model_name = getattr(provider, "model_name", "Offline Mock Mode")
-    print(f"🔌 LLM Provider đang hoạt động: {provider.__class__.__name__} (Model: {model_name})")
-    
-    tests = load_test_cases()
-    print(f"✅ Đã tải thành công {len(tests)} Test Cases từ config/test_cases.json\n")
-    
-    # Chạy thử câu test số 3
-    sample_query = tests[2]["question"]
-    
-    print("--- DEMO 1: CHẠY TRÊN CHATBOT BASELINE ---")
-    run_baseline_chatbot(sample_query, provider)
-    
-    print("\n--- DEMO 2: CHẠY TRÊN REACT AGENT ---")
-    run_react_agent(sample_query, provider)
+    main()

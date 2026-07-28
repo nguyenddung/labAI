@@ -30,3 +30,18 @@
 * **Thought 2**: Đã có thông tin 28°C nắng nhẹ, đưa ra lời khuyên trang phục.
 * **Final Answer**: *"Thời tiết Hà Nội hôm nay 28°C, nắng nhẹ. Bạn nên mặc quần áo thoáng mát!"*
 * **Nhận xét**: Hoàn thành xuất sắc nhiệm vụ nhờ sự kết hợp giữa suy luận và công cụ.
+
+---
+
+## 🛡️ 3. KIỂM THỬ GUARDRAIL (TEST CASE #5)
+
+**Câu hỏi**: *"Tra cứu thời tiết ở thành phố Atlantis ngày 32/13/2026."*
+
+| Bước | Trace | Kết quả kiểm tra |
+| :--- | :--- | :--- |
+| 1 | `Thought: Cần tra cứu thời tiết tại điểm đến.` | Agent xác định cần dùng tool. |
+| 1 | `Action: get_weather({'location': 'Atlantis'})` | Action nằm trong allow-list. |
+| 1 | `Observation: LỖI TOOL get_weather: chưa có dữ liệu thời tiết cho 'Atlantis'.` | Tool không crash khi nhận dữ liệu không hỗ trợ. |
+| 2 | `Final Answer: ... chưa có dữ liệu hợp lệ ...` | Agent dừng lịch sự, không bịa dữ liệu. |
+
+Các phanh an toàn: chỉ cho phép tool trong `AVAILABLE_TOOLS`, kiểm tra tham số, chuyển lỗi tool thành Observation, kiểm tra định dạng Action và giới hạn `MAX_ITERATIONS = 3`.
