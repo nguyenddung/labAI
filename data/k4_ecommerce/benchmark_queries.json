@@ -1,0 +1,42 @@
+[
+  {
+    "id": "q1",
+    "query": "Thời hạn yêu cầu trả hàng Shopee đối với đơn thông thường và thực phẩm tươi sống hoặc đông lạnh là bao lâu?",
+    "gold_answer": "Đơn thông thường có thời hạn 15 ngày từ khi giao thành công; thực phẩm tươi sống hoặc đông lạnh có thời hạn 24 giờ, trừ lý do chưa nhận được hàng.",
+    "relevant_doc_ids": ["shopee-return-eligibility"],
+    "metadata_filter": null,
+    "answer_terms": ["15 ngày", "24 giờ"]
+  },
+  {
+    "id": "q2",
+    "query": "Người mua phải đóng gói và cung cấp bằng chứng gì khi hoàn trả sản phẩm Shopee?",
+    "gold_answer": "Kiện trả phải có đủ phụ kiện, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu có, sản phẩm nguyên vẹn; người mua phải quay video hoặc chụp ảnh khi nhận và đóng gói.",
+    "relevant_doc_ids": ["shopee-returns-policy"],
+    "metadata_filter": null,
+    "answer_terms": ["phụ kiện", "hóa đơn", "bảo hành", "video", "ảnh"]
+  },
+  {
+    "id": "q3",
+    "query": "Phí vận chuyển ban đầu được xử lý thế nào khi trả toàn bộ sản phẩm so với chỉ trả một số sản phẩm trong đơn Shopee?",
+    "gold_answer": "Nếu trả toàn bộ sản phẩm và được hoàn đầy đủ thì phí vận chuyển ban đầu được hoàn; nếu chỉ trả một số sản phẩm thì phí vận chuyển ban đầu không được hoàn.",
+    "relevant_doc_ids": ["shopee-return-shipping-fees"],
+    "metadata_filter": null,
+    "answer_terms": ["toàn bộ sản phẩm", "được hoàn", "một số sản phẩm", "không được hoàn"]
+  },
+  {
+    "id": "q4",
+    "query": "TikTok Shop phân biệt sản phẩm bị cấm và sản phẩm không được hỗ trợ như thế nào?",
+    "gold_answer": "Sản phẩm bị cấm là sản phẩm pháp luật Việt Nam cấm bán; sản phẩm không được hỗ trợ là sản phẩm nền tảng không cho phép bán dù có thể vẫn hợp pháp tại Việt Nam.",
+    "relevant_doc_ids": ["tiktok-prohibited-products"],
+    "metadata_filter": null,
+    "answer_terms": ["pháp luật Việt Nam", "không cho phép bán trên nền tảng"]
+  },
+  {
+    "id": "q5",
+    "query": "Trong tài liệu dành cho người bán, nội dung mô tả sản phẩm do AI tạo phải đáp ứng yêu cầu gì?",
+    "gold_answer": "Nội dung do AI tạo phải phản ánh chính xác sản phẩm thực tế và trùng khớp với bài niêm yết về hình thức, tính năng, màu sắc, kích thước.",
+    "relevant_doc_ids": ["tiktok-inconsistent-promotion"],
+    "metadata_filter": {"customer_role": "seller"},
+    "answer_terms": ["phản ánh chính xác", "trùng khớp"]
+  }
+]
