@@ -5,6 +5,7 @@ type: news
 title: Hướng dẫn gửi yêu cầu trả hàng hoặc hoàn tiền
 doc_id: shopee-submit-return-request
 topic: returns_refunds
+subtopic: returns_refunds
 platform: shopee_vietnam
 language: vi
 aliases: khiếu nại, gửi yêu cầu, bằng chứng, video mở hộp, refund request
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/79233?seo=1
 customer_role: buyer
 date_crawled: 2026-08-04T08:18:04.172559+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 200
 content_sha256: a8da149ab52e2015010425927589c8ab574b138872ee2c53ae0d3bb2237af4e0
 ---

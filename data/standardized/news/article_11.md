@@ -5,6 +5,7 @@ type: news
 title: Thông tin người mua cho đơn hàng Quốc tế
 doc_id: shopee-international-buyer-information
 topic: international_customs
+subtopic: international_customs
 platform: shopee_vietnam
 language: vi
 aliases: CCCD, thông quan, nhập khẩu, buyer information, customs
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/183296
 customer_role: buyer
 date_crawled: 2026-08-04T08:18:04.175559+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 180
 content_sha256: 994dce26ea56b49c2d3a67a0eaf814b5856c39ca4b6b6ed8389a35a074866dc3
 ---

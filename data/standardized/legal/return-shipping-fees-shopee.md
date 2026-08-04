@@ -1,7 +1,12 @@
 ---
 source: return-shipping-fees-shopee.pdf
+source_file: return-shipping-fees-shopee.pdf
 type: legal
 title: Phuong thuc gui hang hoan tra va phi hoan tra Shopee
+doc_id: return-shipping-fees-shopee
+topic: returns_shipping
+platform: shopee_vietnam
+language: vi
 source_url: https://help.shopee.vn/portal/4/article/189477-%5BTr%E1%BA%A3-h%C3%A0ng%2FHo%C3%A0n-ti%E1%BB%81n%5D-C%C3%A1c-ph%C6%B0%C6%A1ng-th%E1%BB%A9c-g%E1%BB%ADi-h%C3%A0ng-ho%C3%A0n-tr%E1%BA%A3
 customer_role: buyer
 retrieved_at: 2026-08-04

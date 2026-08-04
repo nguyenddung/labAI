@@ -5,6 +5,7 @@ type: news
 title: Quy định đăng bán sản phẩm trên Shopee
 doc_id: shopee-seller-listing-policy
 topic: seller_listing
+subtopic: seller_listing
 platform: shopee_vietnam
 language: vi
 aliases: người bán, seller listing, sản phẩm cấm, hình ảnh, tên sản phẩm
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/77246
 customer_role: seller
 date_crawled: 2026-08-04T08:18:04.176559+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 191
 content_sha256: 27a0423face36fc2f8762c10e5565e178c6cef610e7022c869ad30da4baa4590
 ---

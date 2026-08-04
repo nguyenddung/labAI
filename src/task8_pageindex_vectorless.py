@@ -8,14 +8,11 @@ import re
 import time
 from pathlib import Path
 
-from dotenv import load_dotenv
+from .config import PROJECT_DIR, env_float, env_path
 
-load_dotenv()
-
-PROJECT_DIR = Path(__file__).parent.parent
 PAGEINDEX_API_KEY = os.getenv("PAGEINDEX_API_KEY", "")
-STANDARDIZED_DIR = PROJECT_DIR / "data" / "standardized"
-LEGAL_PDF_DIR = PROJECT_DIR / "data" / "landing" / "legal"
+STANDARDIZED_DIR = env_path("STANDARDIZED_DIR", PROJECT_DIR / "data" / "standardized")
+LEGAL_PDF_DIR = env_path("LEGAL_PDF_DIR", PROJECT_DIR / "data" / "landing" / "legal")
 MANIFEST_PATH = PROJECT_DIR / "pageindex_doc_ids.json"
 
 
@@ -74,7 +71,7 @@ def _remote_pageindex_search(query: str, top_k: int) -> list[dict]:
     documents = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     client = PageIndexClient(api_key=PAGEINDEX_API_KEY)
     output: list[dict] = []
-    deadline_seconds = float(os.getenv("PAGEINDEX_POLL_TIMEOUT", "30"))
+    deadline_seconds = env_float("PAGEINDEX_POLL_TIMEOUT", 30.0, minimum=1.0)
     for document in documents:
         if len(output) >= top_k:
             break
@@ -100,10 +97,13 @@ def _remote_pageindex_search(query: str, top_k: int) -> list[dict]:
 
 
 def _markdown_sections() -> list[dict]:
-    from .task4_chunking_indexing import _parse_front_matter
+    from .task4_chunking_indexing import (
+        _parse_front_matter,
+        _standardized_markdown_files,
+    )
 
     sections: list[dict] = []
-    for md_file in sorted(STANDARDIZED_DIR.rglob("*.md")):
+    for md_file in _standardized_markdown_files():
         raw_text = md_file.read_text(encoding="utf-8-sig")
         front_matter, text = _parse_front_matter(raw_text)
         matches = list(re.finditer(r"(?m)^#{1,3}\s+.+$", text))

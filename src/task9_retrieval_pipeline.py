@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from concurrent.futures import ThreadPoolExecutor
 
+from .config import env_float, env_int
 from .task5_semantic_search import semantic_search
 from .task6_lexical_search import lexical_search, normalize_text, tokenize
 from .task7_reranking import rerank, rerank_rrf
@@ -12,10 +13,16 @@ from .task8_pageindex_vectorless import pageindex_search
 
 # Calibrated from the multilingual MiniLM scores in the Day 07 corpus: relevant
 # questions were about 0.49-0.85. The lab specification also requires 0.48.
-SCORE_THRESHOLD = 0.48
-DEFAULT_TOP_K = 5
+SCORE_THRESHOLD = env_float(
+    "RETRIEVAL_SCORE_THRESHOLD", 0.48, minimum=-1.0, maximum=1.0
+)
+DEFAULT_TOP_K = env_int("RETRIEVAL_TOP_K", 5, minimum=1)
 RERANK_METHOD = os.getenv("RERANK_METHOD", "cross_encoder")
-EVIDENCE_THRESHOLD = float(os.getenv("EVIDENCE_THRESHOLD", "0.38"))
+if RERANK_METHOD not in {"cross_encoder", "rrf", "mmr"}:
+    raise ValueError("RERANK_METHOD must be cross_encoder, rrf, or mmr")
+EVIDENCE_THRESHOLD = env_float(
+    "EVIDENCE_THRESHOLD", 0.38, minimum=0.0, maximum=1.0
+)
 
 
 def _bigrams(tokens: list[str]) -> set[tuple[str, str]]:
@@ -107,14 +114,36 @@ def infer_topics(query: str) -> set[str]:
 
 def _filter_by_intent(query: str, results: list[dict]) -> list[dict]:
     topics = infer_topics(query)
-    if not topics:
-        return results
-    matched = [
-        item
-        for item in results
-        if (item.get("metadata", {}) or {}).get("topic") in topics
-    ]
-    return matched or results
+    matched = results
+    if topics:
+        topic_matches = [
+            item
+            for item in results
+            if (item.get("metadata", {}) or {}).get("topic") in topics
+        ]
+        matched = topic_matches or matched
+
+    normalized = normalize_text(query)
+    subtopic_markers = {
+        "napas_payment": ("napas",),
+        "installment_payment": ("tra gop", "installment"),
+        "cash_on_delivery": ("cod", "khi nhan hang"),
+        "bank_application_payment": ("ung dung ngan hang", "bank app"),
+        "credit_debit_card_payment": ("the tin dung", "the ghi no", "credit card"),
+    }
+    requested_subtopics = {
+        subtopic
+        for subtopic, markers in subtopic_markers.items()
+        if any(marker in normalized for marker in markers)
+    }
+    if requested_subtopics:
+        subtopic_matches = [
+            item
+            for item in matched
+            if (item.get("metadata", {}) or {}).get("subtopic") in requested_subtopics
+        ]
+        matched = subtopic_matches or matched
+    return matched
 
 
 def retrieve(

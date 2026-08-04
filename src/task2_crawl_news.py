@@ -12,13 +12,14 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
-import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-DATA_DIR = Path(__file__).parent.parent / "data" / "landing" / "news"
+from .config import PROJECT_DIR, env_bool
+
+DATA_DIR = PROJECT_DIR / "data" / "landing" / "news"
 VERIFIED_AT = "2026-08-04"
 
 SEED_ARTICLES = (
@@ -339,7 +340,7 @@ def _usable_crawl(markdown: str, seed: dict) -> bool:
 async def crawl_article(url: str, use_network: bool | None = None) -> dict:
     """Return cleaned Crawl4AI content or its verified snapshot fallback."""
     if use_network is None:
-        use_network = os.getenv("RAG_ENABLE_CRAWLING", "0") == "1"
+        use_network = env_bool("RAG_ENABLE_CRAWLING", False)
     if not use_network:
         return _seed_for_url(url)
 

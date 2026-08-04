@@ -1,7 +1,12 @@
 ---
 source: return-eligibility-shopee.pdf
+source_file: return-eligibility-shopee.pdf
 type: legal
 title: Dieu kien va thoi han yeu cau tra hang Shopee
+doc_id: return-eligibility-shopee
+topic: returns_refunds
+platform: shopee_vietnam
+language: vi
 source_url: https://help.shopee.vn/portal/4/article/188931-%5BTr%E1%BA%A3-h%C3%A0ng%2FHo%C3%A0n-ti%E1%BB%81n%5D-Nh%E1%BB%AFng-quy-%C4%91%E1%BB%8Bnh-chung
 customer_role: buyer
 retrieved_at: 2026-08-04

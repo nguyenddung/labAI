@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import json
+from pathlib import Path
 
 os.environ["RAG_OFFLINE"] = "1"
 
@@ -53,6 +55,18 @@ def test_change_payment_answer_uses_eligible_order_state():
     assert "đổi phương thức thanh toán" in answer.casefold()
 
 
+def test_napas_question_routes_to_detailed_payment_subtopic():
+    result = generate_with_citation("Thanh toán NAPAS có điều kiện gì?", top_k=3)
+
+    assert result["sources"]
+    assert all(
+        source["metadata"].get("subtopic") == "napas_payment"
+        for source in result["sources"]
+    )
+    assert "10.000 VNĐ" in result["answer"]
+    assert "Internet banking" in result["answer"]
+
+
 def test_unknown_question_is_not_answered_from_irrelevant_shopee_text():
     query = "xyzabc123nonsense"
 
@@ -97,3 +111,84 @@ def test_task7_converts_ollama_yes_no_logprobs_to_probability():
     )
 
     assert 0.85 < score < 0.9
+
+
+def test_task7_quarantines_an_incompatible_ollama_model(monkeypatch):
+    from src import task7_reranking
+
+    calls = {"count": 0}
+
+    def invalid_score(model, query, document):
+        calls["count"] += 1
+        raise ValueError("model did not emit yes/no")
+
+    monkeypatch.setattr(task7_reranking, "_OLLAMA_DISABLED_REASON", None)
+    monkeypatch.setattr(
+        task7_reranking, "_find_ollama_model", lambda: "broken-reranker:latest"
+    )
+    monkeypatch.setattr(task7_reranking, "_ollama_pair_score", invalid_score)
+    candidates = [{"content": "document", "score": 1.0, "metadata": {}}]
+
+    assert task7_reranking._ollama_scores("query", candidates) is None
+    assert task7_reranking._ollama_scores("query", candidates) is None
+    assert calls["count"] == 1
+    assert task7_reranking._OLLAMA_DISABLED_REASON == "ollama_incompatible:ValueError"
+
+
+def test_env_example_covers_every_runtime_config_group():
+    project_dir = Path(__file__).parent.parent
+    configured = {
+        line.split("=", 1)[0].strip()
+        for line in (project_dir / ".env.example").read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("#") and "=" in line
+    }
+    required = {
+        "CHUNK_SIZE",
+        "CHUNK_OVERLAP",
+        "EMBEDDING_MODEL",
+        "CHROMA_COLLECTION",
+        "RETRIEVAL_SCORE_THRESHOLD",
+        "EVIDENCE_THRESHOLD",
+        "RERANK_BACKEND",
+        "OLLAMA_BASE_URL",
+        "OLLAMA_RERANKER_MODEL",
+        "LLM_TIMEOUT_SECONDS",
+    }
+
+    assert required <= configured
+
+
+def test_every_news_json_has_a_supported_content_schema():
+    project_dir = Path(__file__).parent.parent
+    files = sorted((project_dir / "data" / "landing" / "news").glob("*.json"))
+
+    assert len(files) >= 19
+    for path in files:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        assert str(payload.get("content_markdown") or payload.get("content") or "").strip()
+        assert str(payload.get("url") or payload.get("final_url") or "").startswith("http")
+
+
+def test_metadata_markdown_sidecars_are_not_retrieval_documents():
+    from src.task4_chunking_indexing import load_documents
+
+    paths = {item["metadata"]["path"] for item in load_documents()}
+
+    assert paths
+    assert not any(path.endswith(".metadata.md") for path in paths)
+    assert not any(path.endswith("documents_metadata.md") for path in paths)
+
+
+def test_chroma_index_signature_matches_current_corpus():
+    from src.task4_chunking_indexing import (
+        chunk_documents,
+        corpus_fingerprint,
+        get_collection,
+        load_documents,
+    )
+
+    collection = get_collection(auto_build=True)
+
+    assert collection is not None
+    assert collection.metadata["corpus_fingerprint"] == corpus_fingerprint()
+    assert collection.count() == len(chunk_documents(load_documents()))

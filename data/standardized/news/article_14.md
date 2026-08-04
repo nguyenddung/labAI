@@ -5,6 +5,7 @@ type: news
 title: Chính sách bảo mật Shopee
 doc_id: shopee-privacy-policy
 topic: privacy
+subtopic: privacy
 platform: shopee_vietnam
 language: vi
 aliases: dữ liệu cá nhân, quyền riêng tư, privacy, xóa dữ liệu, bên thứ ba
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/77244
 customer_role: both
 date_crawled: 2026-08-04T08:18:04.176559+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 213
 content_sha256: 837c356e5a965d99181a9bda0f3ad81df68ac1c0c1c07754b3e2c0fd9555704d
 ---

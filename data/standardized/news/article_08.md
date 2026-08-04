@@ -5,6 +5,7 @@ type: news
 title: Mua hàng trên Shopee của quốc gia khác
 doc_id: shopee-buy-from-another-country
 topic: cross_border_buying
+subtopic: cross_border_buying
 platform: shopee_vietnam
 language: vi
 aliases: quốc gia khác, nước ngoài, cross-border, overseas, Singapore, Malaysia, Indonesia
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/79377
 customer_role: buyer
 date_crawled: 2026-08-04T08:18:04.174557+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 188
 content_sha256: 2f84d8d09b5194815dcb4a439606d271d1f0ca38f8025007488578dd332ce2b7
 ---

@@ -1,7 +1,12 @@
 ---
 source: returns-refund-policy-shopee.pdf
+source_file: returns-refund-policy-shopee.pdf
 type: legal
 title: Chinh sach tra hang va hoan tien Shopee
+doc_id: returns-refund-policy-shopee
+topic: returns_refunds
+platform: shopee_vietnam
+language: vi
 source_url: https://help.shopee.vn/portal/4/article/77251?seo=1
 customer_role: both
 retrieved_at: 2026-08-04

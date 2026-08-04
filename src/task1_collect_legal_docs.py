@@ -11,7 +11,9 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
-DATA_DIR = Path(__file__).parent.parent / "data" / "landing" / "legal"
+from .config import PROJECT_DIR
+
+DATA_DIR = PROJECT_DIR / "data" / "landing" / "legal"
 
 LEGAL_DOCUMENTS = (
     {

@@ -11,13 +11,13 @@ import sys
 from pathlib import Path
 
 import streamlit as st
-from dotenv import load_dotenv
-
-load_dotenv()
 
 # Thêm project root vào sys.path để import các task từ src/
 PROJECT_ROOT = Path(__file__).parent
 sys.path.insert(0, str(PROJECT_ROOT))
+
+# src.config loads .env from the project root, independent of the launch cwd.
+from src import config as _config  # noqa: E402,F401
 
 # =============================================================================
 # PAGE CONFIG
@@ -107,6 +107,8 @@ for msg in st.session_state.messages:
                         f"Route: {meta.get('retrieval_route', src.get('source', 'N/A'))} · "
                         f"Reranker: {meta.get('reranker', 'N/A')}"
                     )
+                    if meta.get("reranker_fallback_reason"):
+                        st.caption(f"Reranker fallback: {meta['reranker_fallback_reason']}")
                     if meta.get("source_url"):
                         st.markdown(f"[Mở nguồn gốc]({meta['source_url']})")
                     st.text(src.get("content", "")[:300] + "...")
@@ -169,6 +171,8 @@ if query:
                             f"Route: {meta.get('retrieval_route', src.get('source', 'N/A'))} · "
                             f"Reranker: {meta.get('reranker', 'N/A')}"
                         )
+                        if meta.get("reranker_fallback_reason"):
+                            st.caption(f"Reranker fallback: {meta['reranker_fallback_reason']}")
                         if meta.get("source_url"):
                             st.markdown(f"[Mở nguồn gốc]({meta['source_url']})")
                         st.text(src.get("content", "")[:300] + "...")

@@ -16,6 +16,8 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import ProxyHandler, Request, build_opener
 
+from .config import env_bool, env_float, env_int
+
 QWEN_RERANKER_MODEL = os.getenv(
     "QWEN_RERANKER_MODEL", "Qwen/Qwen3-Reranker-0.6B"
 )
@@ -24,13 +26,22 @@ QWEN_TASK_PROMPT = (
     "the question accurately."
 )
 RERANK_BACKEND = os.getenv("RERANK_BACKEND", "auto").strip().casefold()
+if RERANK_BACKEND not in {"auto", "ollama", "huggingface", "hf", "fallback"}:
+    raise ValueError(
+        "RERANK_BACKEND must be auto, ollama, huggingface, hf, or fallback"
+    )
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
+if not OLLAMA_BASE_URL:
+    raise ValueError("OLLAMA_BASE_URL cannot be empty")
 OLLAMA_RERANKER_MODEL = os.getenv(
     "OLLAMA_RERANKER_MODEL", QWEN_RERANKER_MODEL
 )
 
 _QWEN_MODEL = None
 _QWEN_LOAD_ATTEMPTED = False
+_QWEN_LOAD_ERROR = None
+_OLLAMA_MODEL_NAME = None
+_OLLAMA_DISABLED_REASON = None
 
 
 def _ollama_request(path: str, payload: dict | None = None, timeout: float = 2.0) -> dict:
@@ -53,11 +64,15 @@ def _canonical_model_name(name: str) -> str:
 
 def _find_ollama_model() -> str | None:
     """Resolve an exact tag or auto-detect a compatible Qwen3 reranker tag."""
+    global _OLLAMA_MODEL_NAME
     if RERANK_BACKEND not in {"auto", "ollama"}:
         return None
+    if _OLLAMA_MODEL_NAME:
+        return _OLLAMA_MODEL_NAME
     try:
         payload = _ollama_request(
-            "/api/tags", timeout=float(os.getenv("OLLAMA_HEALTH_TIMEOUT", "1"))
+            "/api/tags",
+            timeout=env_float("OLLAMA_HEALTH_TIMEOUT", 1.0, minimum=0.1),
         )
     except Exception:
         return None
@@ -70,12 +85,14 @@ def _find_ollama_model() -> str | None:
         (name for name in names if _canonical_model_name(name) == requested), None
     )
     if exact:
-        return exact
+        _OLLAMA_MODEL_NAME = exact
+        return _OLLAMA_MODEL_NAME
     compatible = [name for name in names if "qwen3-reranker" in name.casefold()]
     preferred = next(
         (name for name in compatible if "0.6b" in name.casefold()), None
     )
-    return preferred or (compatible[0] if compatible else None)
+    _OLLAMA_MODEL_NAME = preferred or (compatible[0] if compatible else None)
+    return _OLLAMA_MODEL_NAME
 
 
 def _score_from_ollama_response(payload: dict) -> float:
@@ -107,7 +124,7 @@ def _score_from_ollama_response(payload: dict) -> float:
 
 
 def _ollama_pair_score(model: str, query: str, document: str) -> float:
-    max_chars = max(500, int(os.getenv("OLLAMA_RERANKER_MAX_CHARS", "8000")))
+    max_chars = env_int("OLLAMA_RERANKER_MAX_CHARS", 8000, minimum=500)
     payload = _ollama_request(
         "/api/chat",
         {
@@ -135,29 +152,38 @@ def _ollama_pair_score(model: str, query: str, document: str) -> float:
             "top_logprobs": 20,
             "options": {"temperature": 0, "num_predict": 1, "seed": 42},
         },
-        timeout=float(os.getenv("OLLAMA_RERANKER_TIMEOUT", "30")),
+        timeout=env_float("OLLAMA_RERANKER_TIMEOUT", 30.0, minimum=1.0),
     )
     return _score_from_ollama_response(payload)
 
 
 def _ollama_scores(query: str, candidates: list[dict]) -> tuple[list[float], str] | None:
+    global _OLLAMA_DISABLED_REASON
+    if _OLLAMA_DISABLED_REASON:
+        return None
     model = _find_ollama_model()
     if not model:
         return None
-    workers = min(
-        len(candidates), max(1, int(os.getenv("OLLAMA_RERANKER_CONCURRENCY", "2")))
-    )
+
+    # Probe one pair synchronously. Starting multiple requests while Ollama is
+    # loading a model can multiply the cold-start delay, and some community GGUF
+    # reranker tags expose a completion capability but do not emit yes/no logits.
     try:
-        with ThreadPoolExecutor(max_workers=workers) as executor:
-            model_scores = list(
-                executor.map(
-                    lambda item: _ollama_pair_score(
-                        model, query, str(item.get("content", ""))
-                    ),
-                    candidates,
-                )
+        model_scores = [_ollama_pair_score(model, query, _candidate_text(candidates[0]))]
+        remaining = candidates[1:]
+        if remaining:
+            workers = min(
+                len(remaining), env_int("OLLAMA_RERANKER_CONCURRENCY", 2, minimum=1)
             )
-    except Exception:
+            with ThreadPoolExecutor(max_workers=workers) as executor:
+                model_scores.extend(
+                    executor.map(
+                        lambda item: _ollama_pair_score(model, query, _candidate_text(item)),
+                        remaining,
+                    )
+                )
+    except Exception as exc:
+        _OLLAMA_DISABLED_REASON = f"ollama_incompatible:{type(exc).__name__}"
         return None
 
     raw_scores = [float(item.get("score", 0.0)) for item in candidates]
@@ -173,24 +199,25 @@ def _ollama_scores(query: str, candidates: list[dict]) -> tuple[list[float], str
 
 def get_qwen_reranker():
     """Load Qwen3-Reranker once using the official SentenceTransformers adapter."""
-    global _QWEN_MODEL, _QWEN_LOAD_ATTEMPTED
+    global _QWEN_MODEL, _QWEN_LOAD_ATTEMPTED, _QWEN_LOAD_ERROR
     if _QWEN_LOAD_ATTEMPTED:
         return _QWEN_MODEL
     _QWEN_LOAD_ATTEMPTED = True
     try:
         from sentence_transformers import CrossEncoder
 
-        allow_downloads = os.getenv("RAG_ALLOW_MODEL_DOWNLOADS", "0") == "1"
+        allow_downloads = env_bool("RAG_ALLOW_MODEL_DOWNLOADS", False)
         _QWEN_MODEL = CrossEncoder(
             QWEN_RERANKER_MODEL,
             prompts={"ecommerce": QWEN_TASK_PROMPT},
             default_prompt_name="ecommerce",
             local_files_only=not allow_downloads,
             trust_remote_code=True,
-            max_length=int(os.getenv("QWEN_RERANKER_MAX_LENGTH", "2048")),
+            max_length=env_int("QWEN_RERANKER_MAX_LENGTH", 2048, minimum=128),
         )
-    except Exception:
+    except Exception as exc:
         _QWEN_MODEL = None
+        _QWEN_LOAD_ERROR = f"huggingface_unavailable:{type(exc).__name__}"
     return _QWEN_MODEL
 
 
@@ -198,6 +225,22 @@ def _tokens(text: str) -> set[str]:
     from .task6_lexical_search import tokenize
 
     return set(tokenize(text))
+
+
+def _candidate_text(candidate: dict) -> str:
+    """Expose title/topic aliases to every reranker, not only raw chunk text."""
+    metadata = candidate.get("metadata", {}) or {}
+    return "\n".join(
+        str(value)
+        for value in (
+            metadata.get("title", ""),
+            metadata.get("topic", ""),
+            metadata.get("subtopic", ""),
+            metadata.get("aliases", ""),
+            candidate.get("content", ""),
+        )
+        if value
+    )
 
 
 def _ngrams(text: str, size: int = 2) -> set[tuple[str, ...]]:
@@ -215,9 +258,10 @@ def _fallback_scores(query: str, candidates: list[dict]) -> list[float]:
     retrieval_scores = [score / maximum if maximum > 0 else 0.0 for score in raw_scores]
     scores: list[float] = []
     for candidate, retrieval_score in zip(candidates, retrieval_scores):
-        document_tokens = _tokens(candidate.get("content", ""))
+        candidate_text = _candidate_text(candidate)
+        document_tokens = _tokens(candidate_text)
         coverage = len(query_tokens & document_tokens) / max(1, len(query_tokens))
-        document_bigrams = _ngrams(candidate.get("content", ""))
+        document_bigrams = _ngrams(candidate_text)
         phrase_coverage = len(query_bigrams & document_bigrams) / max(1, len(query_bigrams))
         scores.append(
             0.25 * coverage + 0.65 * phrase_coverage + 0.10 * retrieval_score
@@ -243,10 +287,10 @@ def rerank_cross_encoder(
     if ollama_result is None and model is not None:
         import torch
 
-        pairs = [(query, item.get("content", "")) for item in candidates]
+        pairs = [(query, _candidate_text(item)) for item in candidates]
         predicted = model.predict(
             pairs,
-            batch_size=max(1, int(os.getenv("QWEN_RERANKER_BATCH_SIZE", "2"))),
+            batch_size=env_int("QWEN_RERANKER_BATCH_SIZE", 2, minimum=1),
             show_progress_bar=False,
             activation_fn=torch.nn.Sigmoid(),
         )
@@ -261,6 +305,11 @@ def rerank_cross_encoder(
         item["retrieval_score"] = float(candidate.get("score", 0.0))
         item["score"] = round(float(score), 6)
         item["metadata"]["reranker"] = reranker_name
+        if reranker_name == "bilingual_token_overlap_fallback":
+            reasons = [reason for reason in (_OLLAMA_DISABLED_REASON, _QWEN_LOAD_ERROR) if reason]
+            if RERANK_BACKEND == "fallback":
+                reasons.insert(0, "backend_forced_fallback")
+            item["metadata"]["reranker_fallback_reason"] = ";".join(reasons) or "model_unavailable"
         reranked.append(item)
     return sorted(reranked, key=lambda item: item["score"], reverse=True)[:top_k]
 

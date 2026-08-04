@@ -5,6 +5,7 @@ type: news
 title: Các phương thức thanh toán trên Shopee
 doc_id: shopee-payment-methods
 topic: payments
+subtopic: payments
 platform: shopee_vietnam
 language: vi
 aliases: payment methods, ShopeePay, thẻ, QR, NAPAS, Apple Pay, Google Pay, COD, SPayLater
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/79198
 customer_role: buyer
 date_crawled: 2026-08-04T08:18:04.173557+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 185
 content_sha256: 47c913a9b10ff036969f757b6c40f073dcc092ef9df34a17db84bd49c77b86a2
 ---

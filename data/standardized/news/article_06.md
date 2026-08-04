@@ -5,6 +5,7 @@ type: news
 title: Tra cứu mã vận đơn và theo dõi đơn hàng
 doc_id: shopee-order-tracking
 topic: order_tracking
+subtopic: order_tracking
 platform: shopee_vietnam
 language: vi
 aliases: tracking, mã vận đơn, theo dõi đơn, vận chuyển, shipment
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/79491?seo=1
 customer_role: buyer
 date_crawled: 2026-08-04T08:18:04.174557+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 154
 content_sha256: ee4da773ef664e52f73bc5b9d9901e58d5d8f63993f3147b1a6f27b3481e98d2
 ---
