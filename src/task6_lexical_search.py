@@ -1,83 +1,161 @@
-"""
-Task 6 — Lexical Search Module (BM25).
+"""Task 6 - Vietnamese/English BM25 retrieval over Task 4 chunks."""
 
-Mặc định sử dụng BM25. Nếu dùng phương pháp khác (TF-IDF, Elasticsearch,
-Weaviate BM25 built-in), hãy giải thích cơ chế trong buổi demo → +5 bonus.
+from __future__ import annotations
 
-Cài đặt:
-    pip install rank-bm25
+import re
+import unicodedata
+from functools import lru_cache
 
-BM25 hoạt động thế nào:
-    - Term Frequency (TF): từ xuất hiện nhiều trong document → điểm cao
-    - Inverse Document Frequency (IDF): từ hiếm → quan trọng hơn
-    - Document length normalization: document dài không bị ưu tiên quá mức
-    - Formula: score(q,d) = Σ IDF(qi) * (tf(qi,d) * (k1+1)) / (tf(qi,d) + k1*(1-b+b*|d|/avgdl))
-    - k1=1.5 (term saturation), b=0.75 (length normalization)
-"""
+from .task4_chunking_indexing import chunk_documents, load_documents
 
-from pathlib import Path
+CORPUS: list[dict] = []
 
-# TODO: Load corpus từ data/standardized/ hoặc từ vector store
-CORPUS: list[dict] = []  # List of {'content': str, 'metadata': dict}
+# These words are frequent question scaffolding or platform boilerplate. Keeping
+# them caused false positives such as ranking a refund page for "mua hàng ở quốc
+# gia khác" merely because both passages contained "Shopee" and "hàng".
+STOP_WORDS = {
+    "a", "an", "and", "are", "do", "does", "for", "how", "in", "is", "of",
+    "on", "the", "to", "what", "which", "with",
+    "cac", "cach", "cho", "co", "cua", "da", "dang", "de", "duoc", "gi",
+    "ho", "lam", "la", "mot", "nao", "nhung", "o", "sao", "shopee", "tai",
+    "the", "thi", "toi", "tren", "tro", "va", "ve", "voi",
+}
+
+TOKEN_ALIASES = {
+    "payment": ("thanh", "toan"),
+    "methods": ("phuong", "thuc"),
+    "refund": ("hoan", "tien"),
+    "return": ("tra", "hang"),
+    "tracking": ("theo", "doi", "van", "don"),
+    "seller": ("nguoi", "ban"),
+    "listing": ("niem", "yet", "dang", "ban"),
+    "international": ("quoc", "te", "nuoc", "ngoai"),
+    "overseas": ("nuoc", "ngoai", "quoc", "te"),
+    "foreign": ("nuoc", "ngoai", "quoc", "gia", "khac"),
+    "shipping": ("van", "chuyen", "giao", "hang"),
+    "customs": ("hai", "quan", "thong", "quan"),
+    "privacy": ("bao", "mat", "du", "lieu", "ca", "nhan"),
+    "security": ("bao", "ve", "tai", "khoan", "otp"),
+}
+
+PHRASE_ALIASES = {
+    "quoc gia khac": ("cross", "border", "foreign", "marketplace"),
+    "nuoc ngoai": ("international", "overseas", "cross", "border"),
+    "hang quoc te": ("international", "products", "imported", "goods"),
+    "mua hang": ("purchase", "order", "checkout"),
+    "dat hang": ("purchase", "order", "checkout"),
+    "dang ban": ("seller", "listing", "niem", "yet"),
+    "nguoi ban": ("seller", "listing"),
+    "phuong thuc thanh toan": ("payment", "methods"),
+    "doi phuong thuc": ("change", "payment"),
+    "tra hang": ("return", "refund"),
+    "hoan tien": ("refund", "return"),
+    "ma van don": ("tracking", "shipment"),
+    "du lieu ca nhan": ("privacy", "personal", "data"),
+    "thong quan": ("customs", "import"),
+}
+
+
+def normalize_text(text: str) -> str:
+    folded = unicodedata.normalize("NFD", str(text).casefold())
+    # Vietnamese đ/Đ is a distinct letter and is not decomposed by Unicode NFD.
+    # Map it explicitly so "địa chỉ" and "dia chi" share the same token form.
+    return "".join(
+        char for char in folded if unicodedata.category(char) != "Mn"
+    ).replace("đ", "d")
+
+
+def tokenize(
+    text: str,
+    *,
+    expand_aliases: bool = True,
+    remove_stopwords: bool = True,
+) -> list[str]:
+    """Normalize Vietnamese and optionally add bilingual domain aliases."""
+    normalized = normalize_text(text)
+    tokens = re.findall(r"[a-z0-9]+", normalized)
+    if remove_stopwords:
+        tokens = [token for token in tokens if token not in STOP_WORDS]
+    if not expand_aliases:
+        return tokens
+
+    expanded = list(tokens)
+    for token in tokens:
+        expanded.extend(TOKEN_ALIASES.get(token, ()))
+    for phrase, aliases in PHRASE_ALIASES.items():
+        if phrase in normalized:
+            expanded.extend(aliases)
+    return expanded
 
 
 def build_bm25_index(corpus: list[dict]):
-    """
-    Xây dựng BM25 index từ corpus.
+    """Build a BM25Okapi index including title/topic aliases in each passage."""
+    from rank_bm25 import BM25Okapi
 
-    Args:
-        corpus: List of {'content': str, 'metadata': dict}
-    """
-    # TODO: Implement BM25 index
-    #
-    # from rank_bm25 import BM25Okapi
-    #
-    # # Tokenize - có thể đơn giản split(), hoặc dùng underthesea cho tiếng Việt
-    # tokenized_corpus = [doc["content"].lower().split() for doc in corpus]
-    # bm25 = BM25Okapi(tokenized_corpus)
-    # return bm25
-    raise NotImplementedError("Implement build_bm25_index")
+    tokenized_corpus = []
+    for document in corpus:
+        metadata = document.get("metadata", {}) or {}
+        searchable = " ".join(
+            str(value)
+            for value in (
+                metadata.get("title", ""),
+                metadata.get("topic", ""),
+                metadata.get("aliases", ""),
+                document.get("content", ""),
+            )
+        )
+        tokenized_corpus.append(tokenize(searchable))
+    return BM25Okapi(tokenized_corpus, k1=1.5, b=0.75)
+
+
+@lru_cache(maxsize=1)
+def _get_index():
+    global CORPUS
+    CORPUS = chunk_documents(load_documents())
+    if not CORPUS:
+        return None
+    return build_bm25_index(CORPUS)
+
+
+def refresh_index() -> None:
+    """Clear cached corpus/index after standardized data changes."""
+    global CORPUS
+    CORPUS = []
+    _get_index.cache_clear()
 
 
 def lexical_search(query: str, top_k: int = 10) -> list[dict]:
-    """
-    Tìm kiếm từ khóa sử dụng BM25.
+    """Return positive BM25 matches sorted by descending score."""
+    # Query term repetition should not count as extra evidence.
+    query_tokens = list(dict.fromkeys(tokenize(query)))
+    if not query_tokens or top_k <= 0:
+        return []
+    bm25 = _get_index()
+    if bm25 is None:
+        return []
 
-    Args:
-        query: Câu truy vấn
-        top_k: Số lượng kết quả tối đa
-
-    Returns:
-        List of {
-            'content': str,
-            'score': float,      # BM25 score
-            'metadata': dict
-        }
-        Sorted by score descending.
-    """
-    # TODO: Implement lexical search
-    #
-    # tokenized_query = query.lower().split()
-    # scores = bm25.get_scores(tokenized_query)
-    #
-    # # Get top_k indices
-    # import numpy as np
-    # top_indices = np.argsort(scores)[::-1][:top_k]
-    #
-    # results = []
-    # for idx in top_indices:
-    #     if scores[idx] > 0:
-    #         results.append({
-    #             "content": CORPUS[idx]["content"],
-    #             "score": float(scores[idx]),
-    #             "metadata": CORPUS[idx]["metadata"]
-    #         })
-    # return results
-    raise NotImplementedError("Implement lexical_search")
+    scores = bm25.get_scores(query_tokens)
+    ranked_indices = sorted(
+        range(len(scores)), key=lambda index: float(scores[index]), reverse=True
+    )
+    results: list[dict] = []
+    for index in ranked_indices:
+        score = float(scores[index])
+        if score <= 0:
+            continue
+        document = CORPUS[index]
+        results.append(
+            {
+                "content": document["content"],
+                "score": round(score, 6),
+                "metadata": dict(document.get("metadata", {})),
+            }
+        )
+        if len(results) >= top_k:
+            break
+    return results
 
 
 if __name__ == "__main__":
-    # Test
-    results = lexical_search("phương thức thanh toán shopee", top_k=5)
-    for r in results:
-        print(f"[{r['score']:.3f}] {r['content'][:100]}...")
+    for result in lexical_search("mua hàng Shopee ở quốc gia khác", top_k=5):
+        print(f"[{result['score']:.3f}] {result['content'][:100]}...")

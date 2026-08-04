@@ -27,7 +27,24 @@ Xây dựng một RAG pipeline thực tế, end-to-end, từ thu thập dữ li�
 
 **Chính sách thương mại điện tử** (thanh toán, đổi trả/hoàn tiền, quy định người bán, quyền riêng tư) + **Hướng dẫn hỗ trợ khách hàng** (theo dõi đơn hàng, bằng chứng hoàn tiền, thay đổi phương thức thanh toán)
 
-Dữ liệu mẫu trong repo được crawl thật từ trang trung tâm trợ giúp công khai của **Shopee Vietnam** (help.shopee.vn) — xem chi tiết URL nguồn trong `src/task1_collect_legal_docs.py` và `src/task2_crawl_news.py`.
+Dữ liệu mẫu trong repo gồm 14 snapshot có dẫn URL từ trang trợ giúp công khai của
+**Shopee Việt Nam**, bao phủ đặt hàng, thanh toán, vận chuyển, đơn quốc tế, đổi
+trả, người bán, bảo mật và quyền riêng tư. Đặt `RAG_ENABLE_CRAWLING=1` để
+Crawl4AI thử làm mới nội dung; nếu trang JavaScript không trả thân bài, script giữ
+snapshot đã gắn nguồn để pipeline vẫn tái tạo được.
+
+## Trạng thái triển khai
+
+- CP0: môi trường và biến cấu hình mẫu đã sẵn sàng.
+- CP1: 3 PDF, 14 JSON và 17 Markdown đã được tạo/chuẩn hóa.
+- CP2: 42 chunks đã index trong Chroma; semantic search và BM25 song ngữ hoạt động.
+- CP3: intent routing, RRF fusion, Qwen3-Reranker-0.6B, evidence gate và
+  PageIndex/local structural fallback.
+- CP4: pipeline Task 1–10 đạt `35 passed`; thêm 7 regression/unit test chất lượng RAG.
+- CP5: nhóm T010 chọn **Yêu cầu 1 — RAG Chatbot**: Streamlit, citation,
+  conversation memory và hiển thị nguồn.
+
+Chi tiết kiến trúc và kịch bản demo nằm trong `group_project/README.md`.
 
 ---
 
@@ -54,10 +71,10 @@ K4-Day08-RAG-Pipeline-Starter/
 │   ├── task8_pageindex_vectorless.py
 │   ├── task9_retrieval_pipeline.py
 │   ├── task10_generation.py
-│   └── supervisor.py      ← Pattern nâng cao: Supervisor + Workers song song
 ├── chroma_db/             ← Task 4: vector store đã index (sinh ra khi chạy, không tự viết tay)
 ├── tests/
-│   └── test_individual.py ← Chấm điểm phần Task 1-10 (pytest)
+│   ├── test_individual.py ← Chấm điểm phần Task 1-10 (pytest)
+│   └── test_quality.py    ← Regression test câu trả lời và chống hallucination
 ├── group_project/
 │   ├── README.md          ← Hướng dẫn bài tập nhóm
 │   └── evaluation/        ← golden_dataset.json, eval_pipeline.py, results.md
@@ -242,6 +259,11 @@ Viết module **reranking** để chấm lại độ liên quan của kết qu�
 | Cross-encoder reranker | `Qwen/Qwen3-Reranker-0.6B` | Nhẹ, hiệu quả |
 | MMR (Maximal Marginal Relevance) | Tự implement | Giảm trùng lặp, tăng diversity |
 | RRF (Reciprocal Rank Fusion) | Tự implement | Gộp kết quả từ nhiều ranker |
+
+Project này triển khai Qwen3-Reranker theo thứ tự `Ollama → Hugging Face cache →
+bilingual fallback`. Backend Ollama tự dò tag chứa `qwen3-reranker` và có thể cấu
+hình bằng `OLLAMA_RERANKER_MODEL`; mỗi cặp query/document được chấm từ xác suất
+token `yes/no` theo prompt chính thức của Qwen.
 
 **Code mẫu (Jina Reranker via API):**
 ```python

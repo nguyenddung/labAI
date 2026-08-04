@@ -47,6 +47,7 @@ with st.sidebar:
         "Làm sao để đổi phương thức thanh toán đơn hàng?",
         "Quy định về đăng bán sản phẩm cho người bán?",
         "Cách mua hàng trên Shopee của quốc gia khác?",
+        "Đơn hàng Quốc tế thường giao trong bao lâu?",
     ]
     for s in suggestions:
         if st.button(s, use_container_width=True, key=f"sug_{s[:20]}"):
@@ -55,10 +56,19 @@ with st.sidebar:
     st.divider()
     st.subheader("⚙️ Thiết lập")
     top_k = st.slider("Số chunks retrieval (top_k)", 3, 10, 5)
+    if st.button("🗑️ Xóa hội thoại", use_container_width=True):
+        st.session_state["messages"] = []
+        st.session_state["pending_query"] = None
+        st.rerun()
+
+    llm_ready = bool(os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY"))
+    st.caption(
+        "LLM API: đã cấu hình" if llm_ready else "LLM API: chưa cấu hình (dùng trả lời trích xuất)"
+    )
 
     st.divider()
     st.caption("**Kiến trúc hệ thống:**")
-    st.caption("Hybrid Retrieval (Semantic + BM25) → RRF Rerank → PageIndex Fallback → LLM Generation có Citation")
+    st.caption("Semantic + BM25 → Intent routing → RRF + Qwen rerank → Evidence gate/PageIndex → Cited answer")
 
 # =============================================================================
 # SESSION STATE
@@ -87,7 +97,18 @@ for msg in st.session_state.messages:
                     source_name = meta.get("source", "Unknown")
                     doc_type = meta.get("type", "unknown")
                     score = src.get("score", 0)
-                    st.markdown(f"**[{i}] {source_name}** `{doc_type}` | score: `{score:.4f}`")
+                    evidence = float(meta.get("evidence_score", 0) or 0)
+                    st.markdown(
+                        f"**[{i}] {source_name}** `{doc_type}` | "
+                        f"score: `{score:.4f}` | evidence: `{evidence:.3f}`"
+                    )
+                    st.caption(
+                        f"Topic: {meta.get('topic', 'N/A')} · "
+                        f"Route: {meta.get('retrieval_route', src.get('source', 'N/A'))} · "
+                        f"Reranker: {meta.get('reranker', 'N/A')}"
+                    )
+                    if meta.get("source_url"):
+                        st.markdown(f"[Mở nguồn gốc]({meta['source_url']})")
                     st.text(src.get("content", "")[:300] + "...")
                     st.divider()
 
@@ -110,26 +131,26 @@ if query:
     with st.chat_message("assistant"):
         with st.spinner("Đang tìm kiếm tài liệu và tổng hợp câu trả lời..."):
             try:
-                # TODO (Học viên): Tích hợp hàm sinh câu trả lời từ Task 10
-                # Ví dụ:
-                # from src.task10_generation import generate_with_citation
-                # response = generate_with_citation(query, top_k=top_k)
-                # answer = response["answer"]
-                # sources = response.get("sources", [])
-
                 from src.task10_generation import generate_with_citation
-                response = generate_with_citation(query, top_k=top_k)
+                # Không đưa lại câu hỏi vừa append; history chỉ gồm các lượt trước.
+                history = st.session_state.messages[:-1]
+                response = generate_with_citation(
+                    query,
+                    top_k=top_k,
+                    chat_history=history,
+                )
                 answer = response.get("answer", "Chưa thể trả lời.")
                 sources = response.get("sources", [])
+                generation_mode = response.get("generation_mode", "unknown")
+                retrieval_source = response.get("retrieval_source", "none")
 
-            except NotImplementedError:
-                answer = "⚠️ **Task 10 chưa được implement.** Hãy hoàn thành `src/task10_generation.py` để kết nối pipeline vào UI!"
-                sources = []
             except Exception as e:
                 answer = f"❌ **Lỗi khi chạy RAG Pipeline:** {e}"
                 sources = []
 
             st.markdown(answer)
+            if sources:
+                st.caption(f"Retrieval: {retrieval_source} · Generation: {generation_mode}")
 
             if sources:
                 with st.expander(f"📚 Nguồn tham khảo ({len(sources)} chunks)"):
@@ -138,7 +159,18 @@ if query:
                         source_name = meta.get("source", "Unknown")
                         doc_type = meta.get("type", "unknown")
                         score = src.get("score", 0)
-                        st.markdown(f"**[{i}] {source_name}** `{doc_type}` | score: `{score:.4f}`")
+                        evidence = float(meta.get("evidence_score", 0) or 0)
+                        st.markdown(
+                            f"**[{i}] {source_name}** `{doc_type}` | "
+                            f"score: `{score:.4f}` | evidence: `{evidence:.3f}`"
+                        )
+                        st.caption(
+                            f"Topic: {meta.get('topic', 'N/A')} · "
+                            f"Route: {meta.get('retrieval_route', src.get('source', 'N/A'))} · "
+                            f"Reranker: {meta.get('reranker', 'N/A')}"
+                        )
+                        if meta.get("source_url"):
+                            st.markdown(f"[Mở nguồn gốc]({meta['source_url']})")
                         st.text(src.get("content", "")[:300] + "...")
                         st.divider()
 
