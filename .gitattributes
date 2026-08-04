@@ -1,7 +1,5 @@
-chroma_db/chroma.sqlite3 filter=lfs diff=lfs merge=lfs -text
-*.bin filter=lfs diff=lfs merge=lfs -text
-*.pdf filter=lfs diff=lfs merge=lfs -text
-*.bin !text !filter !merge !diff
-*.pdf !text !filter !merge !diff
-*.docx !text !filter !merge !diff
-*.sqlite3 !text !filter !merge !diff
+# Generated/binary assets should never be treated as text diffs.
+*.pdf binary
+*.docx binary
+*.bin binary
+*.sqlite3 binary

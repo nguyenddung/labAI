@@ -6,16 +6,13 @@ import os
 import re
 from datetime import date
 
-from dotenv import load_dotenv
-
-load_dotenv()
-
+from .config import env_bool, env_float, env_int
 from .task9_retrieval_pipeline import retrieve
 from .task6_lexical_search import normalize_text, tokenize
 
-TOP_K = 5
-TOP_P = 0.9
-TEMPERATURE = 0.2
+TOP_K = env_int("GENERATION_TOP_K", 5, minimum=1)
+TOP_P = env_float("LLM_TOP_P", 0.9, minimum=0.0, maximum=1.0)
+TEMPERATURE = env_float("LLM_TEMPERATURE", 0.2, minimum=0.0, maximum=2.0)
 LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-4o-mini")
 
 UNVERIFIED_ANSWER = "Tôi không thể xác minh thông tin này từ nguồn hiện có."
@@ -188,13 +185,13 @@ def _call_llm(
         client = OpenAI(
             api_key=openrouter_key,
             base_url="https://openrouter.ai/api/v1",
-            timeout=float(os.getenv("LLM_TIMEOUT_SECONDS", "30")),
+            timeout=env_float("LLM_TIMEOUT_SECONDS", 30.0, minimum=1.0),
         )
         model = LLM_MODEL
     elif openai_key:
         client = OpenAI(
             api_key=openai_key,
-            timeout=float(os.getenv("LLM_TIMEOUT_SECONDS", "30")),
+            timeout=env_float("LLM_TIMEOUT_SECONDS", 30.0, minimum=1.0),
         )
         model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
     else:
@@ -247,7 +244,7 @@ def generate_with_citation(
     context = format_context(reorder_for_llm(chunks))
     generation_mode = "llm"
     try:
-        if os.getenv("RAG_OFFLINE", "0") == "1":
+        if env_bool("RAG_OFFLINE", False):
             raise RuntimeError("Offline mode enabled")
         answer = _call_llm(query, context, chat_history)
         if not answer:

@@ -1,26 +1,27 @@
-# Cách thanh toán bằng thẻ tín dụng hoặc ghi nợ
-
-**Source:** https://help.shopee.vn/portal/4/article/79545
-
-**Final URL:** https://help.shopee.vn/portal/4/article/79545
-
-**Crawled:** 2026-08-04T15:41:28+07:00
-
-**Platform:** shopee_vietnam
-
-**Language:** vi
-
-**Topic:** credit_debit_card_payment
-
-**Customer role:** buyer
-
+---
+source: Cách thanh toán bằng thẻ tín dụng hoặc ghi nợ
+source_file: shopee_thanh_toan_bang_the_tin_dung_ghi_no.json
+type: news
+title: Cách thanh toán bằng thẻ tín dụng hoặc ghi nợ
+doc_id: shopee_thanh_toan_bang_the_tin_dung_ghi_no
+topic: payments
+subtopic: credit_debit_card_payment
+platform: shopee_vietnam
+language: vi
+aliases: Cách thanh toán bằng thẻ tín dụng hoặc ghi nợ
+source_url: https://help.shopee.vn/portal/4/article/79545
+customer_role: buyer
+date_crawled: 2026-08-04T15:41:28+07:00
+verified_at: N/A
+collection_mode: crawled_snapshot
+word_count: 319
+content_sha256: 5b54201112af0c61ffbaba56c4f3523536c49914ce9a988cf0200d9ca2bb875e
 ---
 
 **1. Hướng dẫn thanh toán bằng thẻ tín dụng/ghi nợ**
  * **Bước 1** : Chọn sản phẩm cần mua > chọn **Mua hàng**
  * **Bước 2** : Chọn phương thức thanh toán > chọn Thanh toán bằng thẻ tín dụng/ghi nợ
 
-![](https://fileproxycdn.cs.susercontent.com/api/v5/service/download/permanent/helpcenter-fe/c0f6770831064be3b8b22d1806fe1f90.gif)
 [**2. Tại sao tôi không thể thanh toán bằng thẻ tín dụng/ghi nợ?**](https://help.shopee.vn/s/article/tai-sao-toi-khong-the-thanh-toan-don-hang-bang-the-tin-dung-ghi-no?previousPage=other%20articles)
  * **Giá trị thanh toán của đơn hàng chưa đạt tối thiểu:**
 

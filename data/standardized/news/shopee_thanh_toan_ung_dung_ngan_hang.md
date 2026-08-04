@@ -1,19 +1,21 @@
-# Thanh toán bằng ứng dụng ngân hàng
-
-**Source:** https://help.shopee.vn/portal/4/article/200848
-
-**Final URL:** https://help.shopee.vn/portal/4/article/200848
-
-**Crawled:** 2026-08-04T15:41:39+07:00
-
-**Platform:** shopee_vietnam
-
-**Language:** vi
-
-**Topic:** bank_application_payment
-
-**Customer role:** buyer
-
+---
+source: Thanh toán bằng ứng dụng ngân hàng
+source_file: shopee_thanh_toan_ung_dung_ngan_hang.json
+type: news
+title: Thanh toán bằng ứng dụng ngân hàng
+doc_id: shopee_thanh_toan_ung_dung_ngan_hang
+topic: payments
+subtopic: bank_application_payment
+platform: shopee_vietnam
+language: vi
+aliases: Thanh toán bằng ứng dụng ngân hàng
+source_url: https://help.shopee.vn/portal/4/article/200848
+customer_role: buyer
+date_crawled: 2026-08-04T15:41:39+07:00
+verified_at: N/A
+collection_mode: crawled_snapshot
+word_count: 418
+content_sha256: 7270d44bbcc35d0ad5d63bf1759cbe4b1d06964335673b0b297c26a2a8a4d9e3
 ---
 
 1. Hình thức thanh toán Ứng dụng ngân hàng (Bank App) là gì?
@@ -26,7 +28,7 @@ Bước 1: Ở trang 'Thanh toán', mục ‘Phương thức thanh toán’ ch�
 Bước 2: Chọn phương thức ‘Ứng dụng Ngân hàng’ và chọn Ngân hàng bạn muốn sử dụng để thanh toán
 Bước 3: Ấn ‘Đặt hàng’ để mở ứng dụng Ngân hàng tương ứng
 Bước 4: Tại ứng dụng ngân hàng, bạn thực hiện đăng nhập vào tài khoản, kiểm tra thông tin giao dịch và xác nhận thanh toán để hoàn tất đặt hàng (các thông tin thanh toán của bạn đã được tự động điền trên giao diện ứng dụng ngân hàng)
-![8a161f226cb147e0b226c266509cada3.gif](https://fileproxycdn.cs.susercontent.com/api/v5/service/download/permanent/helpcenter-fe/8a161f226cb147e0b226c266509cada3.gif)
+
 ****
 3. Các ngân hàng đang hỗ trợ hình thức thanh toán Ứng dụng ngân hàng?
 Hiện tại phương thức thanh toán qua Ứng dụng Ngân hàng chỉ áp dụng đối với một số Ngân hàng nhất định:

@@ -5,6 +5,7 @@ type: news
 title: Nhận biết Hàng Quốc tế trên Shopee Việt Nam
 doc_id: shopee-international-products
 topic: international_orders
+subtopic: international_orders
 platform: shopee_vietnam
 language: vi
 aliases: Hàng Quốc tế, người bán nước ngoài, vận chuyển từ nước ngoài, imported goods
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/79091
 customer_role: buyer
 date_crawled: 2026-08-04T08:18:04.174557+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 160
 content_sha256: 47e6a23005ffddd0a3c4ce21eb3881c557008afe237a5418e9fa41d90c9de10e
 ---

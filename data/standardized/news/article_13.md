@@ -5,6 +5,7 @@ type: news
 title: Hướng dẫn bảo vệ tài khoản Shopee
 doc_id: shopee-account-security
 topic: account_security
+subtopic: account_security
 platform: shopee_vietnam
 language: vi
 aliases: bảo mật, lừa đảo, OTP, mật khẩu, PIN, phishing, security
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/79290
 customer_role: both
 date_crawled: 2026-08-04T08:18:04.176559+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 169
 content_sha256: bdb080defa148e61a6ad9b5c896c1b20dafd4861c7fc6a75974a3746621587c2
 ---

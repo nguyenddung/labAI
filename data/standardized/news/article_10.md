@@ -5,6 +5,7 @@ type: news
 title: Vận chuyển đơn hàng Quốc tế
 doc_id: shopee-international-shipping
 topic: international_shipping
+subtopic: international_shipping
 platform: shopee_vietnam
 language: vi
 aliases: Express International, Standard International, SPX, 7 đến 15 ngày, hải quan
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/79651
 customer_role: buyer
 date_crawled: 2026-08-04T08:18:04.175559+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 162
 content_sha256: 3bacaca76f5a49a84a6139b38bb58e2e929692637370d8c8d623b392cd2975bc
 ---

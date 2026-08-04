@@ -5,6 +5,7 @@ type: news
 title: Đổi phương thức thanh toán cho đơn hàng trả trước
 doc_id: shopee-change-payment-method
 topic: payments
+subtopic: payments
 platform: shopee_vietnam
 language: vi
 aliases: đổi thanh toán, change payment, chờ xác nhận, đơn trả trước
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/79128-Huong-Dan-Doi-Phuong-T
 customer_role: buyer
 date_crawled: 2026-08-04T08:18:04.173557+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 161
 content_sha256: 7cd617de748a690378bf180e8ec958e03bd3f798b78863b1eeb75ed1e1f3f31d
 ---

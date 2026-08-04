@@ -9,14 +9,18 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
 
-STANDARDIZED_DIR = Path(__file__).parent.parent / "data" / "standardized"
-CHROMA_DIR = Path(__file__).parent.parent / "chroma_db"
+from .config import PROJECT_DIR, env_bool, env_int, env_path
+
+STANDARDIZED_DIR = env_path("STANDARDIZED_DIR", PROJECT_DIR / "data" / "standardized")
+CHROMA_DIR = env_path("CHROMA_DIR", PROJECT_DIR / "chroma_db")
 
 # Recursive character splitting keeps Markdown paragraphs/headings intact before
 # falling back to sentence/word boundaries. 500 characters fits focused policy
 # clauses; a 50-character overlap keeps conditions around a boundary together.
-CHUNK_SIZE = 500
-CHUNK_OVERLAP = 50
+CHUNK_SIZE = env_int("CHUNK_SIZE", 500, minimum=100)
+CHUNK_OVERLAP = env_int("CHUNK_OVERLAP", 50, minimum=0)
+if CHUNK_OVERLAP >= CHUNK_SIZE:
+    raise ValueError("CHUNK_OVERLAP must be smaller than CHUNK_SIZE")
 CHUNKING_METHOD = "recursive"
 
 # This 384-dimensional model is multilingual, small enough for a classroom CPU,
@@ -26,9 +30,34 @@ EMBEDDING_MODEL = os.getenv(
     "EMBEDDING_MODEL",
     "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
 )
-EMBEDDING_DIM = 384
+EMBEDDING_DIM = env_int("EMBEDDING_DIM", 384, minimum=32)
+EMBEDDING_BATCH_SIZE = env_int("EMBEDDING_BATCH_SIZE", 16, minimum=1)
 VECTOR_STORE = "chromadb"
-COLLECTION_NAME = "ecommerce_support_docs"
+COLLECTION_NAME = os.getenv("CHROMA_COLLECTION", "ecommerce_support_docs").strip()
+if not COLLECTION_NAME:
+    raise ValueError("CHROMA_COLLECTION cannot be empty")
+
+
+def _standardized_markdown_files() -> list[Path]:
+    """Return retrievable documents, excluding JSON metadata sidecars."""
+    if not STANDARDIZED_DIR.exists():
+        return []
+    return [
+        path
+        for path in sorted(STANDARDIZED_DIR.rglob("*.md"))
+        if path.name != "documents_metadata.md" and not path.name.endswith(".metadata.md")
+    ]
+
+
+def corpus_fingerprint() -> str:
+    """Hash paths and bytes so a changed corpus automatically invalidates Chroma."""
+    digest = hashlib.sha256()
+    for path in _standardized_markdown_files():
+        digest.update(str(path.relative_to(STANDARDIZED_DIR)).replace("\\", "/").encode())
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
 
 
 def _parse_front_matter(text: str) -> tuple[dict, str]:
@@ -49,9 +78,7 @@ def _parse_front_matter(text: str) -> tuple[dict, str]:
 def load_documents() -> list[dict]:
     """Read all non-empty Markdown documents with normalized metadata."""
     documents: list[dict] = []
-    if not STANDARDIZED_DIR.exists():
-        return documents
-    for md_file in sorted(STANDARDIZED_DIR.rglob("*.md")):
+    for md_file in _standardized_markdown_files():
         raw = md_file.read_text(encoding="utf-8-sig").strip()
         if not raw:
             continue
@@ -137,11 +164,21 @@ def get_embedding_model():
     """Load the multilingual SentenceTransformer once, preferring cached weights."""
     from sentence_transformers import SentenceTransformer
 
-    allow_downloads = os.getenv("RAG_ALLOW_MODEL_DOWNLOADS", "0") == "1"
+    allow_downloads = env_bool("RAG_ALLOW_MODEL_DOWNLOADS", False)
     return SentenceTransformer(
         EMBEDDING_MODEL,
         local_files_only=not allow_downloads,
     )
+
+
+@lru_cache(maxsize=1)
+def get_embedding_backend() -> str:
+    """Resolve and freeze the embedding space used by indexing and querying."""
+    try:
+        get_embedding_model()
+        return f"sentence_transformers:{EMBEDDING_MODEL}"
+    except Exception:
+        return f"hashing_char_ngram:{EMBEDDING_DIM}"
 
 
 def encode_texts(texts: Iterable[str]) -> list[list[float]]:
@@ -149,26 +186,26 @@ def encode_texts(texts: Iterable[str]) -> list[list[float]]:
     values = [str(text) for text in texts]
     if not values:
         return []
-    try:
+    if get_embedding_backend().startswith("sentence_transformers:"):
         model = get_embedding_model()
         embeddings = model.encode(
             values,
-            batch_size=16,
+            batch_size=EMBEDDING_BATCH_SIZE,
             show_progress_bar=False,
             normalize_embeddings=True,
         )
         return embeddings.tolist()
-    except Exception:
-        from sklearn.feature_extraction.text import HashingVectorizer
 
-        vectorizer = HashingVectorizer(
-            n_features=EMBEDDING_DIM,
-            analyzer="char_wb",
-            ngram_range=(3, 5),
-            alternate_sign=False,
-            norm="l2",
-        )
-        return vectorizer.transform(values).toarray().astype("float32").tolist()
+    from sklearn.feature_extraction.text import HashingVectorizer
+
+    vectorizer = HashingVectorizer(
+        n_features=EMBEDDING_DIM,
+        analyzer="char_wb",
+        ngram_range=(3, 5),
+        alternate_sign=False,
+        norm="l2",
+    )
+    return vectorizer.transform(values).toarray().astype("float32").tolist()
 
 
 def embed_chunks(chunks: list[dict]) -> list[dict]:
@@ -188,6 +225,34 @@ def get_chroma_client():
     return chromadb.PersistentClient(path=str(CHROMA_DIR))
 
 
+def _index_metadata() -> dict:
+    signature_payload = "|".join(
+        (
+            get_embedding_backend(),
+            str(CHUNK_SIZE),
+            str(CHUNK_OVERLAP),
+            CHUNKING_METHOD,
+            corpus_fingerprint(),
+        )
+    )
+    return {
+        "hnsw:space": "cosine",
+        "embedding_model": EMBEDDING_MODEL,
+        "embedding_backend": get_embedding_backend(),
+        "chunk_size": CHUNK_SIZE,
+        "chunk_overlap": CHUNK_OVERLAP,
+        "chunking_method": CHUNKING_METHOD,
+        "corpus_fingerprint": corpus_fingerprint(),
+        "index_signature": hashlib.sha256(signature_payload.encode()).hexdigest(),
+    }
+
+
+def _collection_matches_config(collection) -> bool:
+    actual = collection.metadata or {}
+    expected = _index_metadata()
+    return all(str(actual.get(key)) == str(value) for key, value in expected.items())
+
+
 def index_to_vectorstore(chunks: list[dict], reset: bool = True):
     """Upsert chunks into the persistent cosine Chroma collection."""
     if not chunks:
@@ -203,7 +268,7 @@ def index_to_vectorstore(chunks: list[dict], reset: bool = True):
             pass
     collection = client.get_or_create_collection(
         name=COLLECTION_NAME,
-        metadata={"hnsw:space": "cosine", "embedding_model": EMBEDDING_MODEL},
+        metadata=_index_metadata(),
     )
     identifiers = []
     for chunk in chunks:
@@ -224,7 +289,7 @@ def get_collection(auto_build: bool = True):
     client = get_chroma_client()
     try:
         collection = client.get_collection(COLLECTION_NAME)
-        if collection.count() > 0:
+        if collection.count() > 0 and _collection_matches_config(collection):
             return collection
     except Exception:
         collection = None
@@ -244,7 +309,7 @@ def run_pipeline():
     collection = index_to_vectorstore(embedded, reset=True)
     print(
         f"Indexed {collection.count()} chunks from {len(documents)} documents "
-        f"with {EMBEDDING_MODEL} into {CHROMA_DIR}"
+        f"with {get_embedding_backend()} into {CHROMA_DIR}"
     )
 
 

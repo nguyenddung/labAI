@@ -5,6 +5,7 @@ type: news
 title: Cách mua và đặt hàng trên Shopee Việt Nam
 doc_id: shopee-place-order
 topic: ordering
+subtopic: ordering
 platform: shopee_vietnam
 language: vi
 aliases: mua hàng, đặt hàng, giỏ hàng, mua ngay, checkout, order
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/79180
 customer_role: buyer
 date_crawled: 2026-08-04T08:18:04.174557+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 167
 content_sha256: 9e2d7d4142eaf7d1726c477a5b730d31d340cca8ee576505fb5e484a9746affd
 ---

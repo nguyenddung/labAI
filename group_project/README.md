@@ -60,6 +60,7 @@ fallback local có đánh dấu rõ để demo không bị gián đoạn.
 # Từ thư mục DAY08_2A202601118_NguyenMaiHoangAnh
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 # CP1: tạo snapshot, crawl/seed và chuẩn hóa
 python -m src.task1_collect_legal_docs
@@ -77,11 +78,19 @@ python -m pytest tests/test_quality.py -v
 streamlit run app.py
 ```
 
+Các giá trị chunking, embedding, Chroma, retrieval threshold, Ollama, PageIndex và
+LLM đều được khai báo trong `.env.example`. `src/config.py` nạp `.env` theo đường
+dẫn project và báo lỗi rõ ràng nếu boolean/số/threshold không hợp lệ. Chroma lưu
+fingerprint của corpus cùng cấu hình embedding/chunking và tự rebuild khi chúng đổi.
+
 Để Crawl4AI tải lại nội dung, cài Chromium bằng `python -m playwright install chromium`
 rồi đặt `RAG_ENABLE_CRAWLING=1`. Task 7 mặc định tìm model Qwen3-Reranker trong
 Ollama tại `http://127.0.0.1:11434`; nếu tag khác, đặt `OLLAMA_RERANKER_MODEL`.
 Hãy mở Ollama Desktop hoặc chạy `ollama serve`, rồi dùng `ollama list` để kiểm tra
 tag. Nếu Ollama chạy ở máy/WSL khác, đặt `OLLAMA_BASE_URL` tới API có thể truy cập.
+Không phải mọi bản GGUF cộng đồng đều xuất được logit `yes/no`; backend `auto` sẽ
+probe một lần, ghi `reranker_fallback_reason` và cách ly tag không tương thích để
+không làm chậm các câu hỏi tiếp theo.
 Để cho phép tải model chưa có trong Hugging Face cache, đặt `RAG_ALLOW_MODEL_DOWNLOADS=1`.
 Không cần khóa PageIndex để chạy demo vì local structural fallback luôn sẵn có.
 

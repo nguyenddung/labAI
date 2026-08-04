@@ -5,6 +5,7 @@ type: news
 title: Chính sách trả hàng và hoàn tiền Shopee
 doc_id: shopee-return-refund-policy
 topic: returns_refunds
+subtopic: returns_refunds
 platform: shopee_vietnam
 language: vi
 aliases: trả hàng, hoàn tiền, return, refund, 15 ngày, 24 giờ
@@ -12,6 +13,7 @@ source_url: https://help.shopee.vn/portal/4/article/77251?seo=1
 customer_role: both
 date_crawled: 2026-08-04T08:18:04.171558+00:00
 verified_at: 2026-08-04
+collection_mode: verified_snapshot
 word_count: 242
 content_sha256: 9fb8ca8c8e9104b010b9b6e2eaf1c7d06fdf642d41f0bcfa31a4ebf5ee63a416
 ---

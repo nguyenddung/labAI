@@ -4,7 +4,7 @@ emoji: 🛒
 colorFrom: blue
 colorTo: indigo
 sdk: streamlit
-sdk_version: "1.35.0"
+sdk_version: "1.60.0"
 app_file: app.py
 pinned: false
 ---
@@ -27,7 +27,7 @@ Xây dựng một RAG pipeline thực tế, end-to-end, từ thu thập dữ li�
 
 **Chính sách thương mại điện tử** (thanh toán, đổi trả/hoàn tiền, quy định người bán, quyền riêng tư) + **Hướng dẫn hỗ trợ khách hàng** (theo dõi đơn hàng, bằng chứng hoàn tiền, thay đổi phương thức thanh toán)
 
-Dữ liệu mẫu trong repo gồm 14 snapshot có dẫn URL từ trang trợ giúp công khai của
+Dữ liệu mẫu trong repo gồm 6 PDF và 19 JSON có dẫn URL từ trang trợ giúp công khai của
 **Shopee Việt Nam**, bao phủ đặt hàng, thanh toán, vận chuyển, đơn quốc tế, đổi
 trả, người bán, bảo mật và quyền riêng tư. Đặt `RAG_ENABLE_CRAWLING=1` để
 Crawl4AI thử làm mới nội dung; nếu trang JavaScript không trả thân bài, script giữ
@@ -36,11 +36,11 @@ snapshot đã gắn nguồn để pipeline vẫn tái tạo được.
 ## Trạng thái triển khai
 
 - CP0: môi trường và biến cấu hình mẫu đã sẵn sàng.
-- CP1: 3 PDF, 14 JSON và 17 Markdown đã được tạo/chuẩn hóa.
-- CP2: 42 chunks đã index trong Chroma; semantic search và BM25 song ngữ hoạt động.
+- CP1: 6 PDF, 19 JSON và 25 tài liệu Markdown dùng cho retrieval đã được chuẩn hóa.
+- CP2: 237 chunks đã index trong Chroma; index tự rebuild khi corpus/config thay đổi.
 - CP3: intent routing, RRF fusion, Qwen3-Reranker-0.6B, evidence gate và
   PageIndex/local structural fallback.
-- CP4: pipeline Task 1–10 đạt `35 passed`; thêm 7 regression/unit test chất lượng RAG.
+- CP4: pipeline Task 1–10 đạt `35 passed`; thêm 13 regression/unit test chất lượng RAG.
 - CP5: nhóm T010 chọn **Yêu cầu 1 — RAG Chatbot**: Streamlit, citation,
   conversation memory và hiển thị nguồn.
 
@@ -61,6 +61,7 @@ K4-Day08-RAG-Pipeline-Starter/
 │   └── standardized/      ← Task 3: converted markdown files
 ├── src/
 │   ├── __init__.py
+│   ├── config.py              ← Nạp/kiểm tra cấu hình .env dùng chung
 │   ├── task1_collect_legal_docs.py
 │   ├── task2_crawl_news.py
 │   ├── task3_convert_markdown.py
@@ -264,6 +265,8 @@ Project này triển khai Qwen3-Reranker theo thứ tự `Ollama → Hugging Fac
 bilingual fallback`. Backend Ollama tự dò tag chứa `qwen3-reranker` và có thể cấu
 hình bằng `OLLAMA_RERANKER_MODEL`; mỗi cặp query/document được chấm từ xác suất
 token `yes/no` theo prompt chính thức của Qwen.
+Chế độ `auto` probe một cặp trước; tag GGUF nào không trả được `yes/no` sẽ bị cách
+ly trong tiến trình hiện tại để các truy vấn sau chuyển fallback ngay, không lặp timeout.
 
 **Code mẫu (Jina Reranker via API):**
 ```python
