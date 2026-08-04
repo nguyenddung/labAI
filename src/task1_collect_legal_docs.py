@@ -121,3 +121,6 @@ def collect_legal_docs(overwrite: bool = False) -> list[Path]:
 
 if __name__ == "__main__":
     collect_legal_docs()
+
+    main()
+    print("done")
