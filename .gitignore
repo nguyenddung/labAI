@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+eggs/
+*.egg-info/
+parts/
+sdist/
+var/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python test and cache
+.pytest_cache/
+
+# Project runtime artifacts
+output/
+logging/
+logging/*.jsonl
+logging/*.json
+
+# Local env
+.env
+
+# in-memory dumps
+logging/in_memory_outputs.json
