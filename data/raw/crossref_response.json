@@ -4,7 +4,7 @@
   "message-version": "1.0.0",
   "message": {
     "facets": {},
-    "total-results": 988469,
+    "total-results": 988529,
     "items": [
       {
         "indexed": {
@@ -232,7 +232,7 @@
           "date-time": "2026-07-22T12:05:07Z",
           "timestamp": 1784721907000
         },
-        "score": 30.627254,
+        "score": 30.628128,
         "resource": {
           "primary": {
             "URL": "https://onlinelibrary.wiley.com/doi/10.1002/9781394374717.ch03"
@@ -418,7 +418,7 @@
           "date-time": "2025-12-09T16:18:01Z",
           "timestamp": 1765297081000
         },
-        "score": 30.102364,
+        "score": 30.100359,
         "resource": {
           "primary": {
             "URL": "https://medium.com/@researchgraph/efficient-information-retrieval-and-response-generation-with-retrieval-augmented-generation-rag-e46c2282b7c2"
@@ -767,7 +767,7 @@
           "date-time": "2026-07-22T12:04:23Z",
           "timestamp": 1784721863000
         },
-        "score": 30.096928,
+        "score": 30.09961,
         "resource": {
           "primary": {
             "URL": "https://onlinelibrary.wiley.com/doi/10.1002/9781394374717.ch07"
@@ -929,7 +929,7 @@
           "date-time": "2025-12-09T16:18:01Z",
           "timestamp": 1765297081000
         },
-        "score": 30.082264,
+        "score": 30.08292,
         "resource": {
           "primary": {
             "URL": "https://medium.com/@researchgraph/efficient-information-retrieval-and-response-generation-with-retrieval-augmented-generation-rag-e46c2282b7c2"
@@ -1400,7 +1400,7 @@
           "date-time": "2025-05-19T11:01:45Z",
           "timestamp": 1747652505000
         },
-        "score": 29.831902,
+        "score": 29.832485,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=5253805"
@@ -1532,7 +1532,7 @@
           "date-time": "2025-07-04T16:51:21Z",
           "timestamp": 1751647881000
         },
-        "score": 29.768494,
+        "score": 29.769506,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=5316632"
@@ -1697,7 +1697,7 @@
           "date-time": "2026-01-02T00:06:41Z",
           "timestamp": 1767312401000
         },
-        "score": 29.67751,
+        "score": 29.678549,
         "resource": {
           "primary": {
             "URL": "https://link.springer.com/10.1007/979-8-8688-1808-0_1"
@@ -1877,7 +1877,7 @@
           "date-time": "2026-01-02T00:05:58Z",
           "timestamp": 1767312358000
         },
-        "score": 29.43654,
+        "score": 29.435898,
         "resource": {
           "primary": {
             "URL": "https://link.springer.com/10.1007/979-8-8688-1808-0_2"
@@ -2057,7 +2057,7 @@
           "date-time": "2026-01-02T00:17:54Z",
           "timestamp": 1767313074000
         },
-        "score": 29.357964,
+        "score": 29.35841,
         "resource": {
           "primary": {
             "URL": "https://link.springer.com/10.1007/979-8-8688-1808-0_3"
@@ -2211,7 +2211,7 @@
           "date-time": "2026-07-22T12:03:39Z",
           "timestamp": 1784721819000
         },
-        "score": 29.239868,
+        "score": 29.237389,
         "resource": {
           "primary": {
             "URL": "https://onlinelibrary.wiley.com/doi/10.1002/9781394374717.fmatter"
@@ -2686,7 +2686,7 @@
           "date-time": "2026-08-03T21:21:26Z",
           "timestamp": 1785792086000
         },
-        "score": 28.952087,
+        "score": 28.952923,
         "resource": {
           "primary": {
             "URL": "https://onlinelibrary.wiley.com/doi/10.1002/9781394336128.ch2"
@@ -2806,7 +2806,7 @@
           "date-time": "2026-01-15T23:02:28Z",
           "timestamp": 1768518148000
         },
-        "score": 28.919752,
+        "score": 28.919132,
         "degree": [
           "M.Phil."
         ],
@@ -2913,7 +2913,7 @@
           "date-time": "2025-04-17T17:10:24Z",
           "timestamp": 1744909824000
         },
-        "score": 28.901434,
+        "score": 28.882061,
         "resource": {
           "primary": {
             "URL": "https://www.qeios.com/read/70QGZW"
@@ -3037,7 +3037,7 @@
           "date-time": "2025-03-29T06:43:39Z",
           "timestamp": 1743230619000
         },
-        "score": 28.858362,
+        "score": 28.85858,
         "resource": {
           "primary": {
             "URL": "https://www.qeios.com/read/4L83F7"
@@ -3169,7 +3169,7 @@
           "date-time": "2026-01-14T19:12:23Z",
           "timestamp": 1768417943000
         },
-        "score": 28.83672,
+        "score": 28.836191,
         "degree": [
           "Master of Science in Computer Science (MSCS)"
         ],
@@ -3287,7 +3287,7 @@
           "date-time": "2026-01-14T19:12:50Z",
           "timestamp": 1768417970000
         },
-        "score": 28.819355,
+        "score": 28.82499,
         "degree": [
           "Master of Science in Computer Science (MSCS)"
         ],
@@ -3392,7 +3392,7 @@
           "date-time": "2025-11-08T08:23:36Z",
           "timestamp": 1762590216000
         },
-        "score": 28.71709,
+        "score": 28.717747,
         "resource": {
           "primary": {
             "URL": "https://www.ijsr.net/getabstract.php?paperid=SR251104092705"
@@ -3689,7 +3689,7 @@
           "date-time": "2026-02-05T10:35:38Z",
           "timestamp": 1770287738000
         },
-        "score": 28.50925,
+        "score": 28.511187,
         "resource": {
           "primary": {
             "URL": "https://www.mdpi.com/2673-4591/120/1/47"
@@ -3805,7 +3805,7 @@
           "date-time": "2025-04-17T13:18:42Z",
           "timestamp": 1744895922000
         },
-        "score": 28.426102,
+        "score": 28.426645,
         "resource": {
           "primary": {
             "URL": "https://www.qeios.com/read/NTH9EY"
@@ -3914,7 +3914,7 @@
           "date-time": "2026-02-24T17:52:14Z",
           "timestamp": 1771955534000
         },
-        "score": 28.383312,
+        "score": 28.38282,
         "resource": {
           "primary": {
             "URL": "https://dr.lib.iastate.edu/handle/20.500.12876/106166"
@@ -4101,7 +4101,7 @@
           "date-time": "2025-12-09T20:06:32Z",
           "timestamp": 1765310792000
         },
-        "score": 28.360699,
+        "score": 28.360256,
         "resource": {
           "primary": {
             "URL": "https://hub.researchgraph.org/understanding-retrieval-pitfalls-challenges-faced-by-retrieval-augmented-generation-rag-models/"
@@ -4140,6 +4140,187 @@
           ]
         },
         "subtype": "other"
+      },
+      {
+        "indexed": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              3
+            ]
+          ],
+          "date-time": "2026-02-03T10:52:52Z",
+          "timestamp": 1770115972341,
+          "version": "3.49.0"
+        },
+        "reference-count": 0,
+        "publisher": "Universitas Muhammadiyah Bengkulu",
+        "issue": "1",
+        "license": [
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2026,
+                  1,
+                  23
+                ]
+              ],
+              "date-time": "2026-01-23T00:00:00Z",
+              "timestamp": 1769126400000
+            },
+            "content-version": "unspecified",
+            "delay-in-days": 0,
+            "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+          }
+        ],
+        "content-domain": {
+          "domain": [],
+          "crossmark-restriction": false
+        },
+        "short-container-title": [
+          "JSAI"
+        ],
+        "abstract": "<jats:p>This study evaluated retrieval methods in the implementation of a domain-specific chatbot based on Retrieval-Augmented Generation to improve information accuracy and relevance while reducing hallucination risks. The primary problem addressed was the incorrect selection and prioritization of contextual documents in chatbot systems built on large language models, particularly in technical domains. An experimental approach was applied by comparing three retrieval strategies: lexical retrieval based on term frequency–inverse document frequency, semantic retrieval using vector representations, and a hybrid retrieval method combining lexical and semantic signals. System performance was measured using Recall at different ranking thresholds and Mean Reciprocal Rank to assess both document discovery and ranking quality. The results demonstrated that lexical retrieval achieved the highest precision at the top-ranked position, while semantic retrieval showed reduced effectiveness due to semantic drift in technical documents. The hybrid approach improved mid-range recall performance but still exhibited ranking ambiguity for top-ranked results. These findings indicated that retrieval quality in Retrieval-Augmented Generation systems depended more on effective ranking and context prioritization than on document availability alone. The study concluded that systematic evaluation of retrieval methods was essential for developing reliable domain-specific chatbots.</jats:p>",
+        "DOI": "10.36085/jsai.v9i1.9897",
+        "type": "journal-article",
+        "created": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              3
+            ]
+          ],
+          "date-time": "2026-02-03T01:26:33Z",
+          "timestamp": 1770081993000
+        },
+        "page": "105-111",
+        "source": "Crossref",
+        "is-referenced-by-count": 0,
+        "title": [
+          "Evaluation of Retrieval Methods in Domain-Specific Chatbots Based on Retrieval-Augmented Generation",
+          "Evaluasi Metode Retrieval pada Chatbot Domain Khusus Berbasis Retrieval-Augmented Generation"
+        ],
+        "prefix": "10.36085",
+        "volume": "9",
+        "author": [
+          {
+            "given": "Asmaidin",
+            "family": "Asmaidin",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Cahyono",
+            "family": "Budy Santoso",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "member": "21919",
+        "published-online": {
+          "date-parts": [
+            [
+              2026,
+              1,
+              23
+            ]
+          ]
+        },
+        "container-title": [
+          "JSAI (Journal Scientific and Applied Informatics)"
+        ],
+        "link": [
+          {
+            "URL": "https://jurnal.umb.ac.id/index.php/JSAI/article/download/9897/5788",
+            "content-type": "application/pdf",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://jurnal.umb.ac.id/index.php/JSAI/article/download/9897/5788",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "deposited": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              3
+            ]
+          ],
+          "date-time": "2026-02-03T01:26:39Z",
+          "timestamp": 1770081999000
+        },
+        "score": 28.358578,
+        "resource": {
+          "primary": {
+            "URL": "https://jurnal.umb.ac.id/index.php/JSAI/article/view/9897"
+          }
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2026,
+              1,
+              23
+            ]
+          ]
+        },
+        "references-count": 0,
+        "journal-issue": {
+          "issue": "1",
+          "published-online": {
+            "date-parts": [
+              [
+                2025,
+                12,
+                30
+              ]
+            ]
+          }
+        },
+        "URL": "https://doi.org/10.36085/jsai.v9i1.9897",
+        "ISSN": [
+          "2614-3054",
+          "2614-3062"
+        ],
+        "issn-type": [
+          {
+            "value": "2614-3054",
+            "type": "electronic"
+          },
+          {
+            "value": "2614-3062",
+            "type": "print"
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              1,
+              23
+            ]
+          ]
+        }
       },
       {
         "indexed": {
@@ -4284,7 +4465,7 @@
           "date-time": "2025-10-01T22:31:40Z",
           "timestamp": 1759357900000
         },
-        "score": 28.351868,
+        "score": 28.352535,
         "resource": {
           "primary": {
             "URL": "https://submissoesrevistarcmos.com.br/rcmos/article/view/736"
@@ -4525,7 +4706,7 @@
           "date-time": "2025-12-09T20:06:35Z",
           "timestamp": 1765310795000
         },
-        "score": 28.331509,
+        "score": 28.331928,
         "resource": {
           "primary": {
             "URL": "https://hub.researchgraph.org/understanding-retrieval-pitfalls-challenges-faced-by-retrieval-augmented-generation-rag-models/"
@@ -4564,187 +4745,6 @@
           ]
         },
         "subtype": "other"
-      },
-      {
-        "indexed": {
-          "date-parts": [
-            [
-              2026,
-              2,
-              3
-            ]
-          ],
-          "date-time": "2026-02-03T10:52:52Z",
-          "timestamp": 1770115972341,
-          "version": "3.49.0"
-        },
-        "reference-count": 0,
-        "publisher": "Universitas Muhammadiyah Bengkulu",
-        "issue": "1",
-        "license": [
-          {
-            "start": {
-              "date-parts": [
-                [
-                  2026,
-                  1,
-                  23
-                ]
-              ],
-              "date-time": "2026-01-23T00:00:00Z",
-              "timestamp": 1769126400000
-            },
-            "content-version": "unspecified",
-            "delay-in-days": 0,
-            "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
-          }
-        ],
-        "content-domain": {
-          "domain": [],
-          "crossmark-restriction": false
-        },
-        "short-container-title": [
-          "JSAI"
-        ],
-        "abstract": "<jats:p>This study evaluated retrieval methods in the implementation of a domain-specific chatbot based on Retrieval-Augmented Generation to improve information accuracy and relevance while reducing hallucination risks. The primary problem addressed was the incorrect selection and prioritization of contextual documents in chatbot systems built on large language models, particularly in technical domains. An experimental approach was applied by comparing three retrieval strategies: lexical retrieval based on term frequency–inverse document frequency, semantic retrieval using vector representations, and a hybrid retrieval method combining lexical and semantic signals. System performance was measured using Recall at different ranking thresholds and Mean Reciprocal Rank to assess both document discovery and ranking quality. The results demonstrated that lexical retrieval achieved the highest precision at the top-ranked position, while semantic retrieval showed reduced effectiveness due to semantic drift in technical documents. The hybrid approach improved mid-range recall performance but still exhibited ranking ambiguity for top-ranked results. These findings indicated that retrieval quality in Retrieval-Augmented Generation systems depended more on effective ranking and context prioritization than on document availability alone. The study concluded that systematic evaluation of retrieval methods was essential for developing reliable domain-specific chatbots.</jats:p>",
-        "DOI": "10.36085/jsai.v9i1.9897",
-        "type": "journal-article",
-        "created": {
-          "date-parts": [
-            [
-              2026,
-              2,
-              3
-            ]
-          ],
-          "date-time": "2026-02-03T01:26:33Z",
-          "timestamp": 1770081993000
-        },
-        "page": "105-111",
-        "source": "Crossref",
-        "is-referenced-by-count": 0,
-        "title": [
-          "Evaluation of Retrieval Methods in Domain-Specific Chatbots Based on Retrieval-Augmented Generation",
-          "Evaluasi Metode Retrieval pada Chatbot Domain Khusus Berbasis Retrieval-Augmented Generation"
-        ],
-        "prefix": "10.36085",
-        "volume": "9",
-        "author": [
-          {
-            "given": "Asmaidin",
-            "family": "Asmaidin",
-            "sequence": "first",
-            "affiliation": [],
-            "role": [
-              {
-                "role": "author",
-                "vocabulary": "crossref"
-              }
-            ]
-          },
-          {
-            "given": "Cahyono",
-            "family": "Budy Santoso",
-            "sequence": "additional",
-            "affiliation": [],
-            "role": [
-              {
-                "role": "author",
-                "vocabulary": "crossref"
-              }
-            ]
-          }
-        ],
-        "member": "21919",
-        "published-online": {
-          "date-parts": [
-            [
-              2026,
-              1,
-              23
-            ]
-          ]
-        },
-        "container-title": [
-          "JSAI (Journal Scientific and Applied Informatics)"
-        ],
-        "link": [
-          {
-            "URL": "https://jurnal.umb.ac.id/index.php/JSAI/article/download/9897/5788",
-            "content-type": "application/pdf",
-            "content-version": "vor",
-            "intended-application": "text-mining"
-          },
-          {
-            "URL": "https://jurnal.umb.ac.id/index.php/JSAI/article/download/9897/5788",
-            "content-type": "unspecified",
-            "content-version": "vor",
-            "intended-application": "similarity-checking"
-          }
-        ],
-        "deposited": {
-          "date-parts": [
-            [
-              2026,
-              2,
-              3
-            ]
-          ],
-          "date-time": "2026-02-03T01:26:39Z",
-          "timestamp": 1770081999000
-        },
-        "score": 28.30916,
-        "resource": {
-          "primary": {
-            "URL": "https://jurnal.umb.ac.id/index.php/JSAI/article/view/9897"
-          }
-        },
-        "issued": {
-          "date-parts": [
-            [
-              2026,
-              1,
-              23
-            ]
-          ]
-        },
-        "references-count": 0,
-        "journal-issue": {
-          "issue": "1",
-          "published-online": {
-            "date-parts": [
-              [
-                2025,
-                12,
-                30
-              ]
-            ]
-          }
-        },
-        "URL": "https://doi.org/10.36085/jsai.v9i1.9897",
-        "ISSN": [
-          "2614-3054",
-          "2614-3062"
-        ],
-        "issn-type": [
-          {
-            "value": "2614-3054",
-            "type": "electronic"
-          },
-          {
-            "value": "2614-3062",
-            "type": "print"
-          }
-        ],
-        "published": {
-          "date-parts": [
-            [
-              2026,
-              1,
-              23
-            ]
-          ]
-        }
       },
       {
         "indexed": {
@@ -4818,7 +4818,7 @@
           "date-time": "2025-07-04T13:30:48Z",
           "timestamp": 1751635848000
         },
-        "score": 28.304268,
+        "score": 28.30412,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=5295044"
@@ -4938,7 +4938,7 @@
           "date-time": "2025-02-10T15:18:22Z",
           "timestamp": 1739200702000
         },
-        "score": 28.246227,
+        "score": 28.247314,
         "resource": {
           "primary": {
             "URL": "https://ijrpr.com/uploads/V6ISSUE1/IJRPR38131.pdf"
@@ -5121,7 +5121,7 @@
           "date-time": "2026-01-13T03:56:08Z",
           "timestamp": 1768276568000
         },
-        "score": 28.110937,
+        "score": 28.10669,
         "resource": {
           "primary": {
             "URL": "https://ijins.umsida.ac.id/index.php/ijins/article/view/1836"
@@ -5268,7 +5268,7 @@
           "date-time": "2026-07-01T12:47:08Z",
           "timestamp": 1782910028000
         },
-        "score": 28.074795,
+        "score": 28.07579,
         "resource": {
           "primary": {
             "URL": "https://aclanthology.org/2026.magmar-main.3"
@@ -5290,107 +5290,6 @@
             ]
           ]
         }
-      },
-      {
-        "institution": [
-          {
-            "name": "The Hong Kong University of Science and Technology",
-            "acronym": [
-              "HKUST"
-            ],
-            "place": [
-              "Clear Water Bay, Kowloon, Hong Kong"
-            ]
-          }
-        ],
-        "indexed": {
-          "date-parts": [
-            [
-              2025,
-              9,
-              19
-            ]
-          ],
-          "date-time": "2025-09-19T08:58:45Z",
-          "timestamp": 1758272325289,
-          "version": "3.44.0"
-        },
-        "reference-count": 0,
-        "publisher": "The Hong Kong University of Science and Technology Library",
-        "content-domain": {
-          "domain": [],
-          "crossmark-restriction": false
-        },
-        "DOI": "10.14711/thesis-hdl152412",
-        "type": "dissertation",
-        "created": {
-          "date-parts": [
-            [
-              2025,
-              9,
-              18
-            ]
-          ],
-          "date-time": "2025-09-18T23:04:01Z",
-          "timestamp": 1758236641000
-        },
-        "approved": {
-          "date-parts": [
-            [
-              2025
-            ]
-          ]
-        },
-        "source": "Crossref",
-        "is-referenced-by-count": 0,
-        "title": [
-          "Innovative Approaches to Data Curation and Retrieval-Augmented Generation: From Annotation and Preparation to Retrieval."
-        ],
-        "prefix": "10.14711",
-        "author": [
-          {
-            "given": "Yushi",
-            "family": "Sun",
-            "sequence": "first",
-            "affiliation": [],
-            "role": [
-              {
-                "role": "author",
-                "vocabulary": "crossref"
-              }
-            ]
-          }
-        ],
-        "member": "5801",
-        "deposited": {
-          "date-parts": [
-            [
-              2025,
-              9,
-              18
-            ]
-          ],
-          "date-time": "2025-09-18T23:04:03Z",
-          "timestamp": 1758236643000
-        },
-        "score": 28.012154,
-        "degree": [
-          "Ph.D."
-        ],
-        "resource": {
-          "primary": {
-            "URL": "https://hdl.handle.net/1783.1/152412"
-          }
-        },
-        "issued": {
-          "date-parts": [
-            [
-              null
-            ]
-          ]
-        },
-        "references-count": 0,
-        "URL": "https://doi.org/10.14711/thesis-hdl152412"
       },
       {
         "indexed": {
@@ -5518,7 +5417,7 @@
           "date-time": "2026-07-03T13:29:48Z",
           "timestamp": 1783085388000
         },
-        "score": 28.00811,
+        "score": 28.008623,
         "resource": {
           "primary": {
             "URL": "https://sciproj.ptcris.pt/103951DFA"
@@ -5534,6 +5433,107 @@
           ]
         },
         "URL": "https://doi.org/10.54499/2025.03050.bd"
+      },
+      {
+        "institution": [
+          {
+            "name": "The Hong Kong University of Science and Technology",
+            "acronym": [
+              "HKUST"
+            ],
+            "place": [
+              "Clear Water Bay, Kowloon, Hong Kong"
+            ]
+          }
+        ],
+        "indexed": {
+          "date-parts": [
+            [
+              2025,
+              9,
+              19
+            ]
+          ],
+          "date-time": "2025-09-19T08:58:45Z",
+          "timestamp": 1758272325289,
+          "version": "3.44.0"
+        },
+        "reference-count": 0,
+        "publisher": "The Hong Kong University of Science and Technology Library",
+        "content-domain": {
+          "domain": [],
+          "crossmark-restriction": false
+        },
+        "DOI": "10.14711/thesis-hdl152412",
+        "type": "dissertation",
+        "created": {
+          "date-parts": [
+            [
+              2025,
+              9,
+              18
+            ]
+          ],
+          "date-time": "2025-09-18T23:04:01Z",
+          "timestamp": 1758236641000
+        },
+        "approved": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "source": "Crossref",
+        "is-referenced-by-count": 0,
+        "title": [
+          "Innovative Approaches to Data Curation and Retrieval-Augmented Generation: From Annotation and Preparation to Retrieval."
+        ],
+        "prefix": "10.14711",
+        "author": [
+          {
+            "given": "Yushi",
+            "family": "Sun",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "member": "5801",
+        "deposited": {
+          "date-parts": [
+            [
+              2025,
+              9,
+              18
+            ]
+          ],
+          "date-time": "2025-09-18T23:04:03Z",
+          "timestamp": 1758236643000
+        },
+        "score": 28.003952,
+        "degree": [
+          "Ph.D."
+        ],
+        "resource": {
+          "primary": {
+            "URL": "https://hdl.handle.net/1783.1/152412"
+          }
+        },
+        "issued": {
+          "date-parts": [
+            [
+              null
+            ]
+          ]
+        },
+        "references-count": 0,
+        "URL": "https://doi.org/10.14711/thesis-hdl152412"
       },
       {
         "institution": [
@@ -5662,7 +5662,7 @@
           "date-time": "2026-07-16T09:32:11Z",
           "timestamp": 1784194331000
         },
-        "score": 27.99616,
+        "score": 27.995737,
         "resource": {
           "primary": {
             "URL": "https://www.researchsquare.com/article/rs-10368581/v1"
@@ -5689,124 +5689,6 @@
           ]
         },
         "subtype": "preprint"
-      },
-      {
-        "institution": [
-          {
-            "name": "San Jose State University",
-            "acronym": [
-              "SJSU",
-              "SJSU"
-            ],
-            "place": [
-              "San Jose, CA, USA"
-            ],
-            "department": [
-              "Computer Science"
-            ]
-          }
-        ],
-        "indexed": {
-          "date-parts": [
-            [
-              2025,
-              6,
-              24
-            ]
-          ],
-          "date-time": "2025-06-24T04:07:34Z",
-          "timestamp": 1750738054380,
-          "version": "3.41.0"
-        },
-        "reference-count": 0,
-        "publisher": "San Jose State University Library",
-        "content-domain": {
-          "domain": [],
-          "crossmark-restriction": false
-        },
-        "DOI": "10.31979/etd.92ne-ym3n",
-        "type": "dissertation",
-        "created": {
-          "date-parts": [
-            [
-              2025,
-              6,
-              23
-            ]
-          ],
-          "date-time": "2025-06-23T18:35:09Z",
-          "timestamp": 1750703709000
-        },
-        "approved": {
-          "date-parts": [
-            [
-              2025,
-              1,
-              1
-            ]
-          ]
-        },
-        "source": "Crossref",
-        "is-referenced-by-count": 0,
-        "title": [
-          "EduRAG"
-        ],
-        "prefix": "10.31979",
-        "author": [
-          {
-            "given": "Geethika",
-            "family": "Vadlamudi",
-            "sequence": "first",
-            "affiliation": [],
-            "role": [
-              {
-                "role": "author",
-                "vocabulary": "crossref"
-              }
-            ]
-          }
-        ],
-        "member": "16862",
-        "link": [
-          {
-            "URL": "https://scholarworks.sjsu.edu/cgi/viewcontent.cgi?article=2527&amp;context=etd_projects&amp;unstamped=1",
-            "content-type": "unspecified",
-            "content-version": "vor",
-            "intended-application": "similarity-checking"
-          }
-        ],
-        "deposited": {
-          "date-parts": [
-            [
-              2025,
-              6,
-              23
-            ]
-          ],
-          "date-time": "2025-06-23T18:35:29Z",
-          "timestamp": 1750703729000
-        },
-        "score": 27.93712,
-        "degree": [
-          "Master of Science in Computer Science (MSCS)"
-        ],
-        "resource": {
-          "primary": {
-            "URL": "https://scholarworks.sjsu.edu/etd_projects/1527"
-          }
-        },
-        "subtitle": [
-          "Improving AI Teaching Assistants with Retrieval-Augmented Generation"
-        ],
-        "issued": {
-          "date-parts": [
-            [
-              null
-            ]
-          ]
-        },
-        "references-count": 0,
-        "URL": "https://doi.org/10.31979/etd.92ne-ym3n"
       },
       {
         "indexed": {
@@ -5932,7 +5814,7 @@
           "date-time": "2026-06-03T20:09:30Z",
           "timestamp": 1780517370000
         },
-        "score": 27.934742,
+        "score": 27.960022,
         "resource": {
           "primary": {
             "URL": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.171837853.31531482/v1"
@@ -5959,6 +5841,124 @@
           ]
         },
         "subtype": "preprint"
+      },
+      {
+        "institution": [
+          {
+            "name": "San Jose State University",
+            "acronym": [
+              "SJSU",
+              "SJSU"
+            ],
+            "place": [
+              "San Jose, CA, USA"
+            ],
+            "department": [
+              "Computer Science"
+            ]
+          }
+        ],
+        "indexed": {
+          "date-parts": [
+            [
+              2025,
+              6,
+              24
+            ]
+          ],
+          "date-time": "2025-06-24T04:07:34Z",
+          "timestamp": 1750738054380,
+          "version": "3.41.0"
+        },
+        "reference-count": 0,
+        "publisher": "San Jose State University Library",
+        "content-domain": {
+          "domain": [],
+          "crossmark-restriction": false
+        },
+        "DOI": "10.31979/etd.92ne-ym3n",
+        "type": "dissertation",
+        "created": {
+          "date-parts": [
+            [
+              2025,
+              6,
+              23
+            ]
+          ],
+          "date-time": "2025-06-23T18:35:09Z",
+          "timestamp": 1750703709000
+        },
+        "approved": {
+          "date-parts": [
+            [
+              2025,
+              1,
+              1
+            ]
+          ]
+        },
+        "source": "Crossref",
+        "is-referenced-by-count": 0,
+        "title": [
+          "EduRAG"
+        ],
+        "prefix": "10.31979",
+        "author": [
+          {
+            "given": "Geethika",
+            "family": "Vadlamudi",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "member": "16862",
+        "link": [
+          {
+            "URL": "https://scholarworks.sjsu.edu/cgi/viewcontent.cgi?article=2527&amp;context=etd_projects&amp;unstamped=1",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "deposited": {
+          "date-parts": [
+            [
+              2025,
+              6,
+              23
+            ]
+          ],
+          "date-time": "2025-06-23T18:35:29Z",
+          "timestamp": 1750703729000
+        },
+        "score": 27.935186,
+        "degree": [
+          "Master of Science in Computer Science (MSCS)"
+        ],
+        "resource": {
+          "primary": {
+            "URL": "https://scholarworks.sjsu.edu/etd_projects/1527"
+          }
+        },
+        "subtitle": [
+          "Improving AI Teaching Assistants with Retrieval-Augmented Generation"
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              null
+            ]
+          ]
+        },
+        "references-count": 0,
+        "URL": "https://doi.org/10.31979/etd.92ne-ym3n"
       },
       {
         "indexed": {
@@ -6066,7 +6066,7 @@
           "date-time": "2026-06-12T15:11:43Z",
           "timestamp": 1781277103000
         },
-        "score": 27.926954,
+        "score": 27.927692,
         "resource": {
           "primary": {
             "URL": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.174060240.09460752/v1"
@@ -6214,7 +6214,7 @@
           "date-time": "2026-05-13T17:58:02Z",
           "timestamp": 1778695082000
         },
-        "score": 27.83772,
+        "score": 27.837242,
         "resource": {
           "primary": {
             "URL": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220/0014218900004052"
@@ -6345,7 +6345,7 @@
           "date-time": "2026-01-29T12:50:25Z",
           "timestamp": 1769691025000
         },
-        "score": 27.778378,
+        "score": 27.782318,
         "resource": {
           "primary": {
             "URL": "https://archive.umsida.ac.id/index.php/archive/preprint/view/9995/version/9988"
@@ -6454,7 +6454,7 @@
           "date-time": "2026-07-01T12:47:32Z",
           "timestamp": 1782910052000
         },
-        "score": 27.777199,
+        "score": 27.776836,
         "resource": {
           "primary": {
             "URL": "https://aclanthology.org/2026.rag4reports-1"
@@ -6556,7 +6556,7 @@
           "date-time": "2026-07-22T20:40:40Z",
           "timestamp": 1784752840000
         },
-        "score": 27.735434,
+        "score": 27.733677,
         "degree": [
           "Master of Applied Science"
         ],
@@ -6574,6 +6574,156 @@
         },
         "references-count": 0,
         "URL": "https://doi.org/10.22215/etd/2026-17104"
+      },
+      {
+        "indexed": {
+          "date-parts": [
+            [
+              2026,
+              6,
+              12
+            ]
+          ],
+          "date-time": "2026-06-12T16:09:17Z",
+          "timestamp": 1781280557130,
+          "version": "3.54.1"
+        },
+        "posted": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              20
+            ]
+          ]
+        },
+        "reference-count": 0,
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "license": [
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2026,
+                  2,
+                  20
+                ]
+              ],
+              "date-time": "2026-02-20T00:00:00Z",
+              "timestamp": 1771545600000
+            },
+            "content-version": "unspecified",
+            "delay-in-days": 0,
+            "URL": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "content-domain": {
+          "domain": [],
+          "crossmark-restriction": false
+        },
+        "abstract": "<jats:p>Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG) are essential for precise applications, yet their performance suffers from a significant gap between problem diagnosis and effective optimization. While recent diagnostic frameworks like THELMA offer fine-grained RAG performance insights, they still require manual expert intervention for resolution, leading to slow, experience-dependent optimization cycles. To bridge this \"diagnosis-to-optimization\" gap, we propose DynaRAG (Dynamic RAG Optimization Framework), an adaptive system that extends diagnostic capabilities to intelligent, LLMpowered strategy generation and semi-automated pipeline adjustment. DynaRAG comprises a Granular Diagnosis Module (GDM) using THELMA, a novel RAG Component Adaptation Knowledge Base (RCAK) mapping diagnostic patterns to root causes and optimization strategies, and an Adaptive Strategy Generation &amp; Recommendation Module (ASGR) generating specific, actionable advice, including configuration snippets. Experiments on the THELMA-WikiEval dataset and an expert-annotated subset demonstrate DynaRAG's superior performance across key metrics: achieving a Diagnosis Accuracy of 0.93, a Strategy Match Score of 0.87, an Actionability Score of 0.90, and an Average Performance Improvement of 0.15, significantly outperforming existing diagnostic-only or heuristic-based approaches. DynaRAG thus represents a significant step towards continuous, efficient, and semi-automated performance optimization for RAG applications.</jats:p>",
+        "DOI": "10.36227/techrxiv.177155637.75354706/v1",
+        "type": "posted-content",
+        "created": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              20
+            ]
+          ],
+          "date-time": "2026-02-20T02:59:41Z",
+          "timestamp": 1771556381000
+        },
+        "source": "Crossref",
+        "is-referenced-by-count": 0,
+        "title": [
+          "Adaptive Optimization for Retrieval-Augmented Generation via Diagnostic-Driven Strategy Generation"
+        ],
+        "prefix": "10.36227",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0009-0009-1536-1259",
+            "authenticated-orcid": false,
+            "given": "Zihan",
+            "family": "Gai",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Kunming University of Science and Technology"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Linyu",
+            "family": "Kuang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Kunming University of Science and Technology"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "member": "263",
+        "link": [
+          {
+            "URL": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.177155637.75354706/v1",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "deposited": {
+          "date-parts": [
+            [
+              2026,
+              6,
+              12
+            ]
+          ],
+          "date-time": "2026-06-12T15:51:03Z",
+          "timestamp": 1781279463000
+        },
+        "score": 27.733158,
+        "resource": {
+          "primary": {
+            "URL": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.177155637.75354706/v1"
+          }
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              20
+            ]
+          ]
+        },
+        "references-count": 0,
+        "URL": "https://doi.org/10.36227/techrxiv.177155637.75354706/v1",
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              20
+            ]
+          ]
+        },
+        "subtype": "preprint"
       },
       {
         "institution": [
@@ -6702,7 +6852,7 @@
           "date-time": "2026-01-24T02:15:47Z",
           "timestamp": 1769220947000
         },
-        "score": 27.73267,
+        "score": 27.733076,
         "resource": {
           "primary": {
             "URL": "https://CRAN.R-project.org/package=ragnar"
@@ -6728,156 +6878,6 @@
             ]
           ]
         }
-      },
-      {
-        "indexed": {
-          "date-parts": [
-            [
-              2026,
-              6,
-              12
-            ]
-          ],
-          "date-time": "2026-06-12T16:09:17Z",
-          "timestamp": 1781280557130,
-          "version": "3.54.1"
-        },
-        "posted": {
-          "date-parts": [
-            [
-              2026,
-              2,
-              20
-            ]
-          ]
-        },
-        "reference-count": 0,
-        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
-        "license": [
-          {
-            "start": {
-              "date-parts": [
-                [
-                  2026,
-                  2,
-                  20
-                ]
-              ],
-              "date-time": "2026-02-20T00:00:00Z",
-              "timestamp": 1771545600000
-            },
-            "content-version": "unspecified",
-            "delay-in-days": 0,
-            "URL": "https://creativecommons.org/licenses/by/4.0/"
-          }
-        ],
-        "content-domain": {
-          "domain": [],
-          "crossmark-restriction": false
-        },
-        "abstract": "<jats:p>Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG) are essential for precise applications, yet their performance suffers from a significant gap between problem diagnosis and effective optimization. While recent diagnostic frameworks like THELMA offer fine-grained RAG performance insights, they still require manual expert intervention for resolution, leading to slow, experience-dependent optimization cycles. To bridge this \"diagnosis-to-optimization\" gap, we propose DynaRAG (Dynamic RAG Optimization Framework), an adaptive system that extends diagnostic capabilities to intelligent, LLMpowered strategy generation and semi-automated pipeline adjustment. DynaRAG comprises a Granular Diagnosis Module (GDM) using THELMA, a novel RAG Component Adaptation Knowledge Base (RCAK) mapping diagnostic patterns to root causes and optimization strategies, and an Adaptive Strategy Generation &amp; Recommendation Module (ASGR) generating specific, actionable advice, including configuration snippets. Experiments on the THELMA-WikiEval dataset and an expert-annotated subset demonstrate DynaRAG's superior performance across key metrics: achieving a Diagnosis Accuracy of 0.93, a Strategy Match Score of 0.87, an Actionability Score of 0.90, and an Average Performance Improvement of 0.15, significantly outperforming existing diagnostic-only or heuristic-based approaches. DynaRAG thus represents a significant step towards continuous, efficient, and semi-automated performance optimization for RAG applications.</jats:p>",
-        "DOI": "10.36227/techrxiv.177155637.75354706/v1",
-        "type": "posted-content",
-        "created": {
-          "date-parts": [
-            [
-              2026,
-              2,
-              20
-            ]
-          ],
-          "date-time": "2026-02-20T02:59:41Z",
-          "timestamp": 1771556381000
-        },
-        "source": "Crossref",
-        "is-referenced-by-count": 0,
-        "title": [
-          "Adaptive Optimization for Retrieval-Augmented Generation via Diagnostic-Driven Strategy Generation"
-        ],
-        "prefix": "10.36227",
-        "author": [
-          {
-            "ORCID": "https://orcid.org/0009-0009-1536-1259",
-            "authenticated-orcid": false,
-            "given": "Zihan",
-            "family": "Gai",
-            "sequence": "first",
-            "affiliation": [
-              {
-                "name": "Kunming University of Science and Technology"
-              }
-            ],
-            "role": [
-              {
-                "vocabulary": "crossref",
-                "role": "author"
-              }
-            ]
-          },
-          {
-            "given": "Linyu",
-            "family": "Kuang",
-            "sequence": "additional",
-            "affiliation": [
-              {
-                "name": "Kunming University of Science and Technology"
-              }
-            ],
-            "role": [
-              {
-                "vocabulary": "crossref",
-                "role": "author"
-              }
-            ]
-          }
-        ],
-        "member": "263",
-        "link": [
-          {
-            "URL": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.177155637.75354706/v1",
-            "content-type": "unspecified",
-            "content-version": "vor",
-            "intended-application": "similarity-checking"
-          }
-        ],
-        "deposited": {
-          "date-parts": [
-            [
-              2026,
-              6,
-              12
-            ]
-          ],
-          "date-time": "2026-06-12T15:51:03Z",
-          "timestamp": 1781279463000
-        },
-        "score": 27.73239,
-        "resource": {
-          "primary": {
-            "URL": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.177155637.75354706/v1"
-          }
-        },
-        "issued": {
-          "date-parts": [
-            [
-              2026,
-              2,
-              20
-            ]
-          ]
-        },
-        "references-count": 0,
-        "URL": "https://doi.org/10.36227/techrxiv.177155637.75354706/v1",
-        "published": {
-          "date-parts": [
-            [
-              2026,
-              2,
-              20
-            ]
-          ]
-        },
-        "subtype": "preprint"
       },
       {
         "indexed": {
@@ -7015,7 +7015,7 @@
           "date-time": "2025-02-26T20:10:46Z",
           "timestamp": 1740600646000
         },
-        "score": 27.68374,
+        "score": 27.683662,
         "resource": {
           "primary": {
             "URL": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220/0013108300003899"
@@ -7225,7 +7225,7 @@
           "date-time": "2025-07-08T06:27:46Z",
           "timestamp": 1751956066000
         },
-        "score": 27.645834,
+        "score": 27.645916,
         "resource": {
           "primary": {
             "URL": "https://hub.researchgraph.org/understanding-retrieval-pitfalls-challenges-faced-by-retrieval-augmented-generation-rag-models/"
@@ -7357,7 +7357,7 @@
           "date-time": "2025-04-10T00:46:37Z",
           "timestamp": 1744245997000
         },
-        "score": 27.587566,
+        "score": 27.588377,
         "resource": {
           "primary": {
             "URL": "https://www.preprints.org/manuscript/202504.0443/v1"
@@ -7487,7 +7487,7 @@
           "date-time": "2026-06-12T15:05:00Z",
           "timestamp": 1781276700000
         },
-        "score": 27.519676,
+        "score": 27.519472,
         "resource": {
           "primary": {
             "URL": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.173152556.61823435/v1"
@@ -7596,7 +7596,7 @@
           "date-time": "2025-02-27T13:36:34Z",
           "timestamp": 1740663394000
         },
-        "score": 27.513916,
+        "score": 27.514381,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=5158698"
@@ -7723,7 +7723,7 @@
           "date-time": "2024-09-23T11:15:24Z",
           "timestamp": 1727090124000
         },
-        "score": 27.501247,
+        "score": 27.50116,
         "resource": {
           "primary": {
             "URL": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220/0012917400004508"
@@ -7821,7 +7821,7 @@
           "date-time": "2025-02-12T09:38:11Z",
           "timestamp": 1739353091000
         },
-        "score": 27.489017,
+        "score": 27.490854,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=5134287"
@@ -7941,7 +7941,7 @@
           "date-time": "2026-07-31T21:10:08Z",
           "timestamp": 1785532208000
         },
-        "score": 27.488478,
+        "score": 27.48906,
         "degree": [
           "Master of Science in Computer Science (MSCS)"
         ],
@@ -8617,7 +8617,7 @@
           "date-time": "2025-05-18T23:05:38Z",
           "timestamp": 1747609538000
         },
-        "score": 27.483398,
+        "score": 27.484165,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=5252835"
@@ -8773,7 +8773,7 @@
           "date-time": "2026-07-01T12:47:08Z",
           "timestamp": 1782910028000
         },
-        "score": 27.422213,
+        "score": 27.422058,
         "resource": {
           "primary": {
             "URL": "https://aclanthology.org/2026.magmar-main.6"
@@ -8900,7 +8900,7 @@
           "date-time": "2026-06-05T00:48:10Z",
           "timestamp": 1780620490000
         },
-        "score": 27.402246,
+        "score": 27.403402,
         "resource": {
           "primary": {
             "URL": "https://www.preprints.org/manuscript/202606.0414/v1"
@@ -9067,7 +9067,7 @@
           "date-time": "2026-07-23T01:16:07Z",
           "timestamp": 1784769367000
         },
-        "score": 27.325665,
+        "score": 27.326935,
         "resource": {
           "primary": {
             "URL": "https://CRAN.R-project.org/package=ragR"
@@ -9176,7 +9176,7 @@
           "date-time": "2026-07-17T02:22:27Z",
           "timestamp": 1784254947000
         },
-        "score": 27.309172,
+        "score": 27.31121,
         "resource": {
           "primary": {
             "URL": "https://www.worldscientific.com/doi/10.1142/9789819827602_0007"
@@ -9874,7 +9874,7 @@
           "date-time": "2026-08-03T21:21:46Z",
           "timestamp": 1785792106000
         },
-        "score": 27.19659,
+        "score": 27.202051,
         "resource": {
           "primary": {
             "URL": "https://onlinelibrary.wiley.com/doi/10.1002/9781394336128.ch5"
@@ -10176,7 +10176,7 @@
           "date-time": "2024-12-20T22:20:03Z",
           "timestamp": 1734733203000
         },
-        "score": 27.154451,
+        "score": 27.155216,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=5008637"
@@ -10264,7 +10264,7 @@
           "date-time": "2025-10-01T00:32:14Z",
           "timestamp": 1759278734000
         },
-        "score": 27.14736,
+        "score": 27.147896,
         "resource": {
           "primary": {
             "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1002/ENG2.70249"
@@ -10364,7 +10364,7 @@
           "date-time": "2025-10-01T00:32:15Z",
           "timestamp": 1759278735000
         },
-        "score": 27.142685,
+        "score": 27.143566,
         "resource": {
           "primary": {
             "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1002/ENG2.70249"
@@ -10523,7 +10523,7 @@
           "date-time": "2026-05-14T00:54:13Z",
           "timestamp": 1778720053000
         },
-        "score": 27.113886,
+        "score": 27.114708,
         "resource": {
           "primary": {
             "URL": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220/0014426600004052"
@@ -10624,7 +10624,7 @@
           "date-time": "2026-07-27T16:14:02Z",
           "timestamp": 1785168842000
         },
-        "score": 27.09334,
+        "score": 27.094112,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=7168638"
@@ -10783,7 +10783,7 @@
           "date-time": "2025-08-01T10:43:13Z",
           "timestamp": 1754044993000
         },
-        "score": 27.012352,
+        "score": 27.01472,
         "resource": {
           "primary": {
             "URL": "https://elibrary.vdi-verlag.de/index.php?doi=10.37544/1436-4980-2025-06-23"
@@ -10883,7 +10883,7 @@
           "date-time": "2025-04-29T13:42:16Z",
           "timestamp": 1745934136000
         },
-        "score": 26.935225,
+        "score": 26.936523,
         "resource": {
           "primary": {
             "URL": "https://trec.nist.gov/pubs/trec33/papers/softbank-meisei.rag.pdf"
@@ -10998,7 +10998,7 @@
           "date-time": "2026-01-05T11:46:56Z",
           "timestamp": 1767613616000
         },
-        "score": 26.82141,
+        "score": 26.821959,
         "resource": {
           "primary": {
             "URL": "https://www.ijsr.net/getabstract.php?paperid=SR251231215738"
@@ -11129,7 +11129,7 @@
           "date-time": "2025-10-31T08:30:47Z",
           "timestamp": 1761899447000
         },
-        "score": 26.785915,
+        "score": 26.786907,
         "resource": {
           "primary": {
             "URL": "https://www.ijsr.net/getabstract.php?paperid=SR25329182150"
@@ -11300,7 +11300,7 @@
           "date-time": "2024-08-02T14:11:00Z",
           "timestamp": 1722607860000
         },
-        "score": 26.781645,
+        "score": 26.78179,
         "resource": {
           "primary": {
             "URL": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220/0012803100003767"
@@ -11325,126 +11325,6 @@
             ]
           ]
         }
-      },
-      {
-        "indexed": {
-          "date-parts": [
-            [
-              2026,
-              1,
-              8
-            ]
-          ],
-          "date-time": "2026-01-08T23:51:13Z",
-          "timestamp": 1767916273080,
-          "version": "3.49.0"
-        },
-        "posted": {
-          "date-parts": [
-            [
-              2026
-            ]
-          ]
-        },
-        "group-title": "SSRN",
-        "reference-count": 0,
-        "publisher": "Elsevier BV",
-        "content-domain": {
-          "domain": [],
-          "crossmark-restriction": false
-        },
-        "DOI": "10.2139/ssrn.5907882",
-        "type": "posted-content",
-        "created": {
-          "date-parts": [
-            [
-              2026,
-              1,
-              8
-            ]
-          ],
-          "date-time": "2026-01-08T18:22:31Z",
-          "timestamp": 1767896551000
-        },
-        "source": "Crossref",
-        "is-referenced-by-count": 0,
-        "title": [
-          "Privacy Meets Retrieval: The Performance Consequences of De-Identification in Retrieval-Augmented Generation"
-        ],
-        "prefix": "10.2139",
-        "author": [
-          {
-            "given": "Yuxin",
-            "family": "Geng",
-            "sequence": "first",
-            "affiliation": [],
-            "role": [
-              {
-                "role": "author",
-                "vocabulary": "crossref"
-              }
-            ]
-          },
-          {
-            "given": "Xuan",
-            "family": "Bi",
-            "sequence": "additional",
-            "affiliation": [],
-            "role": [
-              {
-                "role": "author",
-                "vocabulary": "crossref"
-              }
-            ]
-          },
-          {
-            "given": "De",
-            "family": "Liu",
-            "sequence": "additional",
-            "affiliation": [],
-            "role": [
-              {
-                "role": "author",
-                "vocabulary": "crossref"
-              }
-            ]
-          }
-        ],
-        "member": "78",
-        "deposited": {
-          "date-parts": [
-            [
-              2026,
-              1,
-              8
-            ]
-          ],
-          "date-time": "2026-01-08T18:22:31Z",
-          "timestamp": 1767896551000
-        },
-        "score": 26.771206,
-        "resource": {
-          "primary": {
-            "URL": "https://www.ssrn.com/abstract=5907882"
-          }
-        },
-        "issued": {
-          "date-parts": [
-            [
-              2026
-            ]
-          ]
-        },
-        "references-count": 0,
-        "URL": "https://doi.org/10.2139/ssrn.5907882",
-        "published": {
-          "date-parts": [
-            [
-              2026
-            ]
-          ]
-        },
-        "subtype": "preprint"
       },
       {
         "indexed": {
@@ -11582,7 +11462,7 @@
           "date-time": "2026-05-13T19:53:02Z",
           "timestamp": 1778701982000
         },
-        "score": 26.7698,
+        "score": 26.769257,
         "resource": {
           "primary": {
             "URL": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220/0014480000004052"
@@ -11604,6 +11484,226 @@
           "date-parts": [
             [
               2026
+            ]
+          ]
+        }
+      },
+      {
+        "indexed": {
+          "date-parts": [
+            [
+              2026,
+              1,
+              8
+            ]
+          ],
+          "date-time": "2026-01-08T23:51:13Z",
+          "timestamp": 1767916273080,
+          "version": "3.49.0"
+        },
+        "posted": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "group-title": "SSRN",
+        "reference-count": 0,
+        "publisher": "Elsevier BV",
+        "content-domain": {
+          "domain": [],
+          "crossmark-restriction": false
+        },
+        "DOI": "10.2139/ssrn.5907882",
+        "type": "posted-content",
+        "created": {
+          "date-parts": [
+            [
+              2026,
+              1,
+              8
+            ]
+          ],
+          "date-time": "2026-01-08T18:22:31Z",
+          "timestamp": 1767896551000
+        },
+        "source": "Crossref",
+        "is-referenced-by-count": 0,
+        "title": [
+          "Privacy Meets Retrieval: The Performance Consequences of De-Identification in Retrieval-Augmented Generation"
+        ],
+        "prefix": "10.2139",
+        "author": [
+          {
+            "given": "Yuxin",
+            "family": "Geng",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Xuan",
+            "family": "Bi",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "De",
+            "family": "Liu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "member": "78",
+        "deposited": {
+          "date-parts": [
+            [
+              2026,
+              1,
+              8
+            ]
+          ],
+          "date-time": "2026-01-08T18:22:31Z",
+          "timestamp": 1767896551000
+        },
+        "score": 26.768303,
+        "resource": {
+          "primary": {
+            "URL": "https://www.ssrn.com/abstract=5907882"
+          }
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "references-count": 0,
+        "URL": "https://doi.org/10.2139/ssrn.5907882",
+        "published": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "subtype": "preprint"
+      },
+      {
+        "indexed": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              24
+            ]
+          ],
+          "date-time": "2026-02-24T18:15:34Z",
+          "timestamp": 1771956934472,
+          "version": "3.50.1"
+        },
+        "reference-count": 0,
+        "publisher": "Iowa State University",
+        "content-domain": {
+          "domain": [],
+          "crossmark-restriction": false
+        },
+        "DOI": "10.31274/cc-20260223-73",
+        "type": "report",
+        "created": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              24
+            ]
+          ],
+          "date-time": "2026-02-24T17:52:04Z",
+          "timestamp": 1771955524000
+        },
+        "source": "Crossref",
+        "is-referenced-by-count": 0,
+        "title": [
+          "Benchmarking the Impact of Retrieval Augmented Generation on HPC Source Code"
+        ],
+        "prefix": "10.31274",
+        "author": [
+          {
+            "given": "Sayan",
+            "family": "Das",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "member": "13687",
+        "published-online": {
+          "date-parts": [
+            [
+              2025,
+              8,
+              1
+            ]
+          ]
+        },
+        "deposited": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              24
+            ]
+          ],
+          "date-time": "2026-02-24T17:52:16Z",
+          "timestamp": 1771955536000
+        },
+        "score": 26.753323,
+        "resource": {
+          "primary": {
+            "URL": "https://dr.lib.iastate.edu/handle/20.500.12876/106227"
+          }
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2025,
+              8,
+              1
+            ]
+          ]
+        },
+        "references-count": 0,
+        "URL": "https://doi.org/10.31274/cc-20260223-73",
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              8,
+              1
             ]
           ]
         }
@@ -11817,7 +11917,7 @@
           "date-time": "2026-05-14T02:04:16Z",
           "timestamp": 1778724256000
         },
-        "score": 26.752523,
+        "score": 26.752804,
         "resource": {
           "primary": {
             "URL": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220/0014249400004052"
@@ -11839,106 +11939,6 @@
           "date-parts": [
             [
               2026
-            ]
-          ]
-        }
-      },
-      {
-        "indexed": {
-          "date-parts": [
-            [
-              2026,
-              2,
-              24
-            ]
-          ],
-          "date-time": "2026-02-24T18:15:34Z",
-          "timestamp": 1771956934472,
-          "version": "3.50.1"
-        },
-        "reference-count": 0,
-        "publisher": "Iowa State University",
-        "content-domain": {
-          "domain": [],
-          "crossmark-restriction": false
-        },
-        "DOI": "10.31274/cc-20260223-73",
-        "type": "report",
-        "created": {
-          "date-parts": [
-            [
-              2026,
-              2,
-              24
-            ]
-          ],
-          "date-time": "2026-02-24T17:52:04Z",
-          "timestamp": 1771955524000
-        },
-        "source": "Crossref",
-        "is-referenced-by-count": 0,
-        "title": [
-          "Benchmarking the Impact of Retrieval Augmented Generation on HPC Source Code"
-        ],
-        "prefix": "10.31274",
-        "author": [
-          {
-            "given": "Sayan",
-            "family": "Das",
-            "sequence": "first",
-            "affiliation": [],
-            "role": [
-              {
-                "role": "author",
-                "vocabulary": "crossref"
-              }
-            ]
-          }
-        ],
-        "member": "13687",
-        "published-online": {
-          "date-parts": [
-            [
-              2025,
-              8,
-              1
-            ]
-          ]
-        },
-        "deposited": {
-          "date-parts": [
-            [
-              2026,
-              2,
-              24
-            ]
-          ],
-          "date-time": "2026-02-24T17:52:16Z",
-          "timestamp": 1771955536000
-        },
-        "score": 26.752497,
-        "resource": {
-          "primary": {
-            "URL": "https://dr.lib.iastate.edu/handle/20.500.12876/106227"
-          }
-        },
-        "issued": {
-          "date-parts": [
-            [
-              2025,
-              8,
-              1
-            ]
-          ]
-        },
-        "references-count": 0,
-        "URL": "https://doi.org/10.31274/cc-20260223-73",
-        "published": {
-          "date-parts": [
-            [
-              2025,
-              8,
-              1
             ]
           ]
         }
@@ -12049,7 +12049,7 @@
           "date-time": "2026-07-13T04:37:02Z",
           "timestamp": 1783917422000
         },
-        "score": 26.74809,
+        "score": 26.752516,
         "resource": {
           "primary": {
             "URL": "https://www.opastpublishers.com/open-access-articles/automated-admission-booking-via-whatsapp-using-a-retrievalaugmented-generation-system-10948.html"
@@ -12396,7 +12396,7 @@
           "date-time": "2026-08-03T21:21:14Z",
           "timestamp": 1785792074000
         },
-        "score": 26.74809,
+        "score": 26.752516,
         "resource": {
           "primary": {
             "URL": "https://onlinelibrary.wiley.com/doi/10.1002/9781394336128.ch8"
@@ -12510,7 +12510,7 @@
           "date-time": "2026-04-22T20:18:57Z",
           "timestamp": 1776889137000
         },
-        "score": 26.746302,
+        "score": 26.746838,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=6530458"
@@ -12533,79 +12533,6 @@
           ]
         },
         "subtype": "preprint"
-      },
-      {
-        "indexed": {
-          "date-parts": [
-            [
-              2026,
-              2,
-              27
-            ]
-          ],
-          "date-time": "2026-02-27T03:13:58Z",
-          "timestamp": 1772162038750,
-          "version": "3.50.1"
-        },
-        "description": "Conference presentation video: Adversarial threat vectors and risk mitigation for retrieval-augmented generation systems",
-        "reference-count": 0,
-        "publisher": "SPIE-Intl Soc Optical Eng",
-        "content-domain": {
-          "domain": [],
-          "crossmark-restriction": false
-        },
-        "DOI": "10.1117/12.3055931.269b6e24-c297-ef11-a9a2-005056914f1c",
-        "type": "component",
-        "created": {
-          "date-parts": [
-            [
-              2025,
-              5,
-              28
-            ]
-          ],
-          "date-time": "2025-05-28T17:11:36Z",
-          "timestamp": 1748452296000
-        },
-        "source": "Crossref",
-        "is-referenced-by-count": 0,
-        "prefix": "10.1117",
-        "member": "189",
-        "deposited": {
-          "date-parts": [
-            [
-              2025,
-              6,
-              4
-            ]
-          ],
-          "date-time": "2025-06-04T18:34:45Z",
-          "timestamp": 1749062085000
-        },
-        "score": 26.744265,
-        "resource": {
-          "primary": {
-            "URL": "https://www.spiedigitallibrary.org/conference-presentations/13476/134760A/Adversarial-threat-vectors-and-risk-mitigation-for-retrieval-augmented-generation/10.1117/12.3055931.269b6e24-c297-ef11-a9a2-005056914f1c"
-          }
-        },
-        "issued": {
-          "date-parts": [
-            [
-              null
-            ]
-          ]
-        },
-        "references-count": 0,
-        "URL": "https://doi.org/10.1117/12.3055931.269b6e24-c297-ef11-a9a2-005056914f1c",
-        "relation": {
-          "is-component-of": [
-            {
-              "id-type": "doi",
-              "id": "10.1117/12.3055931",
-              "asserted-by": "object"
-            }
-          ]
-        }
       },
       {
         "indexed": {
@@ -12671,7 +12598,7 @@
           "date-time": "2026-05-28T23:57:59Z",
           "timestamp": 1780012679000
         },
-        "score": 26.741924,
+        "score": 26.742825,
         "resource": {
           "primary": {
             "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1088/2515-7647/AE7491"
@@ -12704,6 +12631,79 @@
               3,
               9
             ]
+          ]
+        }
+      },
+      {
+        "indexed": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              27
+            ]
+          ],
+          "date-time": "2026-02-27T03:13:58Z",
+          "timestamp": 1772162038750,
+          "version": "3.50.1"
+        },
+        "description": "Conference presentation video: Adversarial threat vectors and risk mitigation for retrieval-augmented generation systems",
+        "reference-count": 0,
+        "publisher": "SPIE-Intl Soc Optical Eng",
+        "content-domain": {
+          "domain": [],
+          "crossmark-restriction": false
+        },
+        "DOI": "10.1117/12.3055931.269b6e24-c297-ef11-a9a2-005056914f1c",
+        "type": "component",
+        "created": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              28
+            ]
+          ],
+          "date-time": "2025-05-28T17:11:36Z",
+          "timestamp": 1748452296000
+        },
+        "source": "Crossref",
+        "is-referenced-by-count": 0,
+        "prefix": "10.1117",
+        "member": "189",
+        "deposited": {
+          "date-parts": [
+            [
+              2025,
+              6,
+              4
+            ]
+          ],
+          "date-time": "2025-06-04T18:34:45Z",
+          "timestamp": 1749062085000
+        },
+        "score": 26.73671,
+        "resource": {
+          "primary": {
+            "URL": "https://www.spiedigitallibrary.org/conference-presentations/13476/134760A/Adversarial-threat-vectors-and-risk-mitigation-for-retrieval-augmented-generation/10.1117/12.3055931.269b6e24-c297-ef11-a9a2-005056914f1c"
+          }
+        },
+        "issued": {
+          "date-parts": [
+            [
+              null
+            ]
+          ]
+        },
+        "references-count": 0,
+        "URL": "https://doi.org/10.1117/12.3055931.269b6e24-c297-ef11-a9a2-005056914f1c",
+        "relation": {
+          "is-component-of": [
+            {
+              "id-type": "doi",
+              "id": "10.1117/12.3055931",
+              "asserted-by": "object"
+            }
           ]
         }
       },
@@ -13541,7 +13541,7 @@
           "date-time": "2026-04-11T01:10:44Z",
           "timestamp": 1775869844000
         },
-        "score": 26.733925,
+        "score": 26.73427,
         "resource": {
           "primary": {
             "URL": "http://biorxiv.org/lookup/doi/10.1101/2024.11.04.621950"
@@ -13568,106 +13568,6 @@
           ]
         },
         "subtype": "preprint"
-      },
-      {
-        "indexed": {
-          "date-parts": [
-            [
-              2026,
-              5,
-              29
-            ]
-          ],
-          "date-time": "2026-05-29T00:04:16Z",
-          "timestamp": 1780013056210,
-          "version": "3.53.1"
-        },
-        "reference-count": 0,
-        "publisher": "IOP Publishing",
-        "content-domain": {
-          "domain": []
-        },
-        "published-print": {
-          "date-parts": [
-            [
-              2026,
-              5,
-              16
-            ]
-          ]
-        },
-        "DOI": "10.1088/2515-7647/ae7491/v3/review1",
-        "type": "peer-review",
-        "created": {
-          "date-parts": [
-            [
-              2026,
-              5,
-              28
-            ]
-          ],
-          "date-time": "2026-05-28T23:57:57Z",
-          "timestamp": 1780012677000
-        },
-        "source": "Crossref",
-        "is-referenced-by-count": 0,
-        "title": [
-          "Review for \"OptoChat: A large language model with retrieval augmented generation for optics\""
-        ],
-        "prefix": "10.1088",
-        "member": "266",
-        "review": {
-          "type": "referee-report",
-          "running-number": "PR4V3",
-          "revision-round": "3",
-          "stage": "pre-publication"
-        },
-        "deposited": {
-          "date-parts": [
-            [
-              2026,
-              5,
-              28
-            ]
-          ],
-          "date-time": "2026-05-28T23:57:57Z",
-          "timestamp": 1780012677000
-        },
-        "score": 26.722416,
-        "resource": {
-          "primary": {
-            "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1088/2515-7647/AE7491"
-          }
-        },
-        "issued": {
-          "date-parts": [
-            [
-              2026,
-              5,
-              16
-            ]
-          ]
-        },
-        "references-count": 0,
-        "URL": "https://doi.org/10.1088/2515-7647/ae7491/v3/review1",
-        "relation": {
-          "is-review-of": [
-            {
-              "id-type": "doi",
-              "id": "10.1088/2515-7647/AE7491",
-              "asserted-by": "subject"
-            }
-          ]
-        },
-        "published": {
-          "date-parts": [
-            [
-              2026,
-              5,
-              16
-            ]
-          ]
-        }
       },
       {
         "indexed": {
@@ -13751,7 +13651,7 @@
           "date-time": "2026-07-17T02:22:27Z",
           "timestamp": 1784254947000
         },
-        "score": 26.71006,
+        "score": 26.731155,
         "resource": {
           "primary": {
             "URL": "https://www.worldscientific.com/doi/10.1142/9789819827602_0009"
@@ -13780,6 +13680,207 @@
             [
               2026,
               6
+            ]
+          ]
+        }
+      },
+      {
+        "indexed": {
+          "date-parts": [
+            [
+              2026,
+              5,
+              29
+            ]
+          ],
+          "date-time": "2026-05-29T00:04:16Z",
+          "timestamp": 1780013056210,
+          "version": "3.53.1"
+        },
+        "reference-count": 0,
+        "publisher": "IOP Publishing",
+        "content-domain": {
+          "domain": []
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2026,
+              5,
+              16
+            ]
+          ]
+        },
+        "DOI": "10.1088/2515-7647/ae7491/v3/review1",
+        "type": "peer-review",
+        "created": {
+          "date-parts": [
+            [
+              2026,
+              5,
+              28
+            ]
+          ],
+          "date-time": "2026-05-28T23:57:57Z",
+          "timestamp": 1780012677000
+        },
+        "source": "Crossref",
+        "is-referenced-by-count": 0,
+        "title": [
+          "Review for \"OptoChat: A large language model with retrieval augmented generation for optics\""
+        ],
+        "prefix": "10.1088",
+        "member": "266",
+        "review": {
+          "type": "referee-report",
+          "running-number": "PR4V3",
+          "revision-round": "3",
+          "stage": "pre-publication"
+        },
+        "deposited": {
+          "date-parts": [
+            [
+              2026,
+              5,
+              28
+            ]
+          ],
+          "date-time": "2026-05-28T23:57:57Z",
+          "timestamp": 1780012677000
+        },
+        "score": 26.7224,
+        "resource": {
+          "primary": {
+            "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1088/2515-7647/AE7491"
+          }
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2026,
+              5,
+              16
+            ]
+          ]
+        },
+        "references-count": 0,
+        "URL": "https://doi.org/10.1088/2515-7647/ae7491/v3/review1",
+        "relation": {
+          "is-review-of": [
+            {
+              "id-type": "doi",
+              "id": "10.1088/2515-7647/AE7491",
+              "asserted-by": "subject"
+            }
+          ]
+        },
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              5,
+              16
+            ]
+          ]
+        }
+      },
+      {
+        "indexed": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              3
+            ]
+          ],
+          "date-time": "2025-05-03T04:12:03Z",
+          "timestamp": 1746245523130,
+          "version": "3.40.4"
+        },
+        "publisher-location": "Iowa--Ames",
+        "reference-count": 0,
+        "publisher": "Iowa State University",
+        "content-domain": {
+          "domain": [],
+          "crossmark-restriction": false
+        },
+        "DOI": "10.31274/cc-20250502-71",
+        "type": "report",
+        "created": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              2
+            ]
+          ],
+          "date-time": "2025-05-02T20:44:47Z",
+          "timestamp": 1746218687000
+        },
+        "source": "Crossref",
+        "is-referenced-by-count": 0,
+        "title": [
+          "CoralAI: A Retrieval-Augmented Generation Model for Coral-Related Queries"
+        ],
+        "prefix": "10.31274",
+        "author": [
+          {
+            "given": "Mohammad Ahnaf",
+            "family": "Sadat",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "member": "13687",
+        "published-online": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              1
+            ]
+          ]
+        },
+        "deposited": {
+          "date-parts": [
+            [
+              2025,
+              5,
+              2
+            ]
+          ],
+          "date-time": "2025-05-02T20:45:03Z",
+          "timestamp": 1746218703000
+        },
+        "score": 26.706047,
+        "resource": {
+          "primary": {
+            "URL": "https://dr.lib.iastate.edu/handle/20.500.12876/105955"
+          }
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              1
+            ]
+          ]
+        },
+        "references-count": 0,
+        "URL": "https://doi.org/10.31274/cc-20250502-71",
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              1
             ]
           ]
         }
@@ -13857,7 +13958,7 @@
           "date-time": "2026-03-26T16:31:52Z",
           "timestamp": 1774542712000
         },
-        "score": 26.694813,
+        "score": 26.693073,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=6211238"
@@ -13880,107 +13981,6 @@
           ]
         },
         "subtype": "preprint"
-      },
-      {
-        "indexed": {
-          "date-parts": [
-            [
-              2025,
-              5,
-              3
-            ]
-          ],
-          "date-time": "2025-05-03T04:12:03Z",
-          "timestamp": 1746245523130,
-          "version": "3.40.4"
-        },
-        "publisher-location": "Iowa--Ames",
-        "reference-count": 0,
-        "publisher": "Iowa State University",
-        "content-domain": {
-          "domain": [],
-          "crossmark-restriction": false
-        },
-        "DOI": "10.31274/cc-20250502-71",
-        "type": "report",
-        "created": {
-          "date-parts": [
-            [
-              2025,
-              5,
-              2
-            ]
-          ],
-          "date-time": "2025-05-02T20:44:47Z",
-          "timestamp": 1746218687000
-        },
-        "source": "Crossref",
-        "is-referenced-by-count": 0,
-        "title": [
-          "CoralAI: A Retrieval-Augmented Generation Model for Coral-Related Queries"
-        ],
-        "prefix": "10.31274",
-        "author": [
-          {
-            "given": "Mohammad Ahnaf",
-            "family": "Sadat",
-            "sequence": "first",
-            "affiliation": [],
-            "role": [
-              {
-                "role": "author",
-                "vocabulary": "crossref"
-              }
-            ]
-          }
-        ],
-        "member": "13687",
-        "published-online": {
-          "date-parts": [
-            [
-              2024,
-              12,
-              1
-            ]
-          ]
-        },
-        "deposited": {
-          "date-parts": [
-            [
-              2025,
-              5,
-              2
-            ]
-          ],
-          "date-time": "2025-05-02T20:45:03Z",
-          "timestamp": 1746218703000
-        },
-        "score": 26.688581,
-        "resource": {
-          "primary": {
-            "URL": "https://dr.lib.iastate.edu/handle/20.500.12876/105955"
-          }
-        },
-        "issued": {
-          "date-parts": [
-            [
-              2024,
-              12,
-              1
-            ]
-          ]
-        },
-        "references-count": 0,
-        "URL": "https://doi.org/10.31274/cc-20250502-71",
-        "published": {
-          "date-parts": [
-            [
-              2024,
-              12,
-              1
-            ]
-          ]
-        }
       },
       {
         "indexed": {
@@ -14046,7 +14046,7 @@
           "date-time": "2026-05-28T23:57:59Z",
           "timestamp": 1780012679000
         },
-        "score": 26.685537,
+        "score": 26.686073,
         "resource": {
           "primary": {
             "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1088/2515-7647/AE7491"
@@ -14146,7 +14146,7 @@
           "date-time": "2026-05-28T23:57:58Z",
           "timestamp": 1780012678000
         },
-        "score": 26.685537,
+        "score": 26.686073,
         "resource": {
           "primary": {
             "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1088/2515-7647/AE7491"
@@ -14290,7 +14290,7 @@
           "date-time": "2026-04-09T03:21:44Z",
           "timestamp": 1775704904000
         },
-        "score": 26.685537,
+        "score": 26.686073,
         "degree": [
           "Doctorat ès Informatique",
           "PhD"
@@ -14454,7 +14454,7 @@
           "date-time": "2026-07-03T16:48:38Z",
           "timestamp": 1783097318000
         },
-        "score": 26.682983,
+        "score": 26.683035,
         "resource": {
           "primary": {
             "URL": "https://www.researchsquare.com/article/rs-10020935/v1"
@@ -14614,7 +14614,7 @@
           "date-time": "2026-07-01T12:47:09Z",
           "timestamp": 1782910029000
         },
-        "score": 26.68268,
+        "score": 26.682629,
         "resource": {
           "primary": {
             "URL": "https://aclanthology.org/2026.magmar-main.12"
@@ -14782,7 +14782,7 @@
           "date-time": "2024-02-23T05:12:16Z",
           "timestamp": 1708665136000
         },
-        "score": 26.67499,
+        "score": 26.674818,
         "resource": {
           "primary": {
             "URL": "https://www.researchsquare.com/article/rs-3978298/v1"
@@ -14935,7 +14935,7 @@
           "date-time": "2026-07-07T06:58:28Z",
           "timestamp": 1783407508000
         },
-        "score": 26.659397,
+        "score": 26.66005,
         "resource": {
           "primary": {
             "URL": "https://www.researchsquare.com/article/rs-10252606/v1"
@@ -15027,7 +15027,7 @@
           "date-time": "2026-05-28T23:57:59Z",
           "timestamp": 1780012679000
         },
-        "score": 26.635479,
+        "score": 26.635687,
         "resource": {
           "primary": {
             "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1088/2515-7647/AE7491"
@@ -15159,7 +15159,7 @@
           "date-time": "2026-01-14T19:12:51Z",
           "timestamp": 1768417971000
         },
-        "score": 26.446636,
+        "score": 26.447205,
         "degree": [
           "Master of Science in Computer Science (MSCS)"
         ],
@@ -15272,7 +15272,7 @@
           "date-time": "2026-07-29T13:27:33Z",
           "timestamp": 1785331653000
         },
-        "score": 26.443365,
+        "score": 26.443775,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=6702638"
@@ -15432,7 +15432,7 @@
           "date-time": "2026-05-14T03:38:05Z",
           "timestamp": 1778729885000
         },
-        "score": 26.409336,
+        "score": 26.40909,
         "resource": {
           "primary": {
             "URL": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220/0014482700004052"
@@ -15536,7 +15536,7 @@
           "date-time": "2025-08-04T10:05:01Z",
           "timestamp": 1754301901000
         },
-        "score": 26.360426,
+        "score": 26.36128,
         "resource": {
           "primary": {
             "URL": "https://aclanthology.org/2025.magmar-1"
@@ -15840,7 +15840,7 @@
           "date-time": "2026-07-22T12:03:38Z",
           "timestamp": 1784721818000
         },
-        "score": 26.3491,
+        "score": 26.348944,
         "resource": {
           "primary": {
             "URL": "https://onlinelibrary.wiley.com/doi/10.1002/9781394374717.ch01"
@@ -15956,7 +15956,7 @@
           "date-time": "2026-07-01T12:47:07Z",
           "timestamp": 1782910027000
         },
-        "score": 26.341377,
+        "score": 26.341904,
         "resource": {
           "primary": {
             "URL": "https://aclanthology.org/2026.magmar-main"
@@ -16056,7 +16056,7 @@
           "date-time": "2025-10-01T00:32:15Z",
           "timestamp": 1759278735000
         },
-        "score": 26.341377,
+        "score": 26.341904,
         "resource": {
           "primary": {
             "URL": "https://www.webofscience.com/api/gateway/wos/peer-review/10.1002/ENG2.70249"
@@ -16451,7 +16451,7 @@
           "date-time": "2025-08-08T14:38:56Z",
           "timestamp": 1754663936000
         },
-        "score": 26.31908,
+        "score": 26.318966,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=5384166"
@@ -16597,7 +16597,7 @@
           "date-time": "2026-05-14T09:28:33Z",
           "timestamp": 1778750913000
         },
-        "score": 26.31908,
+        "score": 26.318966,
         "resource": {
           "primary": {
             "URL": "https://chemrxiv.org/doi/full/10.26434/chemrxiv-2024-qjx32"
@@ -16790,7 +16790,7 @@
           "date-time": "2026-07-01T12:47:34Z",
           "timestamp": 1782910054000
         },
-        "score": 26.3063,
+        "score": 26.306797,
         "resource": {
           "primary": {
             "URL": "https://aclanthology.org/2026.rag4reports-1.8"
@@ -16905,7 +16905,7 @@
           "date-time": "2025-11-10T16:14:06Z",
           "timestamp": 1762791246000
         },
-        "score": 26.276592,
+        "score": 26.277426,
         "resource": {
           "primary": {
             "URL": "https://engrxiv.org/preprint/view/5781/version/7629"
@@ -17295,7 +17295,7 @@
           "date-time": "2025-08-22T14:38:43Z",
           "timestamp": 1755873523000
         },
-        "score": 26.276592,
+        "score": 26.277426,
         "resource": {
           "primary": {
             "URL": "https://www.ssrn.com/abstract=5401755"
@@ -17406,7 +17406,7 @@
           "date-time": "2025-11-12T08:40:53Z",
           "timestamp": 1762936853000
         },
-        "score": 26.276592,
+        "score": 26.277426,
         "degree": [
           "PhD"
         ],
@@ -17528,7 +17528,7 @@
           "date-time": "2026-08-01T06:42:58Z",
           "timestamp": 1785566578000
         },
-        "score": 26.177473,
+        "score": 26.173662,
         "resource": {
           "primary": {
             "URL": "https://aircconline.com/csit/papers/vol16/csit161307.pdf"
