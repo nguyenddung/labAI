@@ -1,5 +1,16 @@
 # Hướng dẫn làm bài và nộp báo cáo
 
+## Bộ báo cáo đã hoàn thành của nhóm K4
+
+- [Báo cáo nhóm](group_report.md)
+- [Mục lục báo cáo cá nhân](individual_report.md)
+- [Nguyễn Đức Dũng — 2A202601096](2A202601096_NguyenDucDung.md)
+- [Nguyễn Mai Hoàng Anh — 2A202601118](2A202601118_NguyenMaiHoangAnh.md)
+- [Phan Văn Tình — 2A202601430](2A202601430_PhanVanTinh.md)
+- [Nguyễn Châu Thanh — 2A202601382](2A202601382_NguyenChauThanh.md)
+
+Các báo cáo ghi `N/A` cho metric corrupted/repaired chưa có artifact và liệt kê blocker tái hiện tại mục 11 của báo cáo nhóm.
+
 Thư mục `report/` cung cấp mẫu báo cáo cho **bài tập bắt buộc làm nhóm**. Mỗi nhóm có từ **3 đến 5 thành viên**, có phân công rõ ràng nhưng tất cả thành viên vẫn phải hiểu luồng end-to-end.
 
 ## 1. Quy định về báo cáo
