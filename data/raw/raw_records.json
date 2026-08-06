@@ -317,6 +317,22 @@
     "comment": "Front Matter"
   },
   {
+    "paper_id": "10.36085/jsai.v9i1.9897",
+    "title": "Evaluation of Retrieval Methods in Domain-Specific Chatbots Based on Retrieval-Augmented Generation",
+    "summary": "This study evaluated retrieval methods in the implementation of a domain-specific chatbot based on Retrieval-Augmented Generation to improve information accuracy and relevance while reducing hallucination risks. The primary problem addressed was the incorrect selection and prioritization of contextual documents in chatbot systems built on large language models, particularly in technical domains. An experimental approach was applied by comparing three retrieval strategies: lexical retrieval based on term frequency–inverse document frequency, semantic retrieval using vector representations, and a hybrid retrieval method combining lexical and semantic signals. System performance was measured using Recall at different ranking thresholds and Mean Reciprocal Rank to assess both document discovery and ranking quality. The results demonstrated that lexical retrieval achieved the highest precision at the top-ranked position, while semantic retrieval showed reduced effectiveness due to semantic drift in technical documents. The hybrid approach improved mid-range recall performance but still exhibited ranking ambiguity for top-ranked results. These findings indicated that retrieval quality in Retrieval-Augmented Generation systems depended more on effective ranking and context prioritization than on document availability alone. The study concluded that systematic evaluation of retrieval methods was essential for developing reliable domain-specific chatbots.",
+    "authors": [
+      "Asmaidin Asmaidin",
+      "Cahyono Budy Santoso"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-23",
+    "updated": "2026-02-03",
+    "abs_url": "https://doi.org/10.36085/jsai.v9i1.9897",
+    "pdf_url": "https://jurnal.umb.ac.id/index.php/JSAI/article/download/9897/5788",
+    "comment": "Universitas Muhammadiyah Bengkulu"
+  },
+  {
     "paper_id": "10.51473/rcmos.v1i2.2024.736",
     "title": "Protótipo de Pesquisa Documental para a Polícia Militar do Paraná com Retrieval Augmented Generation e Gemini AI em Ambiente Dockerizado",
     "summary": "Este trabalho apresenta o desenvolvimento de um protótipo de pesquisa documental para as diretrizes e doutrinas da Polícia Militar do Paraná (PMPR) utilizando a estratégia Retrieval Augmented Generation (RAG) e o modelo de linguagem Gemini AI Flash 1.5. O protótipo foi implementado em um ambiente containerizado com Docker, visando garantir portabilidade e reprodutibilidade. A estratégia RAG combina a busca tradicional com modelos de linguagem avançados para gerar respostas mais precisas e completas às consultas dos usuários. O protótipo foi testado com perguntas reais e os resultados preliminares demonstram a capacidade do sistema em compreender as perguntas e fornecer respostas relevantes, com base nas informações contidas nos documentos da PMPR. O trabalho discute o potencial do protótipo para auxiliar os policiais militares no acesso às informações relevantes, superando as limitações da atual forma de pesquisa documental na instituição.",
@@ -345,22 +361,6 @@
     "abs_url": "https://doi.org/10.59350/wek8b-sbj84",
     "pdf_url": "https://api.rogue-scholar.org/posts/10.59350/wek8b-sbj84.pdf",
     "comment": "Front Matter"
-  },
-  {
-    "paper_id": "10.36085/jsai.v9i1.9897",
-    "title": "Evaluation of Retrieval Methods in Domain-Specific Chatbots Based on Retrieval-Augmented Generation",
-    "summary": "This study evaluated retrieval methods in the implementation of a domain-specific chatbot based on Retrieval-Augmented Generation to improve information accuracy and relevance while reducing hallucination risks. The primary problem addressed was the incorrect selection and prioritization of contextual documents in chatbot systems built on large language models, particularly in technical domains. An experimental approach was applied by comparing three retrieval strategies: lexical retrieval based on term frequency–inverse document frequency, semantic retrieval using vector representations, and a hybrid retrieval method combining lexical and semantic signals. System performance was measured using Recall at different ranking thresholds and Mean Reciprocal Rank to assess both document discovery and ranking quality. The results demonstrated that lexical retrieval achieved the highest precision at the top-ranked position, while semantic retrieval showed reduced effectiveness due to semantic drift in technical documents. The hybrid approach improved mid-range recall performance but still exhibited ranking ambiguity for top-ranked results. These findings indicated that retrieval quality in Retrieval-Augmented Generation systems depended more on effective ranking and context prioritization than on document availability alone. The study concluded that systematic evaluation of retrieval methods was essential for developing reliable domain-specific chatbots.",
-    "authors": [
-      "Asmaidin Asmaidin",
-      "Cahyono Budy Santoso"
-    ],
-    "categories": [],
-    "primary_category": "",
-    "published": "2026-01-23",
-    "updated": "2026-02-03",
-    "abs_url": "https://doi.org/10.36085/jsai.v9i1.9897",
-    "pdf_url": "https://jurnal.umb.ac.id/index.php/JSAI/article/download/9897/5788",
-    "comment": "Universitas Muhammadiyah Bengkulu"
   },
   {
     "paper_id": "10.2139/ssrn.5295044",
@@ -456,21 +456,6 @@
     "comment": "Springer Science and Business Media LLC"
   },
   {
-    "paper_id": "10.31979/etd.92ne-ym3n",
-    "title": "EduRAG",
-    "summary": "",
-    "authors": [
-      "Geethika Vadlamudi"
-    ],
-    "categories": [],
-    "primary_category": "",
-    "published": "",
-    "updated": "2025-06-24",
-    "abs_url": "https://doi.org/10.31979/etd.92ne-ym3n",
-    "pdf_url": "",
-    "comment": "San Jose State University Library"
-  },
-  {
     "paper_id": "10.36227/techrxiv.171837853.31531482/v1",
     "title": "Large Language Model with Federated Retrieval-Augmented Generation for Improved Knowledge Retrieval",
     "summary": "Natural language processing models have shown lots of advancements in generating coherent and contextually relevant responses, yet they often struggle with retrieving precise and upto-date information due to the static nature of their training data. Introducing Federated Retrieval-Augmented Generation (RAG) represents a novel and significant approach by integrating federated learning with dynamic retrieval mechanisms to enhance information retrieval and response generation. This article presents the implementation of Federated RAG on Mistral 8x7b, an open-source large language model, demonstrating substantial improvements in retrieval quality and response accuracy. The federated learning framework facilitated distributed training across multiple nodes, ensuring data privacy while enabling the model to leverage diverse information sources. Comprehensive evaluation on the MMLU benchmark revealed that the Federated RAG model consistently outperformed the baseline RAG model, achieving higher accuracy and relevance in the generated responses. Detailed analysis and optimization of the retrieval mechanisms and training processes contributed to the model’s enhanced performance, highlighting the potential of Federated RAG as a scalable solution for knowledge-intensive applications.",
@@ -485,6 +470,21 @@
     "abs_url": "https://doi.org/10.36227/techrxiv.171837853.31531482/v1",
     "pdf_url": "",
     "comment": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  {
+    "paper_id": "10.31979/etd.92ne-ym3n",
+    "title": "EduRAG",
+    "summary": "",
+    "authors": [
+      "Geethika Vadlamudi"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "",
+    "updated": "2025-06-24",
+    "abs_url": "https://doi.org/10.31979/etd.92ne-ym3n",
+    "pdf_url": "",
+    "comment": "San Jose State University Library"
   },
   {
     "paper_id": "10.36227/techrxiv.174060240.09460752/v1",
@@ -562,22 +562,6 @@
     "comment": "Carleton University"
   },
   {
-    "paper_id": "10.32614/cran.package.ragnar",
-    "title": "ragnar: Retrieval-Augmented Generation (RAG) Workflows",
-    "summary": "",
-    "authors": [
-      "Tomasz Kalinowski",
-      "Daniel Falbel"
-    ],
-    "categories": [],
-    "primary_category": "",
-    "published": "2025-05-30",
-    "updated": "2026-04-28",
-    "abs_url": "https://doi.org/10.32614/cran.package.ragnar",
-    "pdf_url": "",
-    "comment": "The R Foundation"
-  },
-  {
     "paper_id": "10.36227/techrxiv.177155637.75354706/v1",
     "title": "Adaptive Optimization for Retrieval-Augmented Generation via Diagnostic-Driven Strategy Generation",
     "summary": "Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG) are essential for precise applications, yet their performance suffers from a significant gap between problem diagnosis and effective optimization. While recent diagnostic frameworks like THELMA offer fine-grained RAG performance insights, they still require manual expert intervention for resolution, leading to slow, experience-dependent optimization cycles. To bridge this \"diagnosis-to-optimization\" gap, we propose DynaRAG (Dynamic RAG Optimization Framework), an adaptive system that extends diagnostic capabilities to intelligent, LLMpowered strategy generation and semi-automated pipeline adjustment. DynaRAG comprises a Granular Diagnosis Module (GDM) using THELMA, a novel RAG Component Adaptation Knowledge Base (RCAK) mapping diagnostic patterns to root causes and optimization strategies, and an Adaptive Strategy Generation &amp; Recommendation Module (ASGR) generating specific, actionable advice, including configuration snippets. Experiments on the THELMA-WikiEval dataset and an expert-annotated subset demonstrate DynaRAG's superior performance across key metrics: achieving a Diagnosis Accuracy of 0.93, a Strategy Match Score of 0.87, an Actionability Score of 0.90, and an Average Performance Improvement of 0.15, significantly outperforming existing diagnostic-only or heuristic-based approaches. DynaRAG thus represents a significant step towards continuous, efficient, and semi-automated performance optimization for RAG applications.",
@@ -592,6 +576,22 @@
     "abs_url": "https://doi.org/10.36227/techrxiv.177155637.75354706/v1",
     "pdf_url": "",
     "comment": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  {
+    "paper_id": "10.32614/cran.package.ragnar",
+    "title": "ragnar: Retrieval-Augmented Generation (RAG) Workflows",
+    "summary": "",
+    "authors": [
+      "Tomasz Kalinowski",
+      "Daniel Falbel"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-05-30",
+    "updated": "2026-04-28",
+    "abs_url": "https://doi.org/10.32614/cran.package.ragnar",
+    "pdf_url": "",
+    "comment": "The R Foundation"
   },
   {
     "paper_id": "10.5220/0013108300003899",
@@ -963,6 +963,23 @@
     "comment": "SCITEPRESS - Science and Technology Publications"
   },
   {
+    "paper_id": "10.5220/0014480000004052",
+    "title": "A Knowledge-Based Book Recommender through Enhanced Retrieval-Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Vlada Khomenko",
+      "Christoph Schommer",
+      "Salima Lamsiyah"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-05-13",
+    "abs_url": "https://doi.org/10.5220/0014480000004052",
+    "pdf_url": "",
+    "comment": "SCITEPRESS - Science and Technology Publications"
+  },
+  {
     "paper_id": "10.2139/ssrn.5907882",
     "title": "Privacy Meets Retrieval: The Performance Consequences of De-Identification in Retrieval-Augmented Generation",
     "summary": "",
@@ -980,21 +997,19 @@
     "comment": "Elsevier BV"
   },
   {
-    "paper_id": "10.5220/0014480000004052",
-    "title": "A Knowledge-Based Book Recommender through Enhanced Retrieval-Augmented Generation",
+    "paper_id": "10.31274/cc-20260223-73",
+    "title": "Benchmarking the Impact of Retrieval Augmented Generation on HPC Source Code",
     "summary": "",
     "authors": [
-      "Vlada Khomenko",
-      "Christoph Schommer",
-      "Salima Lamsiyah"
+      "Sayan Das"
     ],
     "categories": [],
     "primary_category": "",
-    "published": "2026-01-01",
-    "updated": "2026-05-13",
-    "abs_url": "https://doi.org/10.5220/0014480000004052",
+    "published": "2025-08-01",
+    "updated": "2026-02-24",
+    "abs_url": "https://doi.org/10.31274/cc-20260223-73",
     "pdf_url": "",
-    "comment": "SCITEPRESS - Science and Technology Publications"
+    "comment": "Iowa State University"
   },
   {
     "paper_id": "10.5220/0014249400004052",
@@ -1016,21 +1031,6 @@
     "abs_url": "https://doi.org/10.5220/0014249400004052",
     "pdf_url": "",
     "comment": "SCITEPRESS - Science and Technology Publications"
-  },
-  {
-    "paper_id": "10.31274/cc-20260223-73",
-    "title": "Benchmarking the Impact of Retrieval Augmented Generation on HPC Source Code",
-    "summary": "",
-    "authors": [
-      "Sayan Das"
-    ],
-    "categories": [],
-    "primary_category": "",
-    "published": "2025-08-01",
-    "updated": "2026-02-24",
-    "abs_url": "https://doi.org/10.31274/cc-20260223-73",
-    "pdf_url": "",
-    "comment": "Iowa State University"
   },
   {
     "paper_id": "10.33140/adci.02.01.17",
@@ -1111,19 +1111,6 @@
     "comment": "openRxiv"
   },
   {
-    "paper_id": "10.1088/2515-7647/ae7491/v3/review1",
-    "title": "Review for \"OptoChat: A large language model with retrieval augmented generation for optics\"",
-    "summary": "",
-    "authors": [],
-    "categories": [],
-    "primary_category": "",
-    "published": "2026-05-16",
-    "updated": "2026-05-29",
-    "abs_url": "https://doi.org/10.1088/2515-7647/ae7491/v3/review1",
-    "pdf_url": "",
-    "comment": "IOP Publishing"
-  },
-  {
     "paper_id": "10.1142/9789819827602_0009",
     "title": "Generation Techniques",
     "summary": "",
@@ -1137,19 +1124,17 @@
     "comment": "WORLD SCIENTIFIC"
   },
   {
-    "paper_id": "10.2139/ssrn.6211238",
-    "title": "A Governance-First Architecture for Multi-Tenant Retrieval-Augmented Generation",
-    "summary": "As Retrieval-Augmented Generation (RAG) systems enter regulated enterprise environments, architectural assumptions optimized for speed and simplicity increasingly conflict with legal, compliance, and audit requirements. Most existing RAG implementations denormalize permissions onto vector data and apply access controls after retrieval, introducing hidden risks such as permission drift, delayed legal holds, and accidental exposure of sensitive content to generative models. This paper introduces TenantSage™, a governance-first reference architecture for multitenant RAG systems. TenantSage proposes a novel Real-Time Inheritance Retrieval pattern in which vector data possesses no independent authority. Instead, all governance constraints-tenant scope, role visibility, temporal validity, legal hold status, and override precedence-are resolved dynamically at query time via authoritative parent sources. By embedding governance directly into the retrieval path, TenantSage creates an intentional AI Blind Spot for quarantined or unauthorized data, ensuring that large language models only ever receive compliant context. This approach enables immediate suppression of sensitive information without re-indexing and provides deterministic, auditable behavior suitable for compliance-critical environments.",
-    "authors": [
-      "Arthit Pukhampuang"
-    ],
+    "paper_id": "10.1088/2515-7647/ae7491/v3/review1",
+    "title": "Review for \"OptoChat: A large language model with retrieval augmented generation for optics\"",
+    "summary": "",
+    "authors": [],
     "categories": [],
     "primary_category": "",
-    "published": "2026-01-01",
-    "updated": "2026-03-26",
-    "abs_url": "https://doi.org/10.2139/ssrn.6211238",
+    "published": "2026-05-16",
+    "updated": "2026-05-29",
+    "abs_url": "https://doi.org/10.1088/2515-7647/ae7491/v3/review1",
     "pdf_url": "",
-    "comment": "Elsevier BV"
+    "comment": "IOP Publishing"
   },
   {
     "paper_id": "10.31274/cc-20250502-71",
@@ -1165,6 +1150,21 @@
     "abs_url": "https://doi.org/10.31274/cc-20250502-71",
     "pdf_url": "",
     "comment": "Iowa State University"
+  },
+  {
+    "paper_id": "10.2139/ssrn.6211238",
+    "title": "A Governance-First Architecture for Multi-Tenant Retrieval-Augmented Generation",
+    "summary": "As Retrieval-Augmented Generation (RAG) systems enter regulated enterprise environments, architectural assumptions optimized for speed and simplicity increasingly conflict with legal, compliance, and audit requirements. Most existing RAG implementations denormalize permissions onto vector data and apply access controls after retrieval, introducing hidden risks such as permission drift, delayed legal holds, and accidental exposure of sensitive content to generative models. This paper introduces TenantSage™, a governance-first reference architecture for multitenant RAG systems. TenantSage proposes a novel Real-Time Inheritance Retrieval pattern in which vector data possesses no independent authority. Instead, all governance constraints-tenant scope, role visibility, temporal validity, legal hold status, and override precedence-are resolved dynamically at query time via authoritative parent sources. By embedding governance directly into the retrieval path, TenantSage creates an intentional AI Blind Spot for quarantined or unauthorized data, ensuring that large language models only ever receive compliant context. This approach enables immediate suppression of sensitive information without re-indexing and provides deterministic, auditable behavior suitable for compliance-critical environments.",
+    "authors": [
+      "Arthit Pukhampuang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-03-26",
+    "abs_url": "https://doi.org/10.2139/ssrn.6211238",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
   },
   {
     "paper_id": "10.1088/2515-7647/ae7491/v1/review2",

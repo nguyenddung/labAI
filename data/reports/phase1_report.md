@@ -52,13 +52,13 @@
 | `future_date_ratio` | 0.0306 |
 | `quality_score` | 0.9218 |
 | `status` | pass |
-| `generated_at` | 2026-08-06T08:06:49.445215+00:00 |
+| `generated_at` | 2026-08-06T09:22:43.243242+00:00 |
 
 ## Freshness
 
 | Field | Value |
 |---|---|
-| `generated_at` | 2026-08-06T08:06:49.446870+00:00 |
+| `generated_at` | 2026-08-06T09:22:43.248255+00:00 |
 | `date_column` | published |
 | `row_count` | 98 |
 | `valid_date_count` | 88 |

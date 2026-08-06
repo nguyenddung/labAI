@@ -8,9 +8,6 @@ import traceback
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
 from typing import Any
-import os
-
-from dotenv import load_dotenv
 
 import pandas as pd
 import streamlit as st
