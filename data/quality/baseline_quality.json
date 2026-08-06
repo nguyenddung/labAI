@@ -28,5 +28,9 @@
   "future_date_ratio": 0.0306,
   "quality_score": 0.9218,
   "status": "pass",
+<<<<<<< Updated upstream
   "generated_at": "2026-08-06T09:27:14.135797+00:00"
+=======
+  "generated_at": "2026-08-06T09:56:46.519775+00:00"
+>>>>>>> Stashed changes
 }

@@ -50,4 +50,17 @@ def build_llm(settings: Settings, temperature: float = 0.0):
             base_url=settings.custom_llm_base_url,
             temperature=temperature,
         )
+    if provider == "openai_gemini":
+        openai_llm = ChatOpenAI(
+            model=settings.model_name,
+            api_key=settings.openai_api_key,
+            temperature=temperature,
+        )
+        gemini_llm = ChatGoogleGenerativeAI(
+            model="gemini-2.5-flash",
+            google_api_key=settings.google_api_key,
+            temperature=temperature,
+        )
+        return openai_llm.with_fallbacks([gemini_llm])
+    
     raise RuntimeError(f"Unsupported LLM provider: {settings.llm_provider}")

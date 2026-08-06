@@ -52,13 +52,21 @@
 | `future_date_ratio` | 0.0306 |
 | `quality_score` | 0.9218 |
 | `status` | pass |
+<<<<<<< Updated upstream
 | `generated_at` | 2026-08-06T09:27:14.135797+00:00 |
+=======
+| `generated_at` | 2026-08-06T09:56:46.519775+00:00 |
+>>>>>>> Stashed changes
 
 ## Freshness
 
 | Field | Value |
 |---|---|
+<<<<<<< Updated upstream
 | `generated_at` | 2026-08-06T09:27:14.137726+00:00 |
+=======
+| `generated_at` | 2026-08-06T09:56:46.521720+00:00 |
+>>>>>>> Stashed changes
 | `date_column` | published |
 | `row_count` | 98 |
 | `valid_date_count` | 88 |

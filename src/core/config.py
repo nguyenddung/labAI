@@ -414,6 +414,7 @@ def normalized_provider(
         "openrouter",
         "ollama",
         "custom",
+        "openai_gemini",
     }
 
     if provider not in supported:
@@ -516,4 +517,14 @@ def require_llm_credentials(
             raise RuntimeError(
                 "CUSTOM_LLM_BASE_URL is required when "
                 "LLM_PROVIDER=custom."
+            )
+
+    elif provider == "openai_gemini":
+        openai_key = str(getattr(settings, "openai_api_key", "")).strip()
+        google_key = str(getattr(settings, "google_api_key", "")).strip()
+
+        if not openai_key or not google_key:
+            raise RuntimeError(
+                "Both OPENAI_API_KEY and GOOGLE_API_KEY are required when "
+                "LLM_PROVIDER=openai_gemini."
             )
