@@ -1,0 +1,23 @@
+[
+  {
+    "query": "retrieval augmented generation",
+    "expected_terms": [
+      "retrieval",
+      "generation"
+    ]
+  },
+  {
+    "query": "vector database semantic search",
+    "expected_terms": [
+      "vector",
+      "search"
+    ]
+  },
+  {
+    "query": "large language model evaluation",
+    "expected_terms": [
+      "language",
+      "model"
+    ]
+  }
+]

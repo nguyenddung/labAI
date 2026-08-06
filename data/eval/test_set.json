@@ -1,0 +1,272 @@
+[
+  {
+    "id": "eval-001",
+    "question_type": "summary",
+    "question": "What is the main summary of the paper 'Improving Retrieval-Augmented Generation: A Systematic Literature Review of Retrieval-Enhancement Techniques'?",
+    "ground_truth": "Abstract Large language models are highly fluent and effective across a wide range of tasks but remain vulnerable to hallucination, knowledge staleness, and limited provenance of generated outputs.",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-10368581/v1"
+    ]
+  },
+  {
+    "id": "eval-002",
+    "question_type": "authors",
+    "question": "Who authored the paper 'Improving Retrieval-Augmented Generation: A Systematic Literature Review of Retrieval-Enhancement Techniques'?",
+    "ground_truth": "Abdullah Karasan",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-10368581/v1"
+    ]
+  },
+  {
+    "id": "eval-003",
+    "question_type": "date",
+    "question": "When was the paper 'Improving Retrieval-Augmented Generation: A Systematic Literature Review of Retrieval-Enhancement Techniques' published?",
+    "ground_truth": "2026-07-16T00:00:00+00:00",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-10368581/v1"
+    ]
+  },
+  {
+    "id": "eval-004",
+    "question_type": "summary",
+    "question": "What is the main summary of the paper 'ADAPTIVE MULTI-STAGE VECTOR RETRIEVAL FOR RETRIEVAL-AUGMENTED GENERATION'?",
+    "ground_truth": "Retrieval-Augmented Generation (RAG) is the standard for grounding Large Language Models (LLMs), but its parts' embeddings, lexical scoring, query expansion, reranking, and adaptive sizing do not always compose additively.",
+    "ground_truth_doc_ids": [
+      "10.5121/csit.2026.1601307"
+    ]
+  },
+  {
+    "id": "eval-005",
+    "question_type": "authors",
+    "question": "Who authored the paper 'ADAPTIVE MULTI-STAGE VECTOR RETRIEVAL FOR RETRIEVAL-AUGMENTED GENERATION'?",
+    "ground_truth": "Samsudeen Alabi Bankole, Yakub Kayode Saheed",
+    "ground_truth_doc_ids": [
+      "10.5121/csit.2026.1601307"
+    ]
+  },
+  {
+    "id": "eval-006",
+    "question_type": "date",
+    "question": "When was the paper 'ADAPTIVE MULTI-STAGE VECTOR RETRIEVAL FOR RETRIEVAL-AUGMENTED GENERATION' published?",
+    "ground_truth": "2026-07-16T00:00:00+00:00",
+    "ground_truth_doc_ids": [
+      "10.5121/csit.2026.1601307"
+    ]
+  },
+  {
+    "id": "eval-007",
+    "question_type": "summary",
+    "question": "What is the main summary of the paper 'Retrieval-Augmented Generation in Mental Health: A Systematic Review'?",
+    "ground_truth": "Abstract Background: Retrieval-augmented generation (RAG) grounds large language model outputs in external knowledge.",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-10252606/v1"
+    ]
+  },
+  {
+    "id": "eval-008",
+    "question_type": "authors",
+    "question": "Who authored the paper 'Retrieval-Augmented Generation in Mental Health: A Systematic Review'?",
+    "ground_truth": "Emma Fransson",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-10252606/v1"
+    ]
+  },
+  {
+    "id": "eval-009",
+    "question_type": "date",
+    "question": "When was the paper 'Retrieval-Augmented Generation in Mental Health: A Systematic Review' published?",
+    "ground_truth": "2026-07-07T00:00:00+00:00",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-10252606/v1"
+    ]
+  },
+  {
+    "id": "eval-010",
+    "question_type": "summary",
+    "question": "What is the main summary of the paper 'UAMG-RAG: Adaptive Multi-Granularity Retrieval-Augmented Generation with Uncertainty-Guided Re-Retrieval'?",
+    "ground_truth": "Abstract Retrieval-Augmented Generation (RAG) has shown itself as a promising approach to ground large language models using external knowledge bases.",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-10020935/v1"
+    ]
+  },
+  {
+    "id": "eval-011",
+    "question_type": "authors",
+    "question": "Who authored the paper 'UAMG-RAG: Adaptive Multi-Granularity Retrieval-Augmented Generation with Uncertainty-Guided Re-Retrieval'?",
+    "ground_truth": "Shreya B S, Kayarvizhy N",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-10020935/v1"
+    ]
+  },
+  {
+    "id": "eval-012",
+    "question_type": "date",
+    "question": "When was the paper 'UAMG-RAG: Adaptive Multi-Granularity Retrieval-Augmented Generation with Uncertainty-Guided Re-Retrieval' published?",
+    "ground_truth": "2026-07-03T00:00:00+00:00",
+    "ground_truth_doc_ids": [
+      "10.21203/rs.3.rs-10020935/v1"
+    ]
+  },
+  {
+    "id": "eval-013",
+    "question_type": "summary",
+    "question": "What is the main summary of the paper 'Automated Admission Booking via WhatsApp Using a Retrieval-Augmented Generation System'?",
+    "ground_truth": "In recent years, the integration of Natural Language Processing (NLP) with web scraping techniques has enabled intelligent automated systems that can improve user engagement and operational efficiency in educational institutions.",
+    "ground_truth_doc_ids": [
+      "10.33140/adci.02.01.17"
+    ]
+  },
+  {
+    "id": "eval-014",
+    "question_type": "authors",
+    "question": "Who authored the paper 'Automated Admission Booking via WhatsApp Using a Retrieval-Augmented Generation System'?",
+    "ground_truth": "Neha Gupta, Bhawna Singla",
+    "ground_truth_doc_ids": [
+      "10.33140/adci.02.01.17"
+    ]
+  },
+  {
+    "id": "eval-015",
+    "question_type": "date",
+    "question": "When was the paper 'Automated Admission Booking via WhatsApp Using a Retrieval-Augmented Generation System' published?",
+    "ground_truth": "2026-06-30T00:00:00+00:00",
+    "ground_truth_doc_ids": [
+      "10.33140/adci.02.01.17"
+    ]
+  },
+  {
+    "id": "eval-016",
+    "question_type": "summary",
+    "question": "What is the main summary of the paper 'Pool-Gated Retrieval: Beyond Retrieval-Augmented Generation Toward Accountable Evidential Admission'?",
+    "ground_truth": "Retrieval-Augmented Generation (RAG) has become the dominant approach for grounding large language model (LLM) responses in external knowledge.",
+    "ground_truth_doc_ids": [
+      "10.20944/preprints202606.0414.v1"
+    ]
+  },
+  {
+    "id": "eval-017",
+    "question_type": "authors",
+    "question": "Who authored the paper 'Pool-Gated Retrieval: Beyond Retrieval-Augmented Generation Toward Accountable Evidential Admission'?",
+    "ground_truth": "Myung Ho Kim",
+    "ground_truth_doc_ids": [
+      "10.20944/preprints202606.0414.v1"
+    ]
+  },
+  {
+    "id": "eval-018",
+    "question_type": "date",
+    "question": "When was the paper 'Pool-Gated Retrieval: Beyond Retrieval-Augmented Generation Toward Accountable Evidential Admission' published?",
+    "ground_truth": "2026-06-04T00:00:00+00:00",
+    "ground_truth_doc_ids": [
+      "10.20944/preprints202606.0414.v1"
+    ]
+  },
+  {
+    "id": "eval-019",
+    "question_type": "summary",
+    "question": "What is the main summary of the paper 'Adaptive Optimization for Retrieval-Augmented Generation via Diagnostic-Driven Strategy Generation'?",
+    "ground_truth": "Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG) are essential for precise applications, yet their performance suffers from a significant gap between problem diagnosis and effective optimization.",
+    "ground_truth_doc_ids": [
+      "10.36227/techrxiv.177155637.75354706/v1"
+    ]
+  },
+  {
+    "id": "eval-020",
+    "question_type": "authors",
+    "question": "Who authored the paper 'Adaptive Optimization for Retrieval-Augmented Generation via Diagnostic-Driven Strategy Generation'?",
+    "ground_truth": "Zihan Gai, Linyu Kuang",
+    "ground_truth_doc_ids": [
+      "10.36227/techrxiv.177155637.75354706/v1"
+    ]
+  },
+  {
+    "id": "eval-021",
+    "question_type": "date",
+    "question": "When was the paper 'Adaptive Optimization for Retrieval-Augmented Generation via Diagnostic-Driven Strategy Generation' published?",
+    "ground_truth": "2026-02-20T00:00:00+00:00",
+    "ground_truth_doc_ids": [
+      "10.36227/techrxiv.177155637.75354706/v1"
+    ]
+  },
+  {
+    "id": "eval-022",
+    "question_type": "summary",
+    "question": "What is the main summary of the paper 'Evaluation of Retrieval Methods in Domain-Specific Chatbots Based on Retrieval-Augmented Generation'?",
+    "ground_truth": "This study evaluated retrieval methods in the implementation of a domain-specific chatbot based on Retrieval-Augmented Generation to improve information accuracy and relevance while reducing hallucination risks.",
+    "ground_truth_doc_ids": [
+      "10.36085/jsai.v9i1.9897"
+    ]
+  },
+  {
+    "id": "eval-023",
+    "question_type": "authors",
+    "question": "Who authored the paper 'Evaluation of Retrieval Methods in Domain-Specific Chatbots Based on Retrieval-Augmented Generation'?",
+    "ground_truth": "Asmaidin Asmaidin, Cahyono Budy Santoso",
+    "ground_truth_doc_ids": [
+      "10.36085/jsai.v9i1.9897"
+    ]
+  },
+  {
+    "id": "eval-024",
+    "question_type": "date",
+    "question": "When was the paper 'Evaluation of Retrieval Methods in Domain-Specific Chatbots Based on Retrieval-Augmented Generation' published?",
+    "ground_truth": "2026-01-23T00:00:00+00:00",
+    "ground_truth_doc_ids": [
+      "10.36085/jsai.v9i1.9897"
+    ]
+  },
+  {
+    "id": "eval-025",
+    "question_type": "summary",
+    "question": "What is the main summary of the paper 'Comparative Performance of Retrieval Augmented Generation Tourism Chatbots'?",
+    "ground_truth": "General Background: The rapid adoption of artificial intelligence in smart tourism has increased the use of contextual chatbots to deliver destination information efficiently.",
+    "ground_truth_doc_ids": [
+      "10.21070/ijins.v27i1.1836"
+    ]
+  },
+  {
+    "id": "eval-026",
+    "question_type": "authors",
+    "question": "Who authored the paper 'Comparative Performance of Retrieval Augmented Generation Tourism Chatbots'?",
+    "ground_truth": "Amar Al Farizi, Primandani Arsi, Pungkas Subarkah",
+    "ground_truth_doc_ids": [
+      "10.21070/ijins.v27i1.1836"
+    ]
+  },
+  {
+    "id": "eval-027",
+    "question_type": "date",
+    "question": "When was the paper 'Comparative Performance of Retrieval Augmented Generation Tourism Chatbots' published?",
+    "ground_truth": "2026-01-07T00:00:00+00:00",
+    "ground_truth_doc_ids": [
+      "10.21070/ijins.v27i1.1836"
+    ]
+  },
+  {
+    "id": "eval-028",
+    "question_type": "summary",
+    "question": "What is the main summary of the paper 'A Governance-First Architecture for Multi-Tenant Retrieval-Augmented Generation'?",
+    "ground_truth": "As Retrieval-Augmented Generation (RAG) systems enter regulated enterprise environments, architectural assumptions optimized for speed and simplicity increasingly conflict with legal, compliance, and audit requirements.",
+    "ground_truth_doc_ids": [
+      "10.2139/ssrn.6211238"
+    ]
+  },
+  {
+    "id": "eval-029",
+    "question_type": "authors",
+    "question": "Who authored the paper 'A Governance-First Architecture for Multi-Tenant Retrieval-Augmented Generation'?",
+    "ground_truth": "Arthit Pukhampuang",
+    "ground_truth_doc_ids": [
+      "10.2139/ssrn.6211238"
+    ]
+  },
+  {
+    "id": "eval-030",
+    "question_type": "date",
+    "question": "When was the paper 'A Governance-First Architecture for Multi-Tenant Retrieval-Augmented Generation' published?",
+    "ground_truth": "2026-01-01T00:00:00+00:00",
+    "ground_truth_doc_ids": [
+      "10.2139/ssrn.6211238"
+    ]
+  }
+]

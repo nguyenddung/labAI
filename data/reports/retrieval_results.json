@@ -1,0 +1,41 @@
+{
+  "query": "retrieval augmented generation",
+  "answer": "No sufficiently complete context was retrieved.",
+  "contexts": [
+    {
+      "paper_id": "10.1002/9781394374717.ch03",
+      "title": "Retrieval‐Augmented Generation",
+      "summary": "",
+      "score": 0.428556,
+      "abs_url": "https://doi.org/10.1002/9781394374717.ch03"
+    },
+    {
+      "paper_id": "10.1002/9781394374717.fmatter",
+      "title": "Advanced Retrieval‐Augmented Generation",
+      "summary": "",
+      "score": 0.256513,
+      "abs_url": "https://doi.org/10.1002/9781394374717.fmatter"
+    },
+    {
+      "paper_id": "10.1002/9781394374717.ch07",
+      "title": "Graph‐based Retrieval‐augmented Generation",
+      "summary": "",
+      "score": 0.243744,
+      "abs_url": "https://doi.org/10.1002/9781394374717.ch07"
+    },
+    {
+      "paper_id": "10.2139/ssrn.5316632",
+      "title": "A Comparative Study of Retrieval-Augmented Generation, Graph Retrieval-Augmented Generation, and Fine-Tuned Large Language Models for Fire Engineering Knowledge Retrieval",
+      "summary": "",
+      "score": 0.199602,
+      "abs_url": "https://doi.org/10.2139/ssrn.5316632"
+    },
+    {
+      "paper_id": "10.2139/ssrn.5253805",
+      "title": "A Comparative Study of Retrieval-Augmented Generation, Graph Retrieval-Augmented Generation, and Fine-Tuned Large Language Models for Fire Engineering Knowledge Retrieval",
+      "summary": "",
+      "score": 0.199602,
+      "abs_url": "https://doi.org/10.2139/ssrn.5253805"
+    }
+  ]
+}

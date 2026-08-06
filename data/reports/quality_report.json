@@ -1,0 +1,10 @@
+{
+  "clean": {
+    "status": "fail",
+    "quality_score": 0.3061,
+    "total_rows": 98,
+    "missing_summary": 68,
+    "missing_summary_ratio": 0.6939,
+    "duplicate_rows": 0
+  }
+}
