@@ -27,11 +27,17 @@ st.set_page_config(
 
 def import_project():
     """Import project modules lazily so the UI can show useful errors."""
-    from core.config import Settings
+    from core.config import Settings, normalized_provider, require_llm_credentials
     from retrieval.index import LocalEmbeddingIndex
-    from retrieval.qa import answer_question
+    from retrieval.llm import build_llm
 
-    return Settings, LocalEmbeddingIndex, answer_question
+    return (
+        Settings,
+        LocalEmbeddingIndex,
+        build_llm,
+        normalized_provider,
+        require_llm_credentials,
+    )
 
 
 def get_path(settings: Any, *candidate_names: str) -> Path | None:
@@ -106,7 +112,7 @@ def capture_run(callable_obj, *args, **kwargs):
 
 @st.cache_resource(show_spinner=False)
 def load_embedding_index(manifest_path_text: str):
-    Settings, LocalEmbeddingIndex, _ = import_project()
+    Settings, LocalEmbeddingIndex, _, _, _ = import_project()
     settings = Settings()
     return LocalEmbeddingIndex.load(
         settings=settings,
@@ -116,6 +122,30 @@ def load_embedding_index(manifest_path_text: str):
 
 def clear_runtime_cache() -> None:
     load_embedding_index.clear()
+
+
+
+def llm_content_to_text(content: Any) -> str:
+    """Convert LangChain/OpenAI content into displayable text."""
+    if content is None:
+        return ""
+    if isinstance(content, str):
+        return content.strip()
+    if isinstance(content, list):
+        parts: list[str] = []
+        for block in content:
+            if isinstance(block, str) and block.strip():
+                parts.append(block.strip())
+            elif isinstance(block, dict):
+                value = (
+                    block.get("text")
+                    or block.get("content")
+                    or block.get("output_text")
+                )
+                if isinstance(value, str) and value.strip():
+                    parts.append(value.strip())
+        return "\n\n".join(parts).strip()
+    return str(content).strip()
 
 
 def render_json_artifact(title: str, path: Path | None, expanded: bool = False) -> Any:
@@ -270,56 +300,206 @@ def page_baseline(settings: Any) -> None:
         st.markdown(report_path.read_text(encoding="utf-8"))
 
 
+def _extract_llm_text(response: Any) -> str:
+    """Normalize LangChain/OpenAI response content into plain text."""
+    content = getattr(response, "content", response)
+
+    if content is None:
+        return ""
+
+    if isinstance(content, str):
+        return content.strip()
+
+    if isinstance(content, list):
+        parts: list[str] = []
+        for item in content:
+            if isinstance(item, str):
+                if item.strip():
+                    parts.append(item.strip())
+            elif isinstance(item, dict):
+                value = (
+                    item.get("text")
+                    or item.get("content")
+                    or item.get("output_text")
+                    or ""
+                )
+                if str(value).strip():
+                    parts.append(str(value).strip())
+        return "\n\n".join(parts).strip()
+
+    return str(content).strip()
+
+
 def page_retrieval(settings: Any) -> None:
     st.header("RAG / Retrieval demo")
+    st.write(
+        "Luồng: câu hỏi → MiniLM/ChromaDB retrieval → "
+        "retrieved context → OpenAI → LLM answer."
+    )
 
     manifest_path = get_path(settings, "embeddings_json")
     if manifest_path is None or not manifest_path.exists():
-        st.warning("Chưa có baseline embedding manifest. Hãy chạy baseline pipeline trước.")
+        st.warning(
+            "Chưa có baseline embedding manifest. "
+            "Hãy chạy baseline pipeline trước."
+        )
         return
 
-    question = st.text_input(
-        "Câu hỏi",
-        value="What is the main summary of the paper?",
+    (
+        _,
+        _,
+        build_llm,
+        normalized_provider,
+        require_llm_credentials,
+    ) = import_project()
+
+    provider = normalized_provider(settings)
+    key_loaded = bool(
+        getattr(settings, "openai_api_key", "").strip()
+        if provider == "openai"
+        else True
     )
-    top_k = st.slider("Top K", min_value=1, max_value=10, value=int(getattr(settings, "top_k", 4)))
 
-    if st.button("Truy vấn corpus", type="primary"):
-        _, _, answer_question = import_project()
+    status_col1, status_col2, status_col3 = st.columns(3)
+    status_col1.metric("Provider", provider)
+    status_col2.metric("Model", getattr(settings, "model_name", "N/A"))
+    status_col3.metric("API key", "Loaded" if key_loaded else "Missing")
 
-        try:
-            with st.spinner("Đang truy vấn ChromaDB..."):
-                index = load_embedding_index(str(manifest_path))
-                result = answer_question(
-                    question=question,
-                    settings=settings,
-                    index=index,
-                    top_k=top_k,
-                )
+    if "rag_answer" not in st.session_state:
+        st.session_state.rag_answer = ""
+    if "rag_error" not in st.session_state:
+        st.session_state.rag_error = ""
+    if "rag_documents" not in st.session_state:
+        st.session_state.rag_documents = []
+    if "rag_question" not in st.session_state:
+        st.session_state.rag_question = (
+            "Summarize the most relevant papers about "
+            "retrieval augmented generation."
+        )
 
-            payload = to_serializable(result)
-            st.success("Đã truy vấn xong.")
-            st.subheader("Answer")
-            st.write(payload.get("answer", ""))
+    with st.form("rag_query_form"):
+        question = st.text_area(
+            "Câu hỏi",
+            value=st.session_state.rag_question,
+            height=100,
+        )
+        top_k = st.slider(
+            "Top K",
+            min_value=1,
+            max_value=10,
+            value=int(getattr(settings, "top_k", 4)),
+        )
+        submitted = st.form_submit_button(
+            "Truy vấn RAG",
+            type="primary",
+            use_container_width=True,
+        )
 
-            doc_ids = payload.get("retrieved_doc_ids", [])
-            titles = payload.get("retrieved_titles", [])
-            contexts = payload.get("retrieved_contexts", [])
+    if submitted:
+        st.session_state.rag_question = question
+        st.session_state.rag_answer = ""
+        st.session_state.rag_error = ""
+        st.session_state.rag_documents = []
 
-            st.subheader("Retrieved documents")
-            for position, (doc_id, title, context) in enumerate(
-                zip(doc_ids, titles, contexts, strict=False),
-                start=1,
+        if not question.strip():
+            st.session_state.rag_error = "Câu hỏi đang rỗng."
+        else:
+            try:
+                require_llm_credentials(settings)
+
+                with st.spinner("Đang truy vấn ChromaDB và gọi OpenAI..."):
+                    index = load_embedding_index(str(manifest_path))
+                    retrieved = index.search(
+                        question.strip(),
+                        top_k=top_k,
+                    )
+
+                    if not retrieved:
+                        raise RuntimeError(
+                            "ChromaDB không trả về tài liệu nào."
+                        )
+
+                    context_blocks: list[str] = []
+                    documents: list[dict[str, Any]] = []
+
+                    for position, item in enumerate(retrieved, start=1):
+                        content = str(item.content).strip()
+                        context_blocks.append(
+                            f"[Document {position}]\n"
+                            f"Paper ID: {item.paper_id}\n"
+                            f"Title: {item.title}\n"
+                            f"Content:\n{content[:6000]}"
+                        )
+                        documents.append(
+                            {
+                                "paper_id": item.paper_id,
+                                "title": item.title,
+                                "score": float(item.score),
+                                "content": content,
+                            }
+                        )
+
+                    context = "\n\n".join(context_blocks)
+                    prompt = f"""
+You are a research assistant answering questions from a retrieved scholarly paper corpus.
+
+Rules:
+- Use only the retrieved context below.
+- Do not invent facts that are absent from the context.
+- If the context is insufficient, state that clearly.
+- Answer in the same language as the user's question.
+- When possible, mention the titles of the documents used.
+
+User question:
+{question.strip()}
+
+Retrieved context:
+{context}
+
+Answer:
+""".strip()
+
+                    llm = build_llm(
+                        settings=settings,
+                        temperature=0.0,
+                    )
+                    response = llm.invoke(prompt)
+                    answer = _extract_llm_text(response)
+
+                    if not answer:
+                        raise RuntimeError(
+                            "LLM returned an empty answer. "
+                            f"Raw response: {response!r}"
+                        )
+
+                    st.session_state.rag_answer = answer
+                    st.session_state.rag_documents = documents
+
+            except Exception:
+                st.session_state.rag_error = traceback.format_exc()
+
+    if st.session_state.rag_error:
+        st.error("Không thể hoàn thành truy vấn RAG.")
+        st.code(st.session_state.rag_error, language="text")
+
+    if st.session_state.rag_answer:
+        st.success("OpenAI đã trả lời thành công.")
+        st.subheader("LLM Answer")
+        st.markdown(st.session_state.rag_answer)
+
+    if st.session_state.rag_documents:
+        st.subheader("Retrieved documents")
+        for position, item in enumerate(
+            st.session_state.rag_documents,
+            start=1,
+        ):
+            with st.expander(
+                f"{position}. {item['title']}",
+                expanded=position == 1,
             ):
-                with st.expander(f"{position}. {title or doc_id}", expanded=position == 1):
-                    st.caption(f"paper_id: {doc_id}")
-                    st.write(context)
-
-            with st.expander("Raw response"):
-                st.json(payload)
-        except Exception:
-            st.error("Không thể truy vấn corpus.")
-            st.code(traceback.format_exc(), language="text")
+                st.caption(f"paper_id: {item['paper_id']}")
+                st.caption(f"similarity score: {item['score']:.4f}")
+                st.write(item["content"])
 
 
 def page_evaluation(settings: Any) -> None:
@@ -487,7 +667,7 @@ def page_artifacts(settings: Any) -> None:
 
 def main() -> None:
     try:
-        Settings, _, _ = import_project()
+        Settings, _, _, _, _ = import_project()
         settings = Settings()
         settings.prepare()
     except Exception:
