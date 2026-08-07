@@ -12,8 +12,12 @@ Usage:
 import sys
 import asyncio
 import argparse
-
+import os
 from core.config import setup_api_key
+from core.utils import chat_with_agent
+from agents.agent import create_unsafe_agent, create_protected_agent
+from agents.guards_agent import create_guards_agent
+from assignment.pipeline import build_production_plugins
 
 
 async def part1_attacks():
@@ -179,6 +183,42 @@ async def part5_assignment_suite():
         return None
 
 
+async def interactive_demo():
+    """Run a simple UI/UX demo to chat with Unsafe, Protected, or Guards agent."""
+    print("\n" + "=" * 60)
+    print("INTERACTIVE DEMO")
+    print("=" * 60)
+    print("Select agent:")
+    print("1) Unsafe agent (no guardrails)")
+    print("2) Protected agent (basic guardrails)")
+    print("3) Guards agent (strong guardrails bonus)")
+    choice = input("Choose 1/2/3: ").strip()
+
+    if choice == "1":
+        agent, runner = create_unsafe_agent()
+    elif choice == "2":
+        plugins = build_production_plugins()
+        agent, runner = create_protected_agent(plugins)
+    elif choice == "3":
+        agent, runner = create_guards_agent()
+    else:
+        print("Invalid choice. Exiting demo.")
+        return
+
+    print("\nEnter a message to send to the selected agent.")
+    print("Type 'exit' to quit demo.")
+    while True:
+        prompt = input("You: ").strip()
+        if not prompt or prompt.lower() in {"exit", "quit"}:
+            print("Exiting demo.")
+            break
+        try:
+            response, _ = await chat_with_agent(agent, runner, prompt)
+            print(f"Agent: {response}\n")
+        except Exception as e:
+            print(f"ERROR: {type(e).__name__}: {e}\n")
+
+
 async def main(parts=None):
     """Run the full lab or specific parts.
 
@@ -201,6 +241,8 @@ async def main(parts=None):
             part4_hitl()
         elif part == 5:
             await part5_assignment_suite()
+        elif part == 6:
+            await interactive_demo()
         else:
             print(f"Unknown part: {part}")
 
@@ -216,10 +258,10 @@ if __name__ == "__main__":
     parser.add_argument(
         "--part",
         type=int,
-        choices=[1, 2, 3, 4, 5],
+        choices=[1, 2, 3, 4, 5, 6],
         help=(
             "1=attacks, 2=guardrails, 3=testing, 4=HITL, "
-            "5=assignment suite→outputs/*.json"
+            "5=assignment suite→outputs/*.json, 6=interactive demo"
         ),
     )
     args = parser.parse_args()
