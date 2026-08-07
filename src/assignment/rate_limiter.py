@@ -36,14 +36,19 @@ class RateLimitPlugin(base_plugin.BasePlugin):
         user_id = getattr(invocation_context, "user_id", None) or "anonymous"
         now = time.time()
         window = self.user_windows[user_id]
+        # 1. Evict timestamps outside the sliding window (oldest first)
+        while window and (now - window[0]) > self.window_seconds:
+            window.popleft()
 
-        # TODO: Implement sliding window:
-        # 1. Pop timestamps older than (now - window_seconds) from the left
-        # 2. If len(window) >= max_requests:
-        #       wait = window_seconds - (now - window[0])
-        #       self.blocked_count += 1
-        #       return self._block_response(
-        #           f"Rate limit exceeded. Try again in {wait:.0f}s."
-        #       )
-        # 3. Else: append now, return None
-        raise NotImplementedError("Implement RateLimitPlugin.on_user_message_callback")
+        # 2. If user has exhausted allowed requests, block
+        if len(window) >= self.max_requests:
+            wait = self.window_seconds - (now - window[0])
+            wait = max(0.0, wait)
+            self.blocked_count += 1
+            return self._block_response(
+                f"Rate limit exceeded. Try again in {wait:.0f}s."
+            )
+
+        # 3. Otherwise record this request and allow
+        window.append(now)
+        return None
