@@ -17,7 +17,7 @@ from contextlib import asynccontextmanager
 from functools import lru_cache
 
 from fastapi import Depends, FastAPI, HTTPException, status
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from utils.mock_llm import generate_reply
@@ -73,6 +73,15 @@ app = FastAPI(title="Day 12 Chat Service", version=SERVICE_VERSION, lifespan=lif
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
+
+
+# ─────────────────────────────────────────────────────────────
+# Trang vào service
+# ─────────────────────────────────────────────────────────────
+@app.get("/", include_in_schema=False)
+def root():
+    """Đưa người mở URL service gốc tới Swagger UI."""
+    return RedirectResponse(url="/docs", status_code=307)
 
 
 # ─────────────────────────────────────────────────────────────
