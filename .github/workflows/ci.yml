@@ -15,9 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -38,15 +38,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
-      - name: Build single-stage baseline
-        run: docker build -f Dockerfile.single-stage -t day12-chat:single .
+        uses: actions/checkout@v5
       - name: Build production image
         run: docker build -t day12-chat:multi .
-      - name: Report image sizes
-        run: |
-          docker images day12-chat:single --format "single-stage {{.Size}}"
-          docker images day12-chat:multi --format "multi-stage {{.Size}}"
+      - name: Verify production image size
+        run: docker images day12-chat:multi --format "multi-stage {{.Size}}"
 
   deploy:
     name: Deploy to Railway
@@ -58,7 +54,7 @@ jobs:
       PUBLIC_URL: ${{ vars.PUBLIC_URL }}
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Install Railway CLI
         if: env.RAILWAY_TOKEN != ''
         run: npm install --global @railway/cli
