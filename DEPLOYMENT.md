@@ -10,17 +10,17 @@
 
 | Mục | Nội dung |
 |-----|----------|
-| Họ và tên | (điền họ tên) |
-| Mã học viên | (điền mã học viên) |
-| Repo | (điền link repo K4-DAY12-...) |
+| Họ và tên | Nguyễn Đức Dũng |
+| Mã học viên | 2A202601096 |
+| Repo | https://github.com/nguyenddung/K4-DAY12-2A202601096-NguyenDucDung |
 
 ## Service
 
 | Mục | Nội dung |
 |-----|----------|
-| Public URL | https://TODO-thay-bang-url-that.up.railway.app |
-| Platform | Railway / Render / Cloud Run — (điền platform bạn dùng) |
-| Ngày deploy | (điền ngày) |
+| Public URL | Chưa được cấp — workflow chưa có credential Railway |
+| Platform | Railway (đang chờ tạo project/credential) |
+| Ngày kiểm tra | 2026-08-10 |
 
 ## Biến Môi Trường Đã Set Trên Cloud
 
@@ -28,13 +28,13 @@ Ghi tên biến và **nguồn giá trị**, không ghi giá trị:
 
 | Biến | Đã set | Ghi chú |
 |------|--------|---------|
-| `PORT` | ✅ | platform tự gán |
-| `API_TOKEN` | ✅ | đặt trong dashboard, không nằm trong repo |
-| `REDIS_URL` | ✅ | (điền: Redis add-on của platform / Upstash / ...) |
-| `BUCKET_CAPACITY` | ✅ | 10 |
-| `REFILL_PER_MINUTE` | ✅ | 10 |
-| `DAILY_BUDGET_USD` | ✅ | 1.0 |
-| `LOG_LEVEL` | ✅ | INFO |
+| `PORT` | ⏳ | Railway sẽ tự gán khi service được tạo |
+| `API_TOKEN` | ⏳ | cần đặt trong dashboard, không nằm trong repo |
+| `REDIS_URL` | ⏳ | cần lấy từ Redis add-on của Railway |
+| `BUCKET_CAPACITY` | ⏳ | giá trị dự kiến: 10 |
+| `REFILL_PER_MINUTE` | ⏳ | giá trị dự kiến: 10 |
+| `DAILY_BUDGET_USD` | ⏳ | giá trị dự kiến: 1.0 |
+| `LOG_LEVEL` | ⏳ | giá trị dự kiến: INFO |
 
 ## Lệnh Kiểm Tra
 
@@ -73,8 +73,12 @@ done; echo
 
 Dán output của các lệnh trên vào đây:
 
-```
-(điền output)
+```text
+GitHub Actions run 31368007108:
+- Test CP1-CP4: passed
+- Build single-stage image: passed (1.17 GB)
+- Build multi-stage image: passed (183 MB)
+- Deploy: skipped — RAILWAY_TOKEN is not configured
 ```
 
 ## Ảnh Chụp Màn Hình
@@ -97,6 +101,7 @@ Không đăng ký được tài khoản cloud? Vẫn nộp được bài, nhưng
    `http://localhost:8000`
 5. Ghi rõ lý do không deploy được vào phần dưới đây:
 
-```
-(điền lý do nếu dùng phương án dự phòng, ngược lại xóa mục này)
+```text
+Chưa thể dùng phương án dự phòng trên máy hiện tại vì Docker CLI/daemon chưa
+được cài. Không tạo screenshot giả và không ghi một Public URL chưa tồn tại.
 ```
