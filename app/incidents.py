@@ -23,3 +23,9 @@ def disable(name: str) -> None:
 
 def status() -> dict[str, bool]:
     return dict(STATE)
+
+
+def reset() -> None:
+    for key in STATE:
+        STATE[key] = False
+
