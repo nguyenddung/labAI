@@ -6,16 +6,21 @@ Trường `query` trong YAML là pseudocode mô tả phép tính, không phải 
 
 ## Mapping dữ liệu
 
-| Panel | Event/field | Phép tổng hợp |
-|---|---|---|
-| Latency | `response_sent.latency_ms` | P50, P95, P99 |
-| Traffic | `request_received` | count, request/phút |
-| Errors | `request_received`, `request_failed`, `error_type` | error rate và breakdown |
-| Cost | `response_sent.cost_usd` | tổng theo phút và toàn cửa sổ |
-| Tokens | `response_sent.tokens_in/tokens_out` | tổng theo từng field |
-| Quality | `response_sent.quality_score` | mean |
+| Panel | Event/field | Phép tổng hợp | Cửa sổ/bucket |
+|---|---|---|---|
+| Latency | `response_sent.latency_ms` | P50, P95, P99 | 60 phút |
+| Traffic | `request_received.event` | count, request/phút | 60 phút / 1 phút |
+| Errors | `request_received`, `request_failed`, `event`, `error_type` | error rate và breakdown | 60 phút / 1 phút |
+| Cost | `response_sent.cost_usd` | tổng theo phút và toàn cửa sổ | 60 phút / 1 phút |
+| Tokens | `response_sent.tokens_in/tokens_out` | tổng theo từng field | 60 phút |
+| Quality | `response_sent.quality_score` | mean | 60 phút |
 
 Giữ time range mặc định 60 phút, refresh 30 giây và hiển thị threshold/SLO line. Giá trị chính xác nằm trong `config/dashboard.yaml`; không tự đổi contract chỉ để ảnh dashboard đẹp hơn.
+
+`config/slo.yaml` định nghĩa cách đánh giá SLI trên các cửa sổ nhỏ hơn trong
+28 ngày. `config/alert_rules.yaml` dùng ngưỡng vi phạm ngược với objective SLO
+và liên kết tới [runbook](alerts.md). Ví dụ, latency SLO là `lte: 3000 ms` thì
+alert tương ứng là `gt: 3000 ms` trong cửa sổ 5 phút.
 
 ## Cách dựng
 
@@ -29,7 +34,9 @@ Giữ time range mặc định 60 phút, refresh 30 giây và hiển thị thres
 python scripts/validate_dashboard.py
 ```
 
-Validator kiểm tra cấu trúc contract; nó không thể chứng minh biểu đồ trong ảnh dùng đúng dữ liệu. Evidence runtime vẫn bắt buộc.
+Validator kiểm tra cấu trúc và ngữ nghĩa event/field/aggregation của contract,
+đồng thời đối chiếu threshold giữa dashboard, SLO và alert. Nó không thể chứng
+minh biểu đồ trong ảnh dùng đúng dữ liệu. Evidence runtime vẫn bắt buộc.
 
 ## Cách kiểm tra runtime
 

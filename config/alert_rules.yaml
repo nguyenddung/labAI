@@ -1,19 +1,37 @@
 alerts:
-  - name: TODO_alert_1
-    severity: TODO
-    condition: TODO
+  - name: ChatLatencyP95SLOBreach
+    severity: warning
+    sli: latency_p95_ms
+    condition:
+      metric: latency_p95_ms
+      operator: gt
+      threshold: 3000
+      window_minutes: 5
+      duration_minutes: 5
     type: symptom-based
-    owner: TODO
+    owner: ai-platform-oncall
     runbook: docs/alerts.md#alert-1
-  - name: TODO_alert_2
-    severity: TODO
-    condition: TODO
+  - name: ChatErrorRateSLOBreach
+    severity: critical
+    sli: error_rate_pct
+    condition:
+      metric: error_rate_pct
+      operator: gt
+      threshold: 2
+      window_minutes: 5
+      duration_minutes: 5
     type: symptom-based
-    owner: TODO
+    owner: api-oncall
     runbook: docs/alerts.md#alert-2
-  - name: TODO_alert_3
-    severity: TODO
-    condition: TODO
+  - name: ChatQualityScoreSLOBreach
+    severity: warning
+    sli: quality_score_avg
+    condition:
+      metric: quality_score_avg
+      operator: lt
+      threshold: 0.75
+      window_minutes: 10
+      duration_minutes: 10
     type: symptom-based
-    owner: TODO
+    owner: ai-quality-oncall
     runbook: docs/alerts.md#alert-3

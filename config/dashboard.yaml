@@ -7,6 +7,7 @@ dashboard:
     - id: latency
       title: Latency percentiles
       source: data/logs.jsonl
+      window_minutes: 60
       events: [response_sent]
       fields: [latency_ms]
       aggregations: [p50, p95, p99]
@@ -20,6 +21,7 @@ dashboard:
     - id: traffic
       title: Request traffic
       source: data/logs.jsonl
+      window_minutes: 60
       events: [request_received]
       fields: [event]
       aggregations: [count, rate_per_minute]
@@ -33,10 +35,11 @@ dashboard:
     - id: errors
       title: Error rate and breakdown
       source: data/logs.jsonl
+      window_minutes: 60
       events: [request_received, request_failed]
-      fields: [error_type]
+      fields: [event, error_type]
       aggregations: [error_rate_pct, count_by_value]
-      query: 'count(event == "request_failed") / count(event == "request_received") * 100; count_by(error_type)'
+      query: 'count(event == "request_failed") / count(event == "request_received") * 100 by 1m; count_by(error_type)'
       unit: percent
       threshold:
         aggregation: error_rate_pct
@@ -46,6 +49,7 @@ dashboard:
     - id: cost
       title: Cost over time
       source: data/logs.jsonl
+      window_minutes: 60
       events: [response_sent]
       fields: [cost_usd]
       aggregations: [sum_by_minute, total]
@@ -59,6 +63,7 @@ dashboard:
     - id: tokens
       title: Input and output tokens
       source: data/logs.jsonl
+      window_minutes: 60
       events: [response_sent]
       fields: [tokens_in, tokens_out]
       aggregations: [sum_by_field]
@@ -72,6 +77,7 @@ dashboard:
     - id: quality
       title: Quality proxy
       source: data/logs.jsonl
+      window_minutes: 60
       events: [response_sent]
       fields: [quality_score]
       aggregations: [mean]

@@ -17,6 +17,7 @@ Tiêu chuẩn trình bày:
 - Tự refresh mỗi 15–30 giây nếu công cụ hỗ trợ.
 - Có threshold hoặc SLO line.
 - Ghi rõ đơn vị.
+- Query phải dùng đúng event/field và phép tổng hợp trong contract; mỗi panel ghi rõ cửa sổ 60 phút.
 - Chỉ giữ 6–8 panel quan trọng ở lớp chính.
 - Screenshot phải nhìn được tên panel và khoảng thời gian.
 
