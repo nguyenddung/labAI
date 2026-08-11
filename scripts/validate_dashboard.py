@@ -90,6 +90,108 @@ def load_dashboard_config(path: Path) -> dict:
         if not isinstance(threshold.get("value"), (int, float)):
             raise DashboardConfigError(f"'{panel_id}.threshold.value' phải là một số")
 
+    # Cross-validation with slo.yaml and alert_rules.yaml if present
+    config_dir = path.parent
+    slo_path = config_dir / "slo.yaml"
+    alert_path = config_dir / "alert_rules.yaml"
+
+    if slo_path.is_file():
+        validate_slo_config(slo_path, panels)
+
+    if alert_path.is_file():
+        validate_alert_config(alert_path, slo_path)
+
+    return payload
+
+
+def validate_slo_config(slo_path: Path, panels: list[dict]) -> dict:
+    try:
+        payload = yaml.safe_load(slo_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise DashboardConfigError(f"Không thể đọc SLO config: {exc}") from exc
+
+    if not isinstance(payload, dict) or "slis" not in payload:
+        raise DashboardConfigError("SLO config phải chứa dict 'slis'")
+
+    panel_by_id = {p["id"]: p for p in panels if isinstance(p, dict)}
+    slis = payload["slis"]
+    if not isinstance(slis, dict):
+        raise DashboardConfigError("'slis' trong SLO config phải là một dict")
+
+    for sli_name, sli_cfg in slis.items():
+        if not isinstance(sli_cfg, dict):
+            raise DashboardConfigError(f"SLI '{sli_name}' phải là dict")
+        target_panel_id = sli_cfg.get("dashboard_panel")
+        if target_panel_id not in panel_by_id:
+            raise DashboardConfigError(
+                f"SLI '{sli_name}' tham chiếu panel '{target_panel_id}' không tồn tại"
+            )
+
+        panel = panel_by_id[target_panel_id]
+        agg = sli_cfg.get("aggregation")
+        if agg not in panel["aggregations"]:
+            raise DashboardConfigError(
+                f"SLI '{sli_name}' aggregation '{agg}' không có trong panel '{target_panel_id}'"
+            )
+
+        panel_threshold = panel.get("threshold", {})
+        if panel_threshold.get("aggregation") == agg:
+            if panel_threshold.get("value") != sli_cfg.get("objective"):
+                raise DashboardConfigError(
+                    f"Threshold mismatch cho SLI '{sli_name}': dashboard={panel_threshold.get('value')}, slo={sli_cfg.get('objective')}"
+                )
+            if panel_threshold.get("operator") != sli_cfg.get("operator"):
+                raise DashboardConfigError(
+                    f"Operator mismatch cho SLI '{sli_name}': dashboard={panel_threshold.get('operator')}, slo={sli_cfg.get('operator')}"
+                )
+
+    return payload
+
+
+def validate_alert_config(alert_path: Path, slo_path: Path) -> dict:
+    try:
+        payload = yaml.safe_load(alert_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise DashboardConfigError(f"Không thể đọc alert config: {exc}") from exc
+
+    alerts = payload.get("alerts") if isinstance(payload, dict) else None
+    if not isinstance(alerts, list):
+        raise DashboardConfigError("Alert config phải chứa list 'alerts'")
+
+    slis = {}
+    if slo_path.is_file():
+        try:
+            slo_payload = yaml.safe_load(slo_path.read_text(encoding="utf-8"))
+            if isinstance(slo_payload, dict) and isinstance(slo_payload.get("slis"), dict):
+                slis = slo_payload["slis"]
+        except Exception:
+            pass
+
+    inverse_ops = {"lte": "gt", "gte": "lt", "lt": "gte", "gt": "lte"}
+
+    for alert in alerts:
+        if not isinstance(alert, dict):
+            raise DashboardConfigError("Mỗi alert rule phải là một dict")
+        alert_name = alert.get("name", "UnknownAlert")
+        sli_ref = alert.get("sli")
+        cond = alert.get("condition", {})
+
+        if sli_ref and slis and sli_ref in slis:
+            target_sli = slis[sli_ref]
+            expected_op = inverse_ops.get(target_sli.get("operator", ""), "")
+            if cond.get("operator") != expected_op:
+                raise DashboardConfigError(
+                    f"Alert '{alert_name}' operator '{cond.get('operator')}' không khớp với SLO operator '{target_sli.get('operator')}'"
+                )
+            if cond.get("threshold") != target_sli.get("objective"):
+                raise DashboardConfigError(
+                    f"Alert '{alert_name}' threshold '{cond.get('threshold')}' không khớp với SLO objective '{target_sli.get('objective')}'"
+                )
+            if cond.get("window_minutes") != target_sli.get("measurement_window_minutes"):
+                raise DashboardConfigError(
+                    f"Alert '{alert_name}' window_minutes '{cond.get('window_minutes')}' không khớp với SLO measurement_window_minutes '{target_sli.get('measurement_window_minutes')}'"
+                )
+
     return payload
 
 
