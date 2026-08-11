@@ -18,14 +18,24 @@ BASE_URL = "http://127.0.0.1:8000"
 QUERIES = Path("data/sample_queries.jsonl")
 
 
-def send_request(client: httpx.Client, payload: dict) -> None:
+def send_request(client: httpx.Client, payload: dict) -> bool:
     try:
         start = time.perf_counter()
         r = client.post(f"{BASE_URL}/chat", json=payload)
         latency = (time.perf_counter() - start) * 1000
-        print(f"[{r.status_code}] {r.json().get('correlation_id')} | {payload['feature']} | {latency:.1f}ms")
+        if r.status_code == 200:
+            cid = r.json().get('correlation_id')
+            print(f"[{r.status_code}] {cid} | {payload['feature']} | {latency:.1f}ms")
+            return True
+        else:
+            print(f"[{r.status_code}] Failure | {payload['feature']} | {latency:.1f}ms")
+            return False
+    except httpx.ConnectError:
+        print(f"Error: Không thể kết nối tới server {BASE_URL}. Vui lòng bật server trước.")
+        return False
     except Exception as e:
         print(f"Error: {e}")
+        return False
 
 
 def main() -> None:
@@ -50,15 +60,27 @@ def main() -> None:
             if line.strip()
         ]
     
+    results: list[bool] = []
+    start_total = time.perf_counter()
     with httpx.Client(timeout=30.0) as client:
         if args.concurrency > 1:
             with concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency) as executor:
                 futures = [executor.submit(send_request, client, payload) for payload in payloads]
-                concurrent.futures.wait(futures)
+                for future in concurrent.futures.as_completed(futures):
+                    results.append(future.result())
         else:
             for payload in payloads:
-                send_request(client, payload)
+                results.append(send_request(client, payload))
+
+    total_time = time.perf_counter() - start_total
+    success_count = sum(1 for res in results if res)
+    fail_count = len(results) - success_count
+    print(f"\n--- Load Test Summary ---")
+    print(f"Total Requests: {len(results)}")
+    print(f"Success: {success_count} | Failed: {fail_count}")
+    print(f"Total Duration: {total_time:.2f}s")
 
 
 if __name__ == "__main__":
     main()
+

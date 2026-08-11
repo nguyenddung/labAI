@@ -29,9 +29,15 @@ def main() -> None:
 
     scenario = resolve_incident(args.scenario)
     path = f"/incidents/{scenario}/disable" if args.disable else f"/incidents/{scenario}/enable"
-    r = httpx.post(f"{BASE_URL}{path}", timeout=10.0)
-    print(r.status_code, r.json())
+    try:
+        r = httpx.post(f"{BASE_URL}{path}", timeout=10.0)
+        print(f"[{r.status_code}] Incident '{scenario}' {'disabled' if args.disable else 'enabled'}: {r.json()}")
+    except httpx.ConnectError:
+        print(f"Lỗi: Không thể kết nối tới server tại {BASE_URL}.")
+        print("Hãy chắc chắn rằng API server đang chạy (ví dụ: uvicorn app.main:app --reload).")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
     main()
+
