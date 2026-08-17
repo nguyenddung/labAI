@@ -59,31 +59,51 @@ DST = DATA / "gold_events_v2"
 
 def main() -> int:
     con = duckdb.connect()
+    con.execute("pragma threads=1")  # 1 file / partition, không phụ thuộc số nhân CPU
 
     n_src = len(list(SRC.glob("*.parquet")))
     print(f"  nguồn : {SRC}  ({n_src:,} file)")
 
-    # TODO(nhiệm vụ 4): hiện thực khung COPY ... TO ... ở phần docstring.
-    #
-    #   con.execute(f"""
-    #       copy (
-    #           select * from read_parquet('{SRC}/*.parquet')
-    #           order by ...
-    #       ) to '{DST}' (
-    #           format parquet,
-    #           partition_by (...),
-    #           overwrite_or_ignore,
-    #           row_group_size ...
-    #       )
-    #   """)
-    #
-    # Sau đó kiểm tra không mất hàng nào:
-    #
-    #   assert <số row dataset cũ> == <số row dataset mới>
+    n_rows_src = con.execute(
+        f"select count(*) from read_parquet('{SRC}/*.parquet')"
+    ).fetchone()[0]
 
-    print("\n  tools/compact.py chưa được hiện thực — đây là nhiệm vụ 4.")
-    print("  Mở file này, đọc phần KHUNG THỰC HIỆN ở đầu file và điền vào TODO.")
-    print("  Hướng dẫn từng bước: GUIDE.md mục 4.\n")
+    import shutil
+    shutil.rmtree(DST, ignore_errors=True)
+
+    # partition_by event_date (14 giá trị): đúng cột mà dashboard filter theo
+    # ngày, và số thư mục nhỏ nên không tái tạo small-file problem.
+    # partition_by customer_name (650 giá trị) sẽ tạo 650 thư mục nhỏ tí -
+    # cùng vấn đề đang muốn sửa, chỉ đổi hình dạng.
+    #
+    # order by customer_name trong mỗi ngày để các hàng cùng khách hàng nằm
+    # liền nhau -> min/max của row group hẹp lại, lọc theo customer_name vẫn
+    # bỏ qua được phần lớn row group dù không partition theo cột đó.
+    #
+    # row_group_size nhỏ (2.000) vì mỗi ngày chỉ ~9.300 hàng: gói cả ngày vào
+    # MỘT row group (mặc định 122.880) làm min/max phủ toàn bộ khách hàng
+    # trong ngày, mất tác dụng lọc hoàn toàn.
+    con.execute(f"""
+        copy (
+            select * from read_parquet('{SRC}/*.parquet')
+            order by event_date, customer_name, event_time
+        ) to '{DST}' (
+            format parquet,
+            partition_by (event_date),
+            overwrite_or_ignore,
+            row_group_size 2000
+        )
+    """)
+
+    n_rows_dst = con.execute(
+        f"select count(*) from read_parquet('{DST}/**/*.parquet', hive_partitioning=true)"
+    ).fetchone()[0]
+    assert n_rows_src == n_rows_dst, (
+        f"mất/thừa hàng khi compact: {n_rows_src} -> {n_rows_dst}"
+    )
+
+    n_dst_files = len(list(DST.rglob("*.parquet")))
+    print(f"  đích  : {DST}  ({n_dst_files:,} file, {n_rows_dst:,} hàng)")
     return 0
 
 

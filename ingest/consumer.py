@@ -53,7 +53,7 @@ TABLE = "bronze_events_stream"
 
 DDL = f"""
 create table if not exists {TABLE} (
-    event_id      varchar,
+    event_id      varchar primary key,
     ticket_id     varchar,
     customer_id   varchar,
     customer_name varchar,
@@ -68,18 +68,40 @@ create table if not exists {TABLE} (
 def write_batch(con: duckdb.DuckDBPyConnection, batch: list[dict]) -> None:
     """Ghi một lô message xuống kho — nhiệm vụ 5, hạng mục (b).
 
-    Câu lệnh hiện tại là INSERT thuần: ghi lại cùng một event_id sẽ tạo thêm
-    một hàng mới. Xem khung mã giả ở đầu file.
+    at-least-once nghĩa là một batch có thể được ghi lại nguyên văn sau khi
+    restart. UPSERT theo event_id (khoá primary key) làm việc ghi lại đó
+    idempotent: batch bị replay ghi đè đúng những hàng đã ghi, không tạo
+    thêm hàng mới.
+
+    Ghi theo tập hợp (unnest các cột) thay vì executemany() từng hàng: mỗi
+    lời gọi executemany() với ON CONFLICT phát sinh một lượt kiểm tra
+    constraint riêng cho từng hàng, chậm hẳn so với một câu lệnh xử lý cả
+    lô cùng lúc.
     """
-    con.executemany(
-        f"insert into {TABLE} values (?, ?, ?, ?, ?, ?, ?, ?)",
-        [
-            (
-                r["event_id"], r["ticket_id"], r["customer_id"], r["customer_name"],
-                r["event_type"], r["latency_ms"], r["event_time"], r["_ingested_at"],
-            )
-            for r in batch
-        ],
+    cols = ["event_id", "ticket_id", "customer_id", "customer_name",
+            "event_type", "latency_ms", "event_time", "_ingested_at"]
+    con.execute(
+        f"""
+        insert into {TABLE}
+        select
+            unnest($1)::varchar   as event_id,
+            unnest($2)::varchar   as ticket_id,
+            unnest($3)::varchar   as customer_id,
+            unnest($4)::varchar   as customer_name,
+            unnest($5)::varchar   as event_type,
+            unnest($6)::integer   as latency_ms,
+            unnest($7)::timestamp as event_time,
+            unnest($8)::timestamp as _ingested_at
+        on conflict (event_id) do update set
+            ticket_id     = excluded.ticket_id,
+            customer_id   = excluded.customer_id,
+            customer_name = excluded.customer_name,
+            event_type    = excluded.event_type,
+            latency_ms    = excluded.latency_ms,
+            event_time    = excluded.event_time,
+            _ingested_at  = excluded._ingested_at
+        """,
+        [[r[c] for r in batch] for c in cols],
     )
 
 
@@ -110,11 +132,14 @@ def consume(
             batch_no += 1
 
             # ── KHỐI CẦN XEM XÉT — nhiệm vụ 5, hạng mục (a) ───────────────
-            # Ba dòng dưới đây được phép sắp xếp lại. maybe_crash() mô phỏng
-            # `kill -9`: tiến trình chết ngay tại vị trí của nó, không rollback.
-            consumer.commit()                 # ghi nhận offset
-            maybe_crash(batch_no, crash_at)   # sự cố xảy ra tại đây
+            # Ghi dữ liệu TRƯỚC, commit offset SAU -> at-least-once: nếu tiến
+            # trình chết ở maybe_crash() (giữa hai bước), dữ liệu đã nằm
+            # trong bảng nhưng offset chưa dịch. Lần restart đọc lại từ
+            # offset cũ -> batch bị phát lại nguyên văn. write_batch() ở trên
+            # đã là UPSERT nên phát lại không tạo hàng trùng.
             write_batch(con, batch)           # ghi dữ liệu
+            maybe_crash(batch_no, crash_at)   # sự cố xảy ra tại đây
+            consumer.commit()                 # ghi nhận offset
             # ─────────────────────────────────────────────────────────────
 
             written += len(batch)
