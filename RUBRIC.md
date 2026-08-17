@@ -125,13 +125,15 @@ Hai bài trong [EXTRA.md](EXTRA.md), cần chạy `make seed-extra` trước:
 
 | | Của tôi | Kỳ vọng | ✓/✗ |
 |---|---|---|---|
-| `gold_training_set` — số hàng | | 12.480 | |
-| `gold_training_set` — ổn định 3 lượt | | ✓ | |
-| `gold_feature_daily` — số hàng | | 9.100 | |
-| `gold_feature_daily` — ổn định 3 lượt | | ✓ | |
-| `gold_doc_chunks` — số hàng | | 31.200 | |
-| `quarantine_tickets` — số hàng | | 312 | |
-| `silver_tickets` — số ticket | | 12.480 | |
-| `dbt test` | | pass, > 9 test | |
-| P99 độ trễ đo được | | (ghi số) | |
-| **Tổng verify** | | 4/4 tiêu chí | |
+| `gold_training_set` — số hàng | 12.480 | 12.480 | ✓ |
+| `gold_training_set` — ổn định 3 lượt | ✓ (checksum `8dd7c98653` cả 3 lượt) | ✓ | ✓ |
+| `gold_feature_daily` — số hàng | 9.100 | 9.100 | ✓ |
+| `gold_feature_daily` — ổn định 3 lượt | ✓ (checksum `3db448685c` cả 3 lượt) | ✓ | ✓ |
+| `gold_doc_chunks` — số hàng | 31.200 | 31.200 | ✓ |
+| `quarantine_tickets` — số hàng | 312 | 312 | ✓ |
+| `silver_tickets` — số ticket | 12.480 | 12.480 | ✓ |
+| `dbt test` | 11/11 pass (bản gốc 9, +2 test mới) | pass, > 9 test | ✓ |
+| P99 độ trễ đo được | 2,73 ngày (max 2,94 ngày) | (ghi số) | ✓ |
+| **Tổng verify** | 4/4 tiêu chí | 4/4 tiêu chí | ✓ |
+
+*(Bài mở rộng, tuỳ chọn +10: Bài A — rows scanned 5.000.000 → 9.324, giảm 536,3× (cần ≥10×), files 5.000 → 14, result hash không đổi ✓. Bài B — `make crash-test` ĐẠT, không mất/không trùng hàng ✓.)*
