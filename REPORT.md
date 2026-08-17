@@ -1,6 +1,6 @@
 # Báo cáo LAB 17 — Data Pipeline Engineering
 
-**Họ tên:** …  **Lớp:** AICB-P2T2  **Ngày:** 2026-08-17
+**Họ tên:** Nguyen Duc Dung  **Lớp:** AICB-P2T2  **Ngày:** 2026-08-17
 
 ---
 
