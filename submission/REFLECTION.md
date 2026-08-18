@@ -1,0 +1,5 @@
+# Reflection
+
+Anti-pattern team em dễ gặp nhất là **small files nhưng không có lịch maintenance rõ ràng**. Dữ liệu LLM observability được ghi liên tục theo từng request hoặc micro-batch, nên số file có thể tăng nhanh hơn nhiều so với dung lượng dữ liệu. NB2 cho thấy 200 lần append tạo ra 200 file nhỏ; metadata planning và truy vấn điểm đều phải xử lý quá nhiều file. Chỉ compact một lần cũng chưa đủ: dữ liệu mới tiếp tục đến, còn Z-order/clustering mất tác dụng dần nếu không được chạy lại theo ngưỡng đo được.
+
+Rủi ro lớn hơn là team dễ xem `VACUUM` hoặc `expire_snapshots` như một nút “dọn sạch”. NB6 chứng minh `VACUUM` không thấy file orphan chưa từng commit, còn snapshot expiry chỉ thay đổi metadata và có thể để lại manifest. Vì vậy team cần tách lịch compaction, clustering, snapshot expiry và orphan sweep; mỗi job phải ghi số file/byte trước–sau và cảnh báo khi vượt ngưỡng. Em sẽ ưu tiên vận hành theo chỉ số thay vì chạy cron cố định, vì lưu lượng và kích thước batch thay đổi theo thời gian.
