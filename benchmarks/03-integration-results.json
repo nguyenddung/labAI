@@ -1,0 +1,104 @@
+{
+  "backend": "keyword overlap",
+  "mean_ms": {
+    "embed": 0.0,
+    "retrieve": 0.0,
+    "llm": 4544.0,
+    "total": 4544.1
+  },
+  "results": [
+    {
+      "query": "Why is goodput more useful than raw throughput?",
+      "answer": "Based on the provided context, **Goodput** is more useful than raw throughput because it specifically filters requests to only those that meet specific targets (TTFT and TPOT), whereas raw throughput ignores SLOs (Service Level Objectives) and only counts requests that hit the targets.\n\nThe text explicitly states: \"Goodput@SLO counts only the requests per second that met the TTFT and TPOT targets. Throughput at saturation ignores SLOs.\"\n\nTherefore, Goodput is useful because it ensures that the system's performance is evaluated against actual service-level requirements (SLOs), whereas raw throughput is a metric that does not account for these constraints.",
+      "contexts": [
+        {
+          "id": "goodput",
+          "score": 1.0
+        },
+        {
+          "id": "paged",
+          "score": 0.0
+        },
+        {
+          "id": "radix",
+          "score": 0.0
+        }
+      ],
+      "embed_backend": "keyword overlap",
+      "timings_ms": {
+        "embed": 0.0,
+        "retrieve": 0.0,
+        "llm": 4833.2,
+        "total": 4833.2
+      },
+      "server_timings": {
+        "prompt_n": 151,
+        "prompt_ms": 570.409,
+        "predicted_n": 136,
+        "predicted_ms": 4135.532
+      }
+    },
+    {
+      "query": "What problem does PagedAttention actually solve?",
+      "answer": "PagedAttention solves the problem of **internal fragmentation in GPU memory** caused by storing key-value pairs (KV cache) in non-contiguous pages.\n\nBy separating the KV cache into non-contiguous pages, the model avoids the wasted space that would occur if all KV data were packed tightly into a single contiguous block of memory. This optimization allows the engine to use more of the available GPU memory for actual computation and inference, improving memory efficiency.",
+      "contexts": [
+        {
+          "id": "paged",
+          "score": 1.0
+        },
+        {
+          "id": "radix",
+          "score": 0.0
+        },
+        {
+          "id": "disagg",
+          "score": 0.0
+        }
+      ],
+      "embed_backend": "keyword overlap",
+      "timings_ms": {
+        "embed": 0.0,
+        "retrieve": 0.1,
+        "llm": 3536.2,
+        "total": 3536.3
+      },
+      "server_timings": {
+        "prompt_n": 114,
+        "prompt_ms": 626.613,
+        "predicted_n": 90,
+        "predicted_ms": 2836.699
+      }
+    },
+    {
+      "query": "When does splitting prefill and decode help?",
+      "answer": "Splitting prefill and decode helps when **prefill is compute-bound and decode is memory-bound**.\n\nThis is because the context explicitly states that prefill is compute-bound (requiring CPU processing) and decode is memory-bound (requiring GPU memory). By splitting these operations, the system can utilize different hardware resources more effectively:\n1.  **Prefill**: Can be split across compute units (CPU) to speed up the initial token generation.\n2.  **Decode**: Can be split across memory bandwidth (GPU) to speed up the final token generation.\n\nThis separation allows the model to utilize both compute and memory capabilities efficiently, avoiding the bottleneck where a single large operation might consume all available compute or all available memory simultaneously.",
+      "contexts": [
+        {
+          "id": "disagg",
+          "score": 2.0
+        },
+        {
+          "id": "radix",
+          "score": 1.0
+        },
+        {
+          "id": "batching",
+          "score": 1.0
+        }
+      ],
+      "embed_backend": "keyword overlap",
+      "timings_ms": {
+        "embed": 0.0,
+        "retrieve": 0.0,
+        "llm": 5262.6,
+        "total": 5262.7
+      },
+      "server_timings": {
+        "prompt_n": 113,
+        "prompt_ms": 548.949,
+        "predicted_n": 150,
+        "predicted_ms": 4638.234
+      }
+    }
+  ]
+}
