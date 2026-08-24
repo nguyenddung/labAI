@@ -1,0 +1,18 @@
+{
+  "v1": {
+    "faithfulness": 0.9675714285714285,
+    "answer_relevancy": 0.9015708176375693,
+    "context_recall": 1.0,
+    "context_precision": 0.9416666665940835
+  },
+  "v2": {
+    "faithfulness": 0.9227770562770562,
+    "answer_relevancy": 0.8914438770420134,
+    "context_recall": 1.0,
+    "context_precision": 0.94833333325975
+  },
+  "sample_count_per_version": 50,
+  "total_generations": 100,
+  "faithfulness_target": 0.8,
+  "target_met": true
+}
