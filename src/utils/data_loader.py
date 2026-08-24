@@ -10,6 +10,10 @@ Cách dùng:
 """
 from pathlib import Path
 
+from utils.console import configure_utf8_output
+
+configure_utf8_output()
+
 
 def load_knowledge_base(path: str = None) -> str:
     """
@@ -24,7 +28,13 @@ def load_knowledge_base(path: str = None) -> str:
     """
     if path is None:
         path = Path(__file__).parent.parent.parent / "data" / "knowledge_base.txt"
-    return Path(path).read_text(encoding="utf-8")
+    source = Path(path)
+    if not source.is_file():
+        raise FileNotFoundError(f"Không tìm thấy knowledge base: {source}")
+    text = source.read_text(encoding="utf-8").strip()
+    if not text:
+        raise ValueError(f"Knowledge base đang rỗng: {source}")
+    return text
 
 
 def split_text(text: str, chunk_size: int = 500, chunk_overlap: int = 50) -> list:
@@ -41,6 +51,13 @@ def split_text(text: str, chunk_size: int = 500, chunk_overlap: int = 50) -> lis
     Returns:
         list[str] — danh sách các chuỗi chunk
     """
+    if not text or not text.strip():
+        raise ValueError("Không thể chia một văn bản rỗng")
+    if chunk_size <= 0:
+        raise ValueError("chunk_size phải lớn hơn 0")
+    if chunk_overlap < 0 or chunk_overlap >= chunk_size:
+        raise ValueError("chunk_overlap phải nằm trong khoảng [0, chunk_size)")
+
     from langchain_text_splitters import RecursiveCharacterTextSplitter
 
     splitter = RecursiveCharacterTextSplitter(
@@ -61,6 +78,9 @@ def build_vectorstore(chunks: list, embeddings):
     Returns:
         FAISS vectorstore đã được index và sẵn sàng dùng để retrieve
     """
+    if not chunks:
+        raise ValueError("Cần ít nhất một chunk để tạo FAISS index")
+
     from langchain_community.vectorstores import FAISS
 
     print(f"🔨 Đang tạo FAISS index từ {len(chunks)} chunks ...")

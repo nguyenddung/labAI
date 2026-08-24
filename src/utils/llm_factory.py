@@ -5,7 +5,7 @@ Cách dùng:
     from utils.llm_factory import get_llm, get_embeddings
 
     llm        = get_llm()            # dùng PROVIDER từ .env
-    embeddings = get_embeddings()     # dùng PROVIDER từ .env
+    embeddings = get_embeddings()     # dùng EMBEDDING_PROVIDER từ .env
 
     llm_gemini = get_llm("gemini")    # chỉ định provider cụ thể
 """
@@ -91,21 +91,22 @@ def get_embeddings(provider: str = None):
     Trả về Embeddings instance tương ứng với provider được chọn.
 
     Lưu ý quan trọng:
-        - Anthropic KHÔNG có Embeddings API → tự động fallback về OpenAI embeddings
-        - OpenRouter cũng dùng OpenAI embeddings (không có API embeddings riêng)
-        - Ollama cần model embedding riêng (mặc định: nomic-embed-text)
+        - Embedding provider được cấu hình độc lập qua EMBEDDING_PROVIDER.
+        - Khi LLM là Anthropic/OpenRouter, hãy chọn OpenAI, Gemini hoặc Ollama
+          cho embeddings.
+        - Ollama cần model embedding riêng (mặc định: nomic-embed-text).
           Cài đặt: ollama pull nomic-embed-text
 
     Args:
-        provider: "openai" | "gemini" | "anthropic" | "ollama" | "openrouter"
-                  Mặc định: đọc PROVIDER từ .env
+        provider: "openai" | "gemini" | "ollama"
+                  Mặc định: đọc EMBEDDING_PROVIDER từ .env
 
     Returns:
         Embeddings instance sẵn sàng sử dụng
     """
-    provider = (provider or config.PROVIDER).lower()
+    provider = (provider or config.EMBEDDING_PROVIDER).lower()
 
-    if provider in ("openai", "openrouter"):
+    if provider == "openai":
         from langchain_openai import OpenAIEmbeddings
         kwargs = {
             "model": config.OPENAI_EMBEDDING_MODEL,
@@ -122,15 +123,6 @@ def get_embeddings(provider: str = None):
             google_api_key=config.GOOGLE_API_KEY,
         )
 
-    elif provider == "anthropic":
-        # Anthropic không cung cấp Embeddings API → dùng OpenAI thay thế
-        print("⚠️  Anthropic không có Embeddings API — đang dùng OpenAI embeddings thay thế.")
-        from langchain_openai import OpenAIEmbeddings
-        return OpenAIEmbeddings(
-            model=config.OPENAI_EMBEDDING_MODEL,
-            api_key=config.OPENAI_API_KEY,
-        )
-
     elif provider == "ollama":
         from langchain_ollama import OllamaEmbeddings
         return OllamaEmbeddings(
@@ -140,6 +132,6 @@ def get_embeddings(provider: str = None):
 
     else:
         raise ValueError(
-            f"Provider không hợp lệ: '{provider}'. "
-            "Chọn một trong: openai, gemini, anthropic, ollama, openrouter"
+            f"Embedding provider không hợp lệ: '{provider}'. "
+            "Chọn một trong: openai, gemini, ollama"
         )

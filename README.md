@@ -28,7 +28,7 @@ Sau khi hoàn thành lab này, bạn sẽ có thể:
 
 Trước khi bắt đầu, hãy đảm bảo bạn đã có:
 
-- **Python 3.10 trở lên** — kiểm tra bằng lệnh `python --version`
+- **Python 3.10–3.13** — kiểm tra bằng lệnh `python --version`
 - **API key** của ít nhất một trong các nhà cung cấp LLM sau:
   - OpenAI (`OPENAI_API_KEY`)
   - Google Gemini (`GOOGLE_API_KEY`)
@@ -43,8 +43,8 @@ Trước khi bắt đầu, hãy đảm bảo bạn đã có:
 
 ### 1. Cài thư viện
 
-```bash
-pip install -r requirements.txt
+```powershell
+python -m pip install -r requirements.txt
 ```
 
 > Lần đầu cài có thể mất 5–10 phút do nhiều gói phụ thuộc.
@@ -53,20 +53,25 @@ pip install -r requirements.txt
 
 Sao chép tệp mẫu và điền thông tin của bạn:
 
-```bash
-cp .env.example .env
+```powershell
+Copy-Item .env.example .env
 ```
 
 Mở tệp `.env` và điền các giá trị sau:
 
 ```env
-# LangSmith — bắt buộc cho tất cả các bước
+# LangSmith — bắt buộc cho Bước 1–2
 LANGSMITH_API_KEY=lsv2_...
 LANGSMITH_PROJECT=day22-lab
-LANGCHAIN_TRACING_V2=true
+LANGSMITH_TRACING=true
+LANGSMITH_PROMPT_V1_NAME=ten-cua-ban-rag-prompt-v1
+LANGSMITH_PROMPT_V2_NAME=ten-cua-ban-rag-prompt-v2
 
 # Chọn một trong các provider bên dưới
 PROVIDER=openai
+
+# Chọn provider embeddings: openai | gemini | ollama
+EMBEDDING_PROVIDER=openai
 
 # OpenAI (nếu dùng PROVIDER=openai)
 OPENAI_API_KEY=sk-...
@@ -93,10 +98,14 @@ OPENROUTER_API_KEY=sk-or-...
 | `ollama`     | Ollama (local)    | Không cần API key, cần GPU/CPU  |
 | `openrouter` | OpenRouter        | Tổng hợp nhiều model            |
 
+`EMBEDDING_PROVIDER` được cấu hình độc lập. Nếu dùng Anthropic hoặc OpenRouter
+cho LLM, hãy chọn OpenAI, Gemini hoặc Ollama cho embeddings và cung cấp khóa/model
+tương ứng.
+
 ### 4. Xác minh cài đặt
 
-```bash
-cd src && python config.py
+```powershell
+python src\config.py
 ```
 
 Nếu không có lỗi xuất hiện, bạn đã sẵn sàng bắt đầu.
@@ -111,7 +120,9 @@ Lab/
 │   ├── config.py                      # Tải .env, cấu hình providers
 │   ├── utils/
 │   │   ├── llm_factory.py             # Factory tạo LLM và Embeddings (5 providers)
-│   │   └── data_loader.py             # Load knowledge base, chunk, build FAISS
+│   │   ├── data_loader.py              # Load knowledge base, chunk, build FAISS
+│   │   └── console.py                  # Chuẩn hóa output UTF-8 trên Windows
+│   ├── prompt_versions.py             # Prompt V1/V2 dùng chung cho Bước 2 và 3
 │   ├── qa_pairs.py                    # 50 cặp câu hỏi + đáp án chuẩn
 │   ├── 01_langsmith_rag_pipeline.py   # Bước 1: RAG + LangSmith tracing
 │   ├── 02_prompt_hub_ab_routing.py    # Bước 2: Prompt Hub + A/B routing
@@ -122,6 +133,7 @@ Lab/
 │   ├── knowledge_base.txt             # Tài liệu nguồn cho RAG
 │   └── ragas_report.json              # Được tạo ra ở Bước 3
 ├── evidence/                          # Nộp thư mục này lên GitHub
+│   ├── README.md                       # Checklist, URL và phân tích V1/V2
 │   ├── 01_langsmith_traces.png
 │   ├── 02_prompt_hub.png
 │   ├── 02_ab_routing_log.txt
@@ -130,6 +142,7 @@ Lab/
 │   ├── 04_pii_demo_log.txt
 │   └── 04_json_demo_log.txt
 ├── .env.example                        # Template biến môi trường
+├── tests/                               # Kiểm thử offline, không dùng API key
 ├── requirements.txt
 ├── README.md
 ├── rubric.md
@@ -163,32 +176,38 @@ Lab được chia thành 4 nhiệm vụ, mỗi nhiệm vụ 25 điểm (tổng 1
 
 ### Chạy từng bước riêng lẻ
 
-```bash
-cd src
-
+```powershell
 # Bước 1: RAG Pipeline với LangSmith tracing
-python 01_langsmith_rag_pipeline.py
+python src\01_langsmith_rag_pipeline.py
 
 # Bước 2: Prompt Hub và A/B routing
-python 02_prompt_hub_ab_routing.py
+python src\02_prompt_hub_ab_routing.py
 
 # Bước 3: RAGAS evaluation (mất 15–30 phút)
-python 03_ragas_evaluation.py
+python src\03_ragas_evaluation.py
 
 # Bước 4: Guardrails AI validators
-python 04_guardrails_validator.py
+python src\04_guardrails_validator.py
 ```
 
 ### Chạy toàn bộ lab
 
-```bash
-cd src && python run_all.py
+```powershell
+python src\run_all.py
 ```
 
 ### Chạy một bước cụ thể
 
-```bash
-cd src && python run_all.py --step 3
+```powershell
+python src\run_all.py --step 3
+```
+
+### Chạy kiểm thử offline
+
+Không cần API key và không gửi trace ra ngoài:
+
+```powershell
+python -m unittest discover -s tests -v
 ```
 
 ---
@@ -218,25 +237,33 @@ evidence/
 
 Sử dụng lệnh `tee` để vừa in ra màn hình vừa lưu vào tệp:
 
-```bash
-python script.py | tee evidence/output.txt
+```powershell
+python script.py 2>&1 | Tee-Object -FilePath evidence\output.txt
 ```
 
 Ví dụ cụ thể:
 
-```bash
-python 02_prompt_hub_ab_routing.py | tee ../evidence/02_ab_routing_log.txt
-python 04_guardrails_validator.py  | tee ../evidence/04_pii_demo_log.txt
+```powershell
+python src\02_prompt_hub_ab_routing.py 2>&1 |
+  Tee-Object -FilePath evidence\02_ab_routing_log.txt
+python src\04_guardrails_validator.py --demo pii `
+  --evidence-log evidence\04_pii_demo_log.txt
+python src\04_guardrails_validator.py --demo json `
+  --evidence-log evidence\04_json_demo_log.txt
 ```
 
 ### 4. Push lên GitHub và nộp
 
-```bash
-git init
+Repository này đã được quản lý bằng Git. Kiểm tra remote hiện tại, rồi trỏ
+`origin` tới repository nộp bài mà bạn vừa tạo (không chạy lại `git init`):
+
+```powershell
+git status --short
+git remote -v
+git remote set-url origin https://github.com/<tên-của-bạn>/day22-langsmith-lab.git
 git add .
 git commit -m "Day 22: LangSmith + Prompt Versioning lab submission"
-git remote add origin https://github.com/<tên-của-bạn>/day22-langsmith-lab.git
-git push -u origin main
+git push -u origin HEAD:main
 ```
 
 Nộp URL GitHub repository và URL LangSmith project của bạn qua cổng nộp bài của khóa học.
@@ -246,11 +273,13 @@ Nộp URL GitHub repository và URL LangSmith project của bạn qua cổng n�
 ## Tips và lưu ý
 
 **LangSmith tracing — đặt biến môi trường đúng thứ tự:**
-Các biến `LANGCHAIN_TRACING_V2`, `LANGSMITH_API_KEY`, và `LANGSMITH_PROJECT` phải được đặt **trước khi import bất kỳ thứ gì từ LangChain**. Nếu import trước khi đặt biến, tracing sẽ không hoạt động.
+Các biến `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, và `LANGSMITH_PROJECT` phải
+được đặt **trước khi import bất kỳ thứ gì từ LangChain**. `src/config.py` thực
+hiện việc này và đồng thời hỗ trợ các alias `LANGCHAIN_*` cũ.
 
 ```python
 import os
-os.environ["LANGCHAIN_TRACING_V2"] = "true"   # Phải đặt trước
+os.environ["LANGSMITH_TRACING"] = "true"      # Phải đặt trước
 os.environ["LANGSMITH_API_KEY"]    = "..."     # Phải đặt trước
 from langchain_core.prompts import ChatPromptTemplate  # Sau đó mới import
 ```

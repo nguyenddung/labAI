@@ -21,6 +21,7 @@ import config
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
+from langchain_core.tracers.langchain import wait_for_all_tracers
 from langsmith import traceable
 
 from utils.llm_factory import get_llm, get_embeddings
@@ -39,28 +40,28 @@ def setup_vectorstore():
         chunks      = split_text(text, chunk_size=500, chunk_overlap=50)
         vectorstore = build_vectorstore(chunks, embeddings)
     """
-    # TODO: Khởi tạo embeddings từ factory (1 dòng)
-    embeddings = ...
-
-    # TODO: Đọc nội dung knowledge base (1 dòng)
-    text = ...
-
-    # TODO: Chia text thành chunks với chunk_size=500, chunk_overlap=50 (1 dòng)
-    chunks = ...
+    embeddings = get_embeddings()
+    text = load_knowledge_base()
+    chunks = split_text(text, chunk_size=500, chunk_overlap=50)
     print(f"📚 Đã chia thành {len(chunks)} chunks")
 
-    # TODO: Tạo FAISS vectorstore và trả về (1 dòng)
-    vectorstore = ...
+    vectorstore = build_vectorstore(chunks, embeddings)
     return vectorstore
 
 
 # ── 2. RAG Prompt Template ─────────────────────────────────────────────────
-# TODO: Tạo ChatPromptTemplate với 2 messages:
-#   ("system", "Bạn là trợ lý AI hữu ích. Chỉ dùng context sau để trả lời.\n\nContext:\n{context}")
-#   ("human",  "{question}")
-#
-# Gợi ý: RAG_PROMPT = ChatPromptTemplate.from_messages([...])
-RAG_PROMPT = ...
+RAG_PROMPT = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            "You are a helpful RAG assistant. Answer only from the retrieved "
+            "context. If the answer is not present, say that the context does "
+            "not provide enough information. Do not invent facts.\n\n"
+            "Retrieved context:\n{context}",
+        ),
+        ("human", "{question}"),
+    ]
+)
 
 
 # ── 3. Build RAG Chain ─────────────────────────────────────────────────────
@@ -76,36 +77,43 @@ def build_rag_chain(vectorstore):
     """
     llm = get_llm()
 
-    # TODO: Tạo retriever từ vectorstore, lấy k=3 tài liệu gần nhất
-    # Gợi ý: retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
-    retriever = ...
+    retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 
-    # TODO: Định nghĩa hàm format_docs để ghép page_content của các docs thành 1 chuỗi
-    # Gợi ý: "\n\n".join(doc.page_content for doc in docs)
+    # Ghép page_content của các tài liệu retrieve thành context cho prompt.
     def format_docs(docs):
-        ...
+        return "\n\n".join(doc.page_content for doc in docs)
 
-    # TODO: Xây dựng LCEL chain dùng pipe operator (|)
-    # Gợi ý:
-    #   chain = (
-    #       {"context": retriever | format_docs, "question": RunnablePassthrough()}
-    #       | RAG_PROMPT | llm | StrOutputParser()
-    #   )
-    chain = ...
+    # LCEL chain: retriever → format context → prompt → LLM → string parser.
+    chain = (
+        {
+            "context": retriever | format_docs,
+            "question": RunnablePassthrough(),
+        }
+        | RAG_PROMPT
+        | llm
+        | StrOutputParser()
+    )
 
     return chain, retriever
 
 
 # ── 4. Hàm Query có LangSmith Tracing ─────────────────────────────────────
-# TODO: Thêm decorator @traceable(name="rag-query", tags=["rag", "step1"])
-#       phía TRÊN chữ ký hàm để LangSmith tự động ghi lại input/output/latency
+def _trace_question_only(inputs: dict) -> dict:
+    """Không serialize chain/LLM config; trace chỉ input cần cho rubric."""
+    return {"question": inputs.get("question", "")}
+
+
+@traceable(
+    name="rag-query",
+    tags=["rag", "step1"],
+    process_inputs=_trace_question_only,
+)
 def ask(chain, question: str) -> str:
     """
     Chạy RAG chain với một câu hỏi.
     Decorator @traceable sẽ gửi mỗi lần gọi lên LangSmith như một trace riêng.
     """
-    # TODO: Gọi chain.invoke(question) và trả về kết quả
-    ...
+    return chain.invoke(question)
 
 
 # ── 5. Main ────────────────────────────────────────────────────────────────
@@ -117,20 +125,19 @@ def main():
     if not config.validate():
         sys.exit(1)
 
-    # TODO: Gọi setup_vectorstore() để tạo vectorstore
-    vectorstore = ...
+    vectorstore = setup_vectorstore()
+    chain, retriever = build_rag_chain(vectorstore)
 
-    # TODO: Gọi build_rag_chain(vectorstore) để nhận chain và retriever
-    chain, retriever = ...
-
-    # TODO: Lặp qua tất cả SAMPLE_QUESTIONS, gọi ask(), in câu hỏi và câu trả lời
     for i, question in enumerate(SAMPLE_QUESTIONS, 1):
-        answer = ...
+        answer = ask(chain, question)
         print(f"[{i:02d}/{len(SAMPLE_QUESTIONS)}] Q: {question[:60]}")
         print(f"       A: {str(answer)[:100]}\n")
 
-    print(f"\n✅ {len(SAMPLE_QUESTIONS)} traces đã gửi lên LangSmith project '{config.LANGSMITH_PROJECT}'")
-    print("   Mở https://smith.langchain.com để xem traces.")
+    # LangSmith gửi trace qua background worker. Chờ hàng đợi cục bộ hoàn tất
+    # trước khi process thoát để tránh mất các trace cuối.
+    wait_for_all_tracers()
+    print(f"\n✅ Đã chạy {len(SAMPLE_QUESTIONS)} traced queries cho project '{config.LANGSMITH_PROJECT}'.")
+    print("   Mở https://smith.langchain.com để xác nhận trace đã được ingest.")
 
 
 if __name__ == "__main__":
