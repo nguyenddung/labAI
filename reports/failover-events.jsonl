@@ -1,0 +1,15 @@
+{"ts": 1787681277.776497, "iso": "2026-08-25T18:07:57", "step": "1_verify_target", "target": "b", "state": {"region": "b", "pool_state": "warm", "weights": true, "count": 276, "latest_doc_ts": 1787680873.4122765, "ts": 1787681277.7717826}}
+{"ts": 1787681277.8045719, "iso": "2026-08-25T18:07:57", "step": "2_restore_snapshot", "target": "b", "rpo_seconds": 8.0, "docs_lost": 4, "embed_model_version": "embed-model=vi-e5-base@v3", "primary_latest_doc_ts": 1787681276.3890455, "restored_latest_doc_ts": 1787681268.384725}
+{"ts": 1787681277.8069713, "iso": "2026-08-25T18:07:57", "step": "3_scale_pool", "target": "b", "pool_state": "full"}
+{"ts": 1787681284.1764026, "iso": "2026-08-25T18:08:04", "step": "4_wait_ready", "target": "b", "ready": true, "waited_s": 6.37, "body": {"region": "b", "ready": true, "reasons": [], "pool_state": "full", "vectors": {"count": 365, "latest_doc_ts": 1787681268.384725}, "ts": 1787681284.1740983}}
+{"ts": 1787681284.1779702, "iso": "2026-08-25T18:08:04", "step": "5_dns_cutover", "target": "b"}
+{"ts": 1787681536.9792788, "iso": "2026-08-25T18:12:16", "step": "1_verify_target", "target": "b", "state": {"error": "ConnectError"}}
+{"ts": 1787681536.987711, "iso": "2026-08-25T18:12:16", "step": "2_restore_snapshot", "target": "b", "rpo_seconds": 120.05, "docs_lost": 60, "embed_model_version": "test", "primary_latest_doc_ts": 1787681388.4390795, "restored_latest_doc_ts": 1787681268.384725}
+{"ts": 1787681536.989654, "iso": "2026-08-25T18:12:16", "step": "3_scale_pool", "target": "b", "pool_state": "full"}
+{"ts": 1787681537.9915793, "iso": "2026-08-25T18:12:17", "step": "4_wait_ready", "target": "b", "ready": false, "waited_s": 1.0, "body": {"error": "ConnectError"}}
+{"ts": 1787681537.9947038, "iso": "2026-08-25T18:12:17", "step": "aborted", "target": "b", "reason": "4_wait_ready_timeout", "waited_s": 1.0}
+{"ts": 1787681552.4953284, "iso": "2026-08-25T18:12:32", "step": "1_verify_target", "target": "b", "state": {"error": "ConnectError"}}
+{"ts": 1787681552.4974132, "iso": "2026-08-25T18:12:32", "step": "2_restore_snapshot", "target": "b", "rpo_seconds": 120.05, "docs_lost": 60, "embed_model_version": "test", "primary_latest_doc_ts": 1787681388.4390795, "restored_latest_doc_ts": 1787681268.384725}
+{"ts": 1787681552.4984307, "iso": "2026-08-25T18:12:32", "step": "3_scale_pool", "target": "b", "pool_state": "full"}
+{"ts": 1787681553.4998167, "iso": "2026-08-25T18:12:33", "step": "4_wait_ready", "target": "b", "ready": false, "waited_s": 1.0, "body": {"error": "ConnectError"}}
+{"ts": 1787681553.5030727, "iso": "2026-08-25T18:12:33", "step": "aborted", "target": "b", "reason": "4_wait_ready_timeout", "waited_s": 1.0}

@@ -35,13 +35,85 @@ LOG = pathlib.Path("reports/failover-events.jsonl")
 
 
 def emit(**kw):
-    """TODO: append 1 dòng JSONL có ts + iso vào LOG, và print ra stdout."""
-    raise NotImplementedError
+    """Append 1 dòng JSONL có ts + iso vào LOG, và print ra stdout."""
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    rec = {"ts": time.time(), "iso": time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime()), **kw}
+    with LOG.open("a") as f:
+        f.write(json.dumps(rec) + "\n")
+    print("FAILOVER", json.dumps(rec))
+    return rec
+
+
+def _other(region: str) -> str:
+    return "a" if region == "b" else "b"
 
 
 def failover(target: str, backend: str, wait: float) -> dict:
-    """TODO: 5 bước ở trên, đúng thứ tự."""
-    raise NotImplementedError
+    """5 bước ở trên, đúng thứ tự."""
+    primary = _other(target)
+
+    # 1_verify_target
+    try:
+        r = httpx.get(f"{URL[target]}/v1/state", timeout=5.0)
+        target_state = r.json()
+    except Exception as e:
+        target_state = {"error": type(e).__name__}
+    emit(step="1_verify_target", target=target, state=target_state)
+
+    # 2_restore_snapshot
+    try:
+        meta = snapshot.get(target, backend)
+    except SystemExit as e:
+        emit(step="2_restore_snapshot", target=target, ok=False, error=str(e))
+        return {"ok": False, "target": target, "aborted_at": "2_restore_snapshot",
+                "error": str(e)}
+
+    rpo_info = snapshot.rpo(
+        pathlib.Path(f"state/region-{primary}/vectors.sqlite"),
+        pathlib.Path(f"state/region-{target}/vectors.sqlite"))
+    emit(step="2_restore_snapshot", target=target,
+         rpo_seconds=rpo_info["rpo_seconds"], docs_lost=rpo_info["docs_lost"],
+         embed_model_version=meta.get("embed_model_version"),
+         primary_latest_doc_ts=rpo_info["primary_latest_doc_ts"],
+         restored_latest_doc_ts=rpo_info["restored_latest_doc_ts"])
+
+    # 3_scale_pool
+    state_dir = pathlib.Path(f"state/region-{target}")
+    state_dir.mkdir(parents=True, exist_ok=True)
+    (state_dir / "pool_state").write_text("full")
+    emit(step="3_scale_pool", target=target, pool_state="full")
+
+    # 4_wait_ready
+    t_wait_start = time.time()
+    ready = False
+    last_body = None
+    while time.time() - t_wait_start < wait:
+        try:
+            r = httpx.get(f"{URL[target]}/readyz", timeout=2.0)
+            try:
+                last_body = r.json()
+            except Exception:
+                last_body = None
+            if r.status_code == 200:
+                ready = True
+                break
+        except Exception as e:
+            last_body = {"error": type(e).__name__}
+        time.sleep(0.5)
+    waited_s = round(time.time() - t_wait_start, 2)
+    emit(step="4_wait_ready", target=target, ready=ready, waited_s=waited_s, body=last_body)
+
+    if not ready:
+        emit(step="aborted", target=target, reason="4_wait_ready_timeout", waited_s=waited_s)
+        return {"ok": False, "target": target, "aborted_at": "4_wait_ready",
+                "waited_s": waited_s, "restored": meta, "rpo": rpo_info}
+
+    # 5_dns_cutover — CHỈ TỚI ĐÂY, sau khi target đã ready thật sự.
+    pathlib.Path("edge/active_region").write_text(target)
+    emit(step="5_dns_cutover", target=target)
+
+    return {"ok": True, "target": target, "restored": meta, "rpo": rpo_info,
+            "waited_s": waited_s}
 
 
 if __name__ == "__main__":

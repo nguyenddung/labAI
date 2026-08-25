@@ -29,13 +29,53 @@ URL = {"a": "http://127.0.0.1:8001", "b": "http://127.0.0.1:8002"}
 
 
 def probe(region: str, timeout: float) -> tuple[bool, str]:
-    """TODO: trả về (ready, reason). Timeout PHẢI có — netblock làm request treo mãi."""
-    raise NotImplementedError
+    """Trả về (ready, reason). Timeout PHẢI có — netblock làm request treo mãi."""
+    try:
+        r = httpx.get(f"{URL[region]}/readyz", timeout=timeout)
+        try:
+            body = r.json()
+        except Exception:
+            body = {}
+        if r.status_code == 200 and body.get("ready", True):
+            return True, "ok"
+        reasons = body.get("reasons") or [f"http_{r.status_code}"]
+        return False, ",".join(reasons)
+    except Exception as e:
+        return False, type(e).__name__
+
+
+def _emit(f, region: str, to: str, reason: str, interval: float, threshold: int,
+          consecutive_fails: int):
+    rec = {"event": "state_change", "ts": time.time(), "region": region, "to": to,
+           "reason": reason, "interval_s": interval, "threshold": threshold,
+           "consecutive_fails": consecutive_fails}
+    f.write(json.dumps(rec) + "\n")
+    f.flush()
+    print("HEALTH", json.dumps(rec))
 
 
 def run(interval: float, timeout: float, threshold: int, duration: float, out: pathlib.Path):
-    """TODO: vòng lặp poll + phát hiện transition + ghi JSONL."""
-    raise NotImplementedError
+    """Vòng lặp poll + phát hiện transition + ghi JSONL."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    state = {r: "HEALTHY" for r in URL}
+    fails = {r: 0 for r in URL}
+    end = time.time() + duration
+    with out.open("a") as f:
+        while time.time() < end:
+            for region in URL:
+                ready, reason = probe(region, timeout)
+                if ready:
+                    fails[region] = 0
+                    if state[region] != "HEALTHY":
+                        state[region] = "HEALTHY"
+                        _emit(f, region, "HEALTHY", reason, interval, threshold, 0)
+                else:
+                    fails[region] += 1
+                    if fails[region] >= threshold and state[region] != "UNHEALTHY":
+                        state[region] = "UNHEALTHY"
+                        _emit(f, region, "UNHEALTHY", reason, interval, threshold,
+                              fails[region])
+            time.sleep(interval)
 
 
 if __name__ == "__main__":

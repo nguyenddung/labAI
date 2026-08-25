@@ -1,0 +1,7 @@
+{"ts": 1787681277.5730276, "iso": "2026-08-25T18:07:57", "step": 1, "name": "xac_nhan_outage", "region": "a", "checks": [{"source": "health_checker_alert", "event": {"event": "state_change", "ts": 1787681277.1693897, "region": "a", "to": "UNHEALTHY", "reason": "ReadTimeout", "interval_s": 5.0, "threshold": 3, "consecutive_fails": 3}}], "outage_confirmed": true}
+{"ts": 1787681277.5739622, "iso": "2026-08-25T18:07:57", "step": 2, "name": "thong_bao_incident", "region": "a", "note": "operator xac nhan outage sau khi probe lien tiep that bai"}
+{"ts": 1787681284.1783674, "iso": "2026-08-25T18:08:04", "step": 3, "name": "scale_gpu_pool", "target": "b", "ok": true, "aborted_at": null}
+{"ts": 1787681284.1787415, "iso": "2026-08-25T18:08:04", "step": 4, "name": "verify_state_replica", "target": "b", "embed_model_version": "embed-model=vi-e5-base@v3", "rpo_seconds": 8.0, "docs_lost": 4}
+{"ts": 1787681284.1794732, "iso": "2026-08-25T18:08:04", "step": 5, "name": "dns_cutover", "target": "b", "ok": true}
+{"ts": 1787681286.884957, "iso": "2026-08-25T18:08:06", "step": 6, "name": "verify_golden_signals", "n_requests": 10, "p95_ms": 119.2, "error_rate": 0.1}
+{"ts": 1787681286.8859804, "iso": "2026-08-25T18:08:06", "step": 7, "name": "post_incident", "ok": true, "elapsed_s": 28.9, "measure_cmd": "python tools/measure_rto.py --loadgen reports/drill-2-withdr.jsonl --target-rto 300"}

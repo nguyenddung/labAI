@@ -2,6 +2,7 @@
 # đường mặc định cho lớp không có Docker sẵn.
 services:
   serving-a:
+    container_name: serving-a
     build: { context: ., dockerfile: serving/Dockerfile }
     environment: [REGION=a, STATE_DIR=/state, WARMUP_SECONDS=6]
     volumes: ["./state/region-a:/state"]
@@ -9,6 +10,7 @@ services:
     cap_add: [NET_ADMIN]   # cần cho chaos --mode netblock (iptables trong container)
 
   serving-b:
+    container_name: serving-b
     build: { context: ., dockerfile: serving/Dockerfile }
     environment: [REGION=b, STATE_DIR=/state, WARMUP_SECONDS=6]
     volumes: ["./state/region-b:/state"]
@@ -16,13 +18,14 @@ services:
     cap_add: [NET_ADMIN]
 
   edge:
+    container_name: edge
     build: { context: ., dockerfile: edge/Dockerfile }
     environment:
       - REGION_A_URL=http://serving-a:8000
       - REGION_B_URL=http://serving-b:8000
       - EDGE_TTL_SECONDS=5
     volumes: ["./edge:/app/edge"]
-    ports: ["8080:8000"]
+    ports: ["18080:8000"]   # host 8080 bi Apache httpd cuc bo chiem tren may nay
     depends_on: [serving-a, serving-b]
 
   minio:
