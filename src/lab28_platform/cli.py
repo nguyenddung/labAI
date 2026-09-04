@@ -23,6 +23,7 @@ import json
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -226,6 +227,11 @@ def seed(
             selected = rows[:limit] if limit else rows
             accepted[kind], rejected[kind] = [], []
             for row in selected:
+                if via_gateway:
+                    # Stay under the gateway's 10 req/s local rate limit (IP08):
+                    # a fast local loopback can otherwise burst past it and
+                    # trip 429s the demo corpus never intended to exercise.
+                    time.sleep(0.15)
                 response = client.post(f"/api/v1/{kind}", json=row)
                 target = accepted if response.status_code == 202 else rejected
                 target[kind].append(
