@@ -1,0 +1,32 @@
+{
+  "row_count": 98,
+  "required_columns": [
+    "paper_id",
+    "title",
+    "summary",
+    "published",
+    "text_for_embedding"
+  ],
+  "missing_columns": [],
+  "duplicate_rows": 0,
+  "duplicate_ratio": 0.0,
+  "missing_paper_id": 0,
+  "missing_paper_id_ratio": 0.0,
+  "missing_title": 0,
+  "missing_title_ratio": 0.0,
+  "missing_summary": 68,
+  "missing_summary_ratio": 0.6939,
+  "missing_embedding_text": 0,
+  "missing_embedding_text_ratio": 0.0,
+  "short_titles": 2,
+  "short_title_ratio": 0.0204,
+  "noise_rows": 0,
+  "noise_ratio": 0.0,
+  "invalid_dates": 10,
+  "invalid_date_ratio": 0.102,
+  "future_dates": 3,
+  "future_date_ratio": 0.0306,
+  "quality_score": 0.9218,
+  "status": "pass",
+  "generated_at": "2026-08-06T09:27:14.135797+00:00"
+}

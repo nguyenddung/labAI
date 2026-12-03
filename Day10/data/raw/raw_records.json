@@ -1,0 +1,1503 @@
+[
+  {
+    "paper_id": "10.1002/9781394374717.ch03",
+    "title": "Retrieval‐Augmented Generation",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-06-30",
+    "updated": "2026-07-22",
+    "abs_url": "https://doi.org/10.1002/9781394374717.ch03",
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/9781394374717.ch03",
+    "comment": "Wiley"
+  },
+  {
+    "paper_id": "10.59350/q2pq3-0fv85",
+    "title": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)",
+    "summary": "&lt;strong&gt; How to efficiently retrieve information for different applications &lt;/strong&gt; Author Wenyi Pi (ORCID: 0009-0002-2884-2771) This article aims to explore various ways in which Retrieval-Augmented Generation (RAG) can be utilised to retrieve information and generate responses effectively within the dialogue system. The rationale behind utilising RAG as well as potential ways in which it can be employed effectively will be covered.",
+    "authors": [
+      "Wenyi Pi"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-02-27",
+    "updated": "2026-02-28",
+    "abs_url": "https://doi.org/10.59350/q2pq3-0fv85",
+    "pdf_url": "https://api.rogue-scholar.org/posts/10.59350/q2pq3-0fv85.pdf",
+    "comment": "Front Matter"
+  },
+  {
+    "paper_id": "10.1002/9781394374717.ch07",
+    "title": "Graph‐based Retrieval‐augmented Generation",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-06-30",
+    "updated": "2026-07-22",
+    "abs_url": "https://doi.org/10.1002/9781394374717.ch07",
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/9781394374717.ch07",
+    "comment": "Wiley"
+  },
+  {
+    "paper_id": "10.59350/r9dj1-zkx52",
+    "title": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)",
+    "summary": "&lt;strong&gt; How to efficiently retrieve information for different applications &lt;/strong&gt; Author Wenyi Pi (ORCID: 0009-0002-2884-2771) This article aims to explore various ways in which Retrieval-Augmented Generation (RAG) can be utilised to retrieve information and generate responses effectively within the dialogue system. The rationale behind utilising RAG as well as potential ways in which it can be employed effectively will be covered.",
+    "authors": [
+      "Wenyi Pi"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-02-27",
+    "updated": "2026-04-23",
+    "abs_url": "https://doi.org/10.59350/r9dj1-zkx52",
+    "pdf_url": "",
+    "comment": "Front Matter"
+  },
+  {
+    "paper_id": "10.2139/ssrn.5253805",
+    "title": "A Comparative Study of Retrieval-Augmented Generation, Graph Retrieval-Augmented Generation, and Fine-Tuned Large Language Models for Fire Engineering Knowledge Retrieval",
+    "summary": "",
+    "authors": [
+      "Xingzhuo Xue",
+      "Guowei Zhang",
+      "Liming Jiang",
+      "Chunyuan Liu"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2025-05-19",
+    "abs_url": "https://doi.org/10.2139/ssrn.5253805",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.2139/ssrn.5316632",
+    "title": "A Comparative Study of Retrieval-Augmented Generation, Graph Retrieval-Augmented Generation, and Fine-Tuned Large Language Models for Fire Engineering Knowledge Retrieval",
+    "summary": "",
+    "authors": [
+      "Xingzhuo Xue",
+      "Guowei Zhang",
+      "Liming Jiang",
+      "Chunyuan Liu"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2025-07-05",
+    "abs_url": "https://doi.org/10.2139/ssrn.5316632",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.1007/979-8-8688-1808-0_1",
+    "title": "Introduction to Retrieval-Augmented Generation (RAG)",
+    "summary": "",
+    "authors": [
+      "Ranajoy Bose"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2026-01-02",
+    "abs_url": "https://doi.org/10.1007/979-8-8688-1808-0_1",
+    "pdf_url": "",
+    "comment": "Apress"
+  },
+  {
+    "paper_id": "10.1007/979-8-8688-1808-0_2",
+    "title": "Core Concepts of Retrieval-Augmented Generation (RAG)",
+    "summary": "",
+    "authors": [
+      "Ranajoy Bose"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2026-01-02",
+    "abs_url": "https://doi.org/10.1007/979-8-8688-1808-0_2",
+    "pdf_url": "",
+    "comment": "Apress"
+  },
+  {
+    "paper_id": "10.1007/979-8-8688-1808-0_3",
+    "title": "Building a Retrieval-Augmented Generation (RAG) Application",
+    "summary": "",
+    "authors": [
+      "Ranajoy Bose"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2026-01-02",
+    "abs_url": "https://doi.org/10.1007/979-8-8688-1808-0_3",
+    "pdf_url": "",
+    "comment": "Apress"
+  },
+  {
+    "paper_id": "10.1002/9781394374717.fmatter",
+    "title": "Advanced Retrieval‐Augmented Generation",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-06-30",
+    "updated": "2026-07-22",
+    "abs_url": "https://doi.org/10.1002/9781394374717.fmatter",
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/9781394374717.fmatter",
+    "comment": "Wiley"
+  },
+  {
+    "paper_id": "10.1002/9781394336128.ch2",
+    "title": "Impact of Retrieval‐Augmented Generation Framework for Natural Language Processing",
+    "summary": "",
+    "authors": [
+      "Ashish Jain",
+      "Amit Chaudhary"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-10-22",
+    "updated": "2026-08-03",
+    "abs_url": "https://doi.org/10.1002/9781394336128.ch2",
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/9781394336128.ch2",
+    "comment": "Wiley"
+  },
+  {
+    "paper_id": "10.14711/thesis-hdl167778",
+    "title": "On Faithful Citations in Retrieval Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Yue Liu"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "",
+    "updated": "2026-01-16",
+    "abs_url": "https://doi.org/10.14711/thesis-hdl167778",
+    "pdf_url": "",
+    "comment": "The Hong Kong University of Science and Technology Library"
+  },
+  {
+    "paper_id": "10.32388/70qgzw",
+    "title": "Review of: \"GeAR: Generation Augmented Retrieval\"",
+    "summary": "",
+    "authors": [
+      "Yahya Slimani"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-04-17",
+    "updated": "2026-05-21",
+    "abs_url": "https://doi.org/10.32388/70qgzw",
+    "pdf_url": "https://www.qeios.com/read/70QGZW/pdf",
+    "comment": "Qeios Ltd"
+  },
+  {
+    "paper_id": "10.32388/4l83f7",
+    "title": "Review of: \"GeAR: Generation Augmented Retrieval\"",
+    "summary": "",
+    "authors": [
+      "Yan Zhang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-03-29",
+    "updated": "2026-05-21",
+    "abs_url": "https://doi.org/10.32388/4l83f7",
+    "pdf_url": "https://www.qeios.com/read/4L83F7/pdf",
+    "comment": "Qeios Ltd"
+  },
+  {
+    "paper_id": "10.31979/etd.f6u8-pjhf",
+    "title": "Multimodal Retrieval-Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Charul Rathore"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "",
+    "updated": "2026-01-15",
+    "abs_url": "https://doi.org/10.31979/etd.f6u8-pjhf",
+    "pdf_url": "",
+    "comment": "San Jose State University Library"
+  },
+  {
+    "paper_id": "10.31979/etd.jhxc-k9pg",
+    "title": "LlamaTalk",
+    "summary": "",
+    "authors": [
+      "Aravind Rokkam"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "",
+    "updated": "2026-01-15",
+    "abs_url": "https://doi.org/10.31979/etd.jhxc-k9pg",
+    "pdf_url": "",
+    "comment": "San Jose State University Library"
+  },
+  {
+    "paper_id": "10.21275/sr251104092705",
+    "title": "Retrieval-Augmented Generation: Enhancing AI with Reliable Knowledge.",
+    "summary": "",
+    "authors": [
+      "Raja Patnaik"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-11-08",
+    "updated": "2026-06-03",
+    "abs_url": "https://doi.org/10.21275/sr251104092705",
+    "pdf_url": "",
+    "comment": "International Journal of Science and Research"
+  },
+  {
+    "paper_id": "10.3390/engproc2025120047",
+    "title": "Tracert-Retrieval-Augmented Generation: Boosting Multi-Hop Retrieval-Augmented Generation with Direction-Aware Graph Traversal",
+    "summary": "",
+    "authors": [
+      "Siu-Him Zhang",
+      "Jhe-Wei Lin"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-02-05",
+    "updated": "2026-02-05",
+    "abs_url": "https://doi.org/10.3390/engproc2025120047",
+    "pdf_url": "",
+    "comment": "MDPI"
+  },
+  {
+    "paper_id": "10.32388/nth9ey",
+    "title": "Review of: \"GeAR: Generation Augmented Retrieval\"",
+    "summary": "",
+    "authors": [
+      "Soraya Setti Ahmed"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-04-17",
+    "updated": "2026-05-21",
+    "abs_url": "https://doi.org/10.32388/nth9ey",
+    "pdf_url": "https://www.qeios.com/read/NTH9EY/pdf",
+    "comment": "Qeios Ltd"
+  },
+  {
+    "paper_id": "10.31274/cc-20260223-58",
+    "title": "Retrieval Augmented Generation for HPC Code Optimization",
+    "summary": "",
+    "authors": [
+      "Shalini Mutyala"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-12-01",
+    "updated": "2026-02-24",
+    "abs_url": "https://doi.org/10.31274/cc-20260223-58",
+    "pdf_url": "",
+    "comment": "Iowa State University"
+  },
+  {
+    "paper_id": "10.59350/xcq3s-jvk04",
+    "title": "Understanding Retrieval Pitfalls: Challenges Faced by Retrieval Augmented Generation (RAG) models",
+    "summary": "Introduction Large language models (LLMs) like GPT-4, the engine of products like ChatGPT, have taken centre stage in recent years due to their astonishing capabilities. Yet, they are far from perfect. Many of us have since learnt — perhaps when asking ChatGPT a question or employing it to write our reports — that LLMs can hallucinate.",
+    "authors": [
+      "Amanda Kau"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-02-26",
+    "updated": "2025-12-09",
+    "abs_url": "https://doi.org/10.59350/xcq3s-jvk04",
+    "pdf_url": "",
+    "comment": "Front Matter"
+  },
+  {
+    "paper_id": "10.36085/jsai.v9i1.9897",
+    "title": "Evaluation of Retrieval Methods in Domain-Specific Chatbots Based on Retrieval-Augmented Generation",
+    "summary": "This study evaluated retrieval methods in the implementation of a domain-specific chatbot based on Retrieval-Augmented Generation to improve information accuracy and relevance while reducing hallucination risks. The primary problem addressed was the incorrect selection and prioritization of contextual documents in chatbot systems built on large language models, particularly in technical domains. An experimental approach was applied by comparing three retrieval strategies: lexical retrieval based on term frequency–inverse document frequency, semantic retrieval using vector representations, and a hybrid retrieval method combining lexical and semantic signals. System performance was measured using Recall at different ranking thresholds and Mean Reciprocal Rank to assess both document discovery and ranking quality. The results demonstrated that lexical retrieval achieved the highest precision at the top-ranked position, while semantic retrieval showed reduced effectiveness due to semantic drift in technical documents. The hybrid approach improved mid-range recall performance but still exhibited ranking ambiguity for top-ranked results. These findings indicated that retrieval quality in Retrieval-Augmented Generation systems depended more on effective ranking and context prioritization than on document availability alone. The study concluded that systematic evaluation of retrieval methods was essential for developing reliable domain-specific chatbots.",
+    "authors": [
+      "Asmaidin Asmaidin",
+      "Cahyono Budy Santoso"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-23",
+    "updated": "2026-02-03",
+    "abs_url": "https://doi.org/10.36085/jsai.v9i1.9897",
+    "pdf_url": "https://jurnal.umb.ac.id/index.php/JSAI/article/download/9897/5788",
+    "comment": "Universitas Muhammadiyah Bengkulu"
+  },
+  {
+    "paper_id": "10.51473/rcmos.v1i2.2024.736",
+    "title": "Protótipo de Pesquisa Documental para a Polícia Militar do Paraná com Retrieval Augmented Generation e Gemini AI em Ambiente Dockerizado",
+    "summary": "Este trabalho apresenta o desenvolvimento de um protótipo de pesquisa documental para as diretrizes e doutrinas da Polícia Militar do Paraná (PMPR) utilizando a estratégia Retrieval Augmented Generation (RAG) e o modelo de linguagem Gemini AI Flash 1.5. O protótipo foi implementado em um ambiente containerizado com Docker, visando garantir portabilidade e reprodutibilidade. A estratégia RAG combina a busca tradicional com modelos de linguagem avançados para gerar respostas mais precisas e completas às consultas dos usuários. O protótipo foi testado com perguntas reais e os resultados preliminares demonstram a capacidade do sistema em compreender as perguntas e fornecer respostas relevantes, com base nas informações contidas nos documentos da PMPR. O trabalho discute o potencial do protótipo para auxiliar os policiais militares no acesso às informações relevantes, superando as limitações da atual forma de pesquisa documental na instituição.",
+    "authors": [
+      "Cleiton Giacomelli da Silva"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-11-12",
+    "updated": "2025-10-02",
+    "abs_url": "https://doi.org/10.51473/rcmos.v1i2.2024.736",
+    "pdf_url": "https://submissoesrevistarcmos.com.br/rcmos/article/download/736/1629",
+    "comment": "Editora Aluz"
+  },
+  {
+    "paper_id": "10.59350/wek8b-sbj84",
+    "title": "Understanding Retrieval Pitfalls: Challenges Faced by Retrieval Augmented Generation (RAG) models",
+    "summary": "Introduction Large language models (LLMs) like GPT-4, the engine of products like ChatGPT, have taken centre stage in recent years due to their astonishing capabilities. Yet, they are far from perfect. Many of us have since learnt — perhaps when asking ChatGPT a question or employing it to write our reports — that LLMs can hallucinate.",
+    "authors": [
+      "Amanda Kau"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-02-26",
+    "updated": "2026-02-28",
+    "abs_url": "https://doi.org/10.59350/wek8b-sbj84",
+    "pdf_url": "https://api.rogue-scholar.org/posts/10.59350/wek8b-sbj84.pdf",
+    "comment": "Front Matter"
+  },
+  {
+    "paper_id": "10.2139/ssrn.5295044",
+    "title": "Prospects of Retrieval Augmented Generation (RAG) for Academic Library Search and Retrieval",
+    "summary": "",
+    "authors": [
+      "Brady Lund"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2026-04-15",
+    "abs_url": "https://doi.org/10.2139/ssrn.5295044",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.55248/gengpi.6.0125.0635",
+    "title": "Retrieval Augmented Generation (RAG) Model",
+    "summary": "",
+    "authors": [
+      "Ankit Mishra",
+      "Aniket Gupta"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2026-02-07",
+    "abs_url": "https://doi.org/10.55248/gengpi.6.0125.0635",
+    "pdf_url": "",
+    "comment": "Genesis Global Publication"
+  },
+  {
+    "paper_id": "10.21070/ijins.v27i1.1836",
+    "title": "Comparative Performance of Retrieval Augmented Generation Tourism Chatbots",
+    "summary": "General Background: The rapid adoption of artificial intelligence in smart tourism has increased the use of contextual chatbots to deliver destination information efficiently. Specific Background: However, tourism chatbots based on Large Language Models frequently encounter information hallucination, reducing reliability when handling dynamic and local tourism data. Knowledge Gap: Existing studies mainly focus on rule-based or single-model chatbot implementations and provide limited comparative evaluation of Retrieval Augmented Generation configurations combining embedding models and Large Language Models. Aims: This study aims to comparatively evaluate multiple Retrieval Augmented Generation configurations to identify the most suitable combination for contextual tourism chatbots and to analyze differences between large multilingual and small monolingual embedding models using a local tourism dataset. Results: Experimental evaluation using data from 49 tourist destinations in Banyumas Regency shows that the Multilingual-E5-Large embedding model consistently achieves perfect Precision, Recall, and F1-Score across all tested Large Language Models. The combination of Multilingual-E5-Large and GPT-4.1-Mini demonstrates the most balanced performance, achieving a BERTScore F1 of 0.7515 with an average response time of 1.555 seconds. Novelty: This research provides a systematic comparative assessment of embedding capacity and Large Language Model selection within a unified Retrieval Augmented Generation framework for tourism chatbots. Implications: The findings offer practical guidance for selecting model configurations that ensure accurate retrieval, high-quality responses, and efficient system performance in contextual tourism information services. Highlights • Multilingual embedding models deliver consistently higher retrieval accuracy across all tested configurations• GPT-4.1-Mini produces the most balanced generative quality and response latency• Embedding model selection plays a more decisive role than language model variation Keywords Retrieval Augmented Generation; Tourism Chatbot; Large Language Model; Embedding Model; Comparative Evaluation",
+    "authors": [
+      "Amar Al Farizi",
+      "Primandani Arsi",
+      "Pungkas Subarkah"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-07",
+    "updated": "2026-01-13",
+    "abs_url": "https://doi.org/10.21070/ijins.v27i1.1836",
+    "pdf_url": "https://ijins.umsida.ac.id/index.php/ijins/article/download/1836/2205",
+    "comment": "Universitas Muhammadiyah Sidoarjo"
+  },
+  {
+    "paper_id": "10.18653/v1/2026.magmar-main.3",
+    "title": "When Image and Text Disagree: Cross-Modal Evidence Conflict in Multimodal Retrieval-Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Jasper Kyle Catapang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-07-01",
+    "abs_url": "https://doi.org/10.18653/v1/2026.magmar-main.3",
+    "pdf_url": "",
+    "comment": "Association for Computational Linguistics"
+  },
+  {
+    "paper_id": "10.14711/thesis-hdl152412",
+    "title": "Innovative Approaches to Data Curation and Retrieval-Augmented Generation: From Annotation and Preparation to Retrieval.",
+    "summary": "",
+    "authors": [
+      "Yushi Sun"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "",
+    "updated": "2025-09-19",
+    "abs_url": "https://doi.org/10.14711/thesis-hdl152412",
+    "pdf_url": "",
+    "comment": "The Hong Kong University of Science and Technology Library"
+  },
+  {
+    "paper_id": "10.21203/rs.3.rs-10368581/v1",
+    "title": "Improving Retrieval-Augmented Generation: A Systematic Literature Review of Retrieval-Enhancement Techniques",
+    "summary": "Abstract Large language models are highly fluent and effective across a wide range of tasks but remain vulnerable to hallucination, knowledge staleness, and limited provenance of generated outputs. Retrieval-augmented generation addresses these limitations by grounding generation in externally retrieved evidence and has become a rapidly growing research area. However, advances are dispersed across pipeline stages, evaluated using heterogeneous metrics, and spread across multiple research communities, leaving the field without a comprehensive synthesis. This paper presents a systematic literature review of 173 studies on RAG retrieval enhancement published between 2024 and 2026, identified through searches across six major bibliographic databases. Studies are categorised by (i) their primary technical contribution, (ii) application domain, and (iii) the RAG pipeline stage they target, including pre-retrieval, retrieval, post-retrieval, generation-integrated approaches, and cross-stage modular or agentic architectures. Representative and highly cited methods are analysed in detail while ensuring coverage of all included studies. The review identifies four key findings: Uneven research effort across pipeline stages, fragmented evaluation practices, limited reporting of computational cost, and a strong focus on healthcare applications. Based on these findings, it proposes a structured research agenda to advance RAG systems toward more comparable, efficient, and generalisable methodologies.",
+    "authors": [
+      "Abdullah Karasan"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-07-16",
+    "updated": "2026-07-16",
+    "abs_url": "https://doi.org/10.21203/rs.3.rs-10368581/v1",
+    "pdf_url": "",
+    "comment": "Springer Science and Business Media LLC"
+  },
+  {
+    "paper_id": "10.36227/techrxiv.171837853.31531482/v1",
+    "title": "Large Language Model with Federated Retrieval-Augmented Generation for Improved Knowledge Retrieval",
+    "summary": "Natural language processing models have shown lots of advancements in generating coherent and contextually relevant responses, yet they often struggle with retrieving precise and upto-date information due to the static nature of their training data. Introducing Federated Retrieval-Augmented Generation (RAG) represents a novel and significant approach by integrating federated learning with dynamic retrieval mechanisms to enhance information retrieval and response generation. This article presents the implementation of Federated RAG on Mistral 8x7b, an open-source large language model, demonstrating substantial improvements in retrieval quality and response accuracy. The federated learning framework facilitated distributed training across multiple nodes, ensuring data privacy while enabling the model to leverage diverse information sources. Comprehensive evaluation on the MMLU benchmark revealed that the Federated RAG model consistently outperformed the baseline RAG model, achieving higher accuracy and relevance in the generated responses. Detailed analysis and optimization of the retrieval mechanisms and training processes contributed to the model’s enhanced performance, highlighting the potential of Federated RAG as a scalable solution for knowledge-intensive applications.",
+    "authors": [
+      "Xueqin Hou",
+      "Xijin Wang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-06-14",
+    "updated": "2026-06-03",
+    "abs_url": "https://doi.org/10.36227/techrxiv.171837853.31531482/v1",
+    "pdf_url": "",
+    "comment": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  {
+    "paper_id": "10.31979/etd.92ne-ym3n",
+    "title": "EduRAG",
+    "summary": "",
+    "authors": [
+      "Geethika Vadlamudi"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "",
+    "updated": "2025-06-24",
+    "abs_url": "https://doi.org/10.31979/etd.92ne-ym3n",
+    "pdf_url": "",
+    "comment": "San Jose State University Library"
+  },
+  {
+    "paper_id": "10.36227/techrxiv.174060240.09460752/v1",
+    "title": "Enhancing Context-Aware Search with Retrieval-Augmented Generation",
+    "summary": "Digital content has grown exponentially, requiring efficient and context-aware information retrieval systems. Search methods which utilize key word based functions, such as BM25, rely on lexical matching but often fail to capture semantic relationships. Using dense vector embeddings models, Small Language Models (SLMs) can improve retrieval accuracy, however Retrieval-Augmented Generation (RAG) incorporates the concept of contextual ranking through generative artificial intelligence to further enhance search relevance. An experiment on a single document corpus and a cryptography-related query evaluates BM25, SLM embeddings, and SLM + RAG for document retrieval. Based on experimental results, BM25 achieves a moderate relevance score of 0.500, retrieving documents based on exact matches but lacking contextual understanding. As SLM embeddings identify semantically similar concepts, they increase recall for queries with conceptual variations and a relevance score 0.7668. SLM + RAG outperforms both approaches' relevance score 0.9202, retrieving the most relevant document with accuracy and contextually enriched responses. A hybrid retrieval model that combines dense embeddings and generative ranking improves search quality substantially. This exploratory study has multiple implications for information retrieval and including the need for scalable multi-document retrieval, FAISS/DPR integration for efficient vector searches, and domain-specific fine-tuning of SLMs. Using this approach, enterprises can achieve faster, more accurate, and contextually aware document retrieval by combining SLMs and RAG methods. Hybrid approaches could be explored in large-scale retrieval settings, with stable workflow integration processes across diverse industries like legal research, healthcare, government, and finance.",
+    "authors": [
+      "Rahul Shetty"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-02-26",
+    "updated": "2026-06-12",
+    "abs_url": "https://doi.org/10.36227/techrxiv.174060240.09460752/v1",
+    "pdf_url": "",
+    "comment": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  {
+    "paper_id": "10.5220/0014218900004052",
+    "title": "Adaptive Retriever Weighting for Robust Retrieval-Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Sreenivasan Mohandas",
+      "Jahnavi Chowdary Pothuri"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-05-13",
+    "abs_url": "https://doi.org/10.5220/0014218900004052",
+    "pdf_url": "",
+    "comment": "SCITEPRESS - Science and Technology Publications"
+  },
+  {
+    "paper_id": "10.21070/ups.9995",
+    "title": "Implementation of an Academic Information Chatbot Based on Retrieval-Augmented Generation (RAG) Using LLaMA 3.1",
+    "summary": "",
+    "authors": [
+      "Muhammad Saddam Heykal Bustomy",
+      "Mochamad Alfan Rosid"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-29",
+    "updated": "2026-01-30",
+    "abs_url": "https://doi.org/10.21070/ups.9995",
+    "pdf_url": "",
+    "comment": "Universitas Muhammadiyah Sidoarjo"
+  },
+  {
+    "paper_id": "10.18653/v1/2026.rag4reports-1",
+    "title": "Proceedings of the 1st Workshop on Multilingual Report Generation via Retrieval Augmented Generation (RAG4Reports 2026)",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-07-01",
+    "abs_url": "https://doi.org/10.18653/v1/2026.rag4reports-1",
+    "pdf_url": "",
+    "comment": "Association for Computational Linguistics"
+  },
+  {
+    "paper_id": "10.22215/etd/2026-17104",
+    "title": "Bidirectional Generation of Behavior-Driven Development Artifacts Using Fine-Tuning and Retrieval-Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Artin Biniek"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "",
+    "updated": "2026-07-22",
+    "abs_url": "https://doi.org/10.22215/etd/2026-17104",
+    "pdf_url": "",
+    "comment": "Carleton University"
+  },
+  {
+    "paper_id": "10.36227/techrxiv.177155637.75354706/v1",
+    "title": "Adaptive Optimization for Retrieval-Augmented Generation via Diagnostic-Driven Strategy Generation",
+    "summary": "Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG) are essential for precise applications, yet their performance suffers from a significant gap between problem diagnosis and effective optimization. While recent diagnostic frameworks like THELMA offer fine-grained RAG performance insights, they still require manual expert intervention for resolution, leading to slow, experience-dependent optimization cycles. To bridge this \"diagnosis-to-optimization\" gap, we propose DynaRAG (Dynamic RAG Optimization Framework), an adaptive system that extends diagnostic capabilities to intelligent, LLMpowered strategy generation and semi-automated pipeline adjustment. DynaRAG comprises a Granular Diagnosis Module (GDM) using THELMA, a novel RAG Component Adaptation Knowledge Base (RCAK) mapping diagnostic patterns to root causes and optimization strategies, and an Adaptive Strategy Generation &amp; Recommendation Module (ASGR) generating specific, actionable advice, including configuration snippets. Experiments on the THELMA-WikiEval dataset and an expert-annotated subset demonstrate DynaRAG's superior performance across key metrics: achieving a Diagnosis Accuracy of 0.93, a Strategy Match Score of 0.87, an Actionability Score of 0.90, and an Average Performance Improvement of 0.15, significantly outperforming existing diagnostic-only or heuristic-based approaches. DynaRAG thus represents a significant step towards continuous, efficient, and semi-automated performance optimization for RAG applications.",
+    "authors": [
+      "Zihan Gai",
+      "Linyu Kuang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-02-20",
+    "updated": "2026-06-12",
+    "abs_url": "https://doi.org/10.36227/techrxiv.177155637.75354706/v1",
+    "pdf_url": "",
+    "comment": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  {
+    "paper_id": "10.32614/cran.package.ragnar",
+    "title": "ragnar: Retrieval-Augmented Generation (RAG) Workflows",
+    "summary": "",
+    "authors": [
+      "Tomasz Kalinowski",
+      "Daniel Falbel"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-05-30",
+    "updated": "2026-04-28",
+    "abs_url": "https://doi.org/10.32614/cran.package.ragnar",
+    "pdf_url": "",
+    "comment": "The R Foundation"
+  },
+  {
+    "paper_id": "10.5220/0013108300003899",
+    "title": "Is My Data in Your Retrieval Database? Membership Inference Attacks Against Retrieval Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Maya Anderson",
+      "Guy Amit",
+      "Abigail Goldsteen"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2026-07-29",
+    "abs_url": "https://doi.org/10.5220/0013108300003899",
+    "pdf_url": "",
+    "comment": "SCITEPRESS - Science and Technology Publications"
+  },
+  {
+    "paper_id": "10.59350/wek8b-sbj",
+    "title": "Understanding Retrieval Pitfalls: Challenges Faced by Retrieval Augmented Generation (RAG) models",
+    "summary": "Improving the performance and application of Large Language Models",
+    "authors": [
+      "Amanda Kau"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-02-26",
+    "updated": "2026-02-07",
+    "abs_url": "https://doi.org/10.59350/wek8b-sbj",
+    "pdf_url": "https://api.rogue-scholar.org/posts/10.59350/wek8b-sbj.pdf",
+    "comment": "Front Matter"
+  },
+  {
+    "paper_id": "10.20944/preprints202504.0443.v1",
+    "title": "Retrieval-Augmented Text Generation: Methods, Challenges, and Applications",
+    "summary": "Large Language Models (LLMs) have demonstrated remarkable capabilities in natural language understanding and generation. However, they are inherently constrained by the static nature of their pretraining data, leading to challenges such as knowledge obsolescence, hallucination, and limited factual grounding. Retrieval-Augmented Generation (RAG) has emerged as a powerful paradigm that addresses these limitations by dynamically integrating external knowledge retrieval with generative text modeling. By retrieving relevant documents or structured knowledge at inference time, RAG enhances model reliability, improves factual accuracy, and enables real-time knowledge adaptation.This survey provides a comprehensive overview of RAG, covering its foundational principles, retrieval mechanisms, generative strategies, and integration methodologies. We discuss various retrieval approaches, including sparse and dense retrieval, hybrid search models, and reinforcement learning-based retrieval optimization. We explore different fusion techniques for incorporating retrieved knowledge into generation, such as prompt concatenation, attention-based integration, and iterative refinement. Additionally, we examine the diverse applications of RAG across domains such as open-domain question answering, conversational AI, scientific literature summarization, code generation, legal document analysis, and biomedical research.Despite its advantages, RAG introduces new challenges, including retrieval noise, latency constraints, security vulnerabilities, and bias in retrieved content. We highlight key research directions to address these challenges, including scalable retrieval architectures, multimodal knowledge integration, continual learning for adaptive retrieval, and bias-aware ranking techniques. Furthermore, we discuss the broader implications of RAG in enabling explainable AI, bridging structured and unstructured knowledge sources, and democratizing access to real-time information.By synthesizing recent advancements and outlining future research opportunities, this survey serves as a foundational resource for researchers and practitioners working on retrieval-augmented systems. As RAG continues to evolve, it is poised to redefine the landscape of AI-driven text generation, paving the way for more accurate, interpretable, and knowledge-aware artificial intelligence systems.",
+    "authors": [
+      "Jeanie Genesis"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-04-08",
+    "updated": "2026-07-23",
+    "abs_url": "https://doi.org/10.20944/preprints202504.0443.v1",
+    "pdf_url": "",
+    "comment": "MDPI AG"
+  },
+  {
+    "paper_id": "10.36227/techrxiv.173152556.61823435/v1",
+    "title": "A Multimodal Framework for Quantifying Retrieval-Augmented Generation Efficacy",
+    "summary": "This paper presents a new hybrid methodology for evaluating Retrieval-Augmented Generation (RAG) systems. The existing approaches provide a limited, one-dimensional assessment of RAG that lacks generalizability and is not suitable for interdisciplinary applications which cannot be extended to more than one domain. To address this, we propose a comprehensive framework that incorporates semantic metrics assessing several aspects, such as query relevance, factual accuracy, context consistency, semantic coherence, relevance, hallucination detection, and answer correctness using modern natural language processing tools. Our proposed methodology was compared to the existing state-of-the-art like llm-as-judge approach and outperformed the competitors by upto 10%. The architecture is designed for flexibility, making it applicable not only to RAG systems but also to a range of natural language generation tasks. This work extends the existing body of knowledge in both RAG systems as well as natural language generation tasks by providing a robust multidimensional evaluation approach. Robust scoring system that penalizes lower scores with Harmonic Means together with PCA, Adaptive, and Entropy weighting approaches identifies areas for improvement and provides specific retrieval and chunking method recommendations. Semantic metrics provides a low-cost alternative evaluation technique suitable for closed or offline contexts across multiple domains.",
+    "authors": [
+      "Jitender Singh"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-11-13",
+    "updated": "2026-06-12",
+    "abs_url": "https://doi.org/10.36227/techrxiv.173152556.61823435/v1",
+    "pdf_url": "",
+    "comment": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  {
+    "paper_id": "10.2139/ssrn.5158698",
+    "title": "Gawrag: Genetic Algorithms with Retrieval Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Ayca Kumluca Topalli"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2025-02-28",
+    "abs_url": "https://doi.org/10.2139/ssrn.5158698",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.5220/0012917400004508",
+    "title": "Retrieval-Augmented Generation Solutions for Typical Application Process Issues",
+    "summary": "",
+    "authors": [
+      "Yudi Zhang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-01-01",
+    "updated": "2024-09-23",
+    "abs_url": "https://doi.org/10.5220/0012917400004508",
+    "pdf_url": "",
+    "comment": "SCITEPRESS - Science and Technology Publications"
+  },
+  {
+    "paper_id": "10.2139/ssrn.5134287",
+    "title": "Enhancing Arabic Retrieval Augmented Generation Through Language Processing",
+    "summary": "",
+    "authors": [
+      "Shadi Saleh"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2025-02-12",
+    "abs_url": "https://doi.org/10.2139/ssrn.5134287",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.31979/etd.3psf-m7aj",
+    "title": "Cross-Reflection Evaluator-Optimizer Feedback Retrieval-Augmented Generation (RAG) Framework",
+    "summary": "",
+    "authors": [
+      "Udayan Atreya"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "",
+    "updated": "2026-08-01",
+    "abs_url": "https://doi.org/10.31979/etd.3psf-m7aj",
+    "pdf_url": "",
+    "comment": "San Jose State University Library"
+  },
+  {
+    "paper_id": "10.2139/ssrn.5252835",
+    "title": "Rag: The Revolution of Retrieval-Augmented Text Generation",
+    "summary": "",
+    "authors": [
+      "leyuan zhang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2026-02-04",
+    "abs_url": "https://doi.org/10.2139/ssrn.5252835",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.18653/v1/2026.magmar-main.6",
+    "title": "MODE-RAG: Manifold Outlier Diagnosis and Energy-based Retrieval-Augmented Generation Evaluation",
+    "summary": "",
+    "authors": [
+      "Zehang Wei",
+      "JiaXin Dai",
+      "Jiamin Yan",
+      "Xiang Xiang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-07-01",
+    "abs_url": "https://doi.org/10.18653/v1/2026.magmar-main.6",
+    "pdf_url": "",
+    "comment": "Association for Computational Linguistics"
+  },
+  {
+    "paper_id": "10.20944/preprints202606.0414.v1",
+    "title": "Pool-Gated Retrieval: Beyond Retrieval-Augmented Generation Toward Accountable Evidential Admission",
+    "summary": "Retrieval-Augmented Generation (RAG) has become the dominant approach for grounding large language model (LLM) responses in external knowledge. Yet despite its widespread adoption, RAG suffers from a structural accountability deficit: it provides no principled mechanism for declaring what information was absent, tracking how individual passages were selected, or preventing the LLM from silently drawing on parametric knowledge when retrieval fails. This paper introduces Pool-Gated Retrieval (PGR), an architecture that addresses these deficits by enforcing three epistemically distinct stages — Horizon, Warrant, and Commitment — each with a formally specified justificatory role. In PGR, the Pool (Horizon stage) collects candidates at high recall; an LLM-driven Warrant gate evaluates each candidate through explicit function calls, applying a Result Relevance Rule and a Knowledge Gap Recognition Rule; and only warrant-approved passages are Committed as the exclusive context for answer generation. Absence is treated as a first-class epistemic fact: a Knowledge Gap is structurally registered and propagated, rather than silently papered over. We present a reference implementation as an open Python package, demonstrate the architecture on a partial-coverage retrieval scenario, and systematically compare PGR against naive RAG across eight identified failure modes. The results show that PGR eliminates absence hallucination by structural design and produces a complete, auditable provenance record for every answer.",
+    "authors": [
+      "Myung Ho Kim"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-06-04",
+    "updated": "2026-06-05",
+    "abs_url": "https://doi.org/10.20944/preprints202606.0414.v1",
+    "pdf_url": "",
+    "comment": "MDPI AG"
+  },
+  {
+    "paper_id": "10.32614/cran.package.ragr",
+    "title": "ragR: Retrieval-Augmented Generation and RAG Evaluation Tools",
+    "summary": "",
+    "authors": [
+      "Muhammad Aimal Rehman",
+      "Zhili Lu",
+      "Chi-Kuang Yeh"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-07-22",
+    "updated": "2026-07-23",
+    "abs_url": "https://doi.org/10.32614/cran.package.ragr",
+    "pdf_url": "",
+    "comment": "The R Foundation"
+  },
+  {
+    "paper_id": "10.1142/9789819827602_0007",
+    "title": "Retrieval Techniques",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-06-01",
+    "updated": "2026-07-17",
+    "abs_url": "https://doi.org/10.1142/9789819827602_0007",
+    "pdf_url": "",
+    "comment": "WORLD SCIENTIFIC"
+  },
+  {
+    "paper_id": "10.1002/9781394336128.ch5",
+    "title": "Security and Privacy Concerns in Retrieval‐Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Retinderdeep Singh",
+      "Chander Prabha",
+      "Balamurugan Balusamy",
+      "M. A. Al‐Khasawneh"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-10-22",
+    "updated": "2026-08-03",
+    "abs_url": "https://doi.org/10.1002/9781394336128.ch5",
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/9781394336128.ch5",
+    "comment": "Wiley"
+  },
+  {
+    "paper_id": "10.2139/ssrn.5008637",
+    "title": "A Multimodal Framework for Quantifying Retrieval-Augmented Generation Efficacy",
+    "summary": "",
+    "authors": [
+      "Jitender Singh"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-01-01",
+    "updated": "2024-12-20",
+    "abs_url": "https://doi.org/10.2139/ssrn.5008637",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.1002/eng2.70249/v2/review1",
+    "title": "Review for \"Text2SQL Business Intelligence System Based on Retrieval-Augmented Generation (RAG)\"",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-05-21",
+    "updated": "2026-05-21",
+    "abs_url": "https://doi.org/10.1002/eng2.70249/v2/review1",
+    "pdf_url": "",
+    "comment": "Wiley"
+  },
+  {
+    "paper_id": "10.1002/eng2.70249/v1/review2",
+    "title": "Review for \"Text2SQL Business Intelligence System Based on Retrieval-Augmented Generation (RAG)\"",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-03-26",
+    "updated": "2026-05-21",
+    "abs_url": "https://doi.org/10.1002/eng2.70249/v1/review2",
+    "pdf_url": "",
+    "comment": "Wiley"
+  },
+  {
+    "paper_id": "10.5220/0014426600004052",
+    "title": "A Retrieval-Augmented Generation Approach for Bilingual Radiological Recommendation System",
+    "summary": "",
+    "authors": [
+      "Abir Baâzaoui",
+      "Lamis Kaddoussi"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-05-14",
+    "abs_url": "https://doi.org/10.5220/0014426600004052",
+    "pdf_url": "",
+    "comment": "SCITEPRESS - Science and Technology Publications"
+  },
+  {
+    "paper_id": "10.2139/ssrn.7168638",
+    "title": "Retrieval-Augmented Generation in Mental Health: A Systematic Review",
+    "summary": "Background: Retrieval-augmented generation (RAG) grounds large language model outputs in external knowledge. Systematic reviews have examined RAG in healthcare and generative AI in mental health as separate topics. Objective: To systematically identify and synthesize empirical studies applying RAG to mental health, stress, anxiety, depression, psychological assessment, and digital therapeutics. Methods: Searches followed PRISMA 2020 reporting guidelines.20 PubMed was searched on 4 July 2026 (56 records). Additional records were identified through IEEE Xplore, ACM Digital Library, Scopus, Web of Science, and forward/backward citation tracking. One reviewer (E.F.) screened records, extracted data, and assessed study quality using a structured LLM-RAG framework adapted from prior reviews, with verification steps described in Methods. Outcomes were too heterogeneous for valid quantitative pooling; synthesis was qualitative. Results: Fifteen studies met inclusion criteria (2022-2026). Naïve RAG was reported in 5 studies, advanced RAG in 7, and modular RAG in 3. Depression and general psychological distress were the most common conditions. Six studies reported direct RAG-versus-baseline comparisons with published metrics; in each, RAG or knowledge-augmented configurations outperformed the stated comparator on the study's primary reported outcome. Crisis-management documentation appeared in 2 studies. No included study indexed multimodal behavioral, VR, or wearable physiological stress signals as retrievable context. Conclusions: RAG is increasingly reported in mental health applications, but evaluation methods remain heterogeneous and safety reporting is sparse. Based on the literature identified through our systematic search, we did not identify a review that explicitly applied RAG-specific inclusion criteria to synthesize primary mental health studies under PRISMA 2020.",
+    "authors": [
+      "Emma Fransson"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-07-27",
+    "abs_url": "https://doi.org/10.2139/ssrn.7168638",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.37544/1436-4980-2025-06-23",
+    "title": "Aufbau eines Retrieval-Augmented-Generation-Systems/Design of a Retrieval-Augmented Generation (RAG) system for knowledge retention in SMEs",
+    "summary": "Wissensbewahrung ist eine Herausforderung für Unternehmen. Da Wissen zumeist als Text kodiert ist, bieten große Sprachmodelle eine vielversprechende Lösung für Erhalt und Nutzung durch ein System, das auf dem Konzept der Retrieval-Augmented Generation (RAG) basiert. Praxisgeeignete Methoden zur Wissensexplikation werden mit lokal ausgeführten Sprachmodellen und traditionellen Retrieval-Algorithmen kombiniert. Der Beitrag zeigt das Lösungskonzept sowie Herausforderungen und erfolgsversprechende Umsetzungsstrategien.",
+    "authors": [
+      "Martin Schmauder",
+      "Gritt Ott",
+      "Erik Schönwälder",
+      "Martin Hahmann"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2025-08-01",
+    "abs_url": "https://doi.org/10.37544/1436-4980-2025-06-23",
+    "pdf_url": "",
+    "comment": "VDI Fachmedien GmbH and Co. KG"
+  },
+  {
+    "paper_id": "10.6028/nist.sp.1329.rag-softbank-meisei",
+    "title": "softbank-meisei-trec2024-papers-proc-2",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-01-01",
+    "updated": "2026-02-28",
+    "abs_url": "https://doi.org/10.6028/nist.sp.1329.rag-softbank-meisei",
+    "pdf_url": "",
+    "comment": "National Institute of Standards and Technology (NIST)"
+  },
+  {
+    "paper_id": "10.21275/sr251231215738",
+    "title": "Vector Databases and Retrieval-Augmented Generation for Accurate AI-Driven Project Estimation",
+    "summary": "",
+    "authors": [
+      "Sangeeta Manna nee Datta"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-05",
+    "updated": "2026-01-05",
+    "abs_url": "https://doi.org/10.21275/sr251231215738",
+    "pdf_url": "",
+    "comment": "International Journal of Science and Research"
+  },
+  {
+    "paper_id": "10.21275/sr25329182150",
+    "title": "AQACO: Adaptive Query-Aware Chunking Optimization for Retrieval-Augmented Generation Systems",
+    "summary": "",
+    "authors": [
+      "Tharakesavulu Vangalapat",
+      "Lohith Kumar Deshpande"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-03-31",
+    "updated": "2025-10-31",
+    "abs_url": "https://doi.org/10.21275/sr25329182150",
+    "pdf_url": "",
+    "comment": "International Journal of Science and Research"
+  },
+  {
+    "paper_id": "10.5220/0012803100003767",
+    "title": "Manipulating Prompts and Retrieval-Augmented Generation for LLM Service Providers",
+    "summary": "",
+    "authors": [
+      "Aditya Kuppa",
+      "Jack Nicholls",
+      "Nhien-An Le-Khac"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-01-01",
+    "updated": "2025-08-21",
+    "abs_url": "https://doi.org/10.5220/0012803100003767",
+    "pdf_url": "",
+    "comment": "SCITEPRESS - Science and Technology Publications"
+  },
+  {
+    "paper_id": "10.5220/0014480000004052",
+    "title": "A Knowledge-Based Book Recommender through Enhanced Retrieval-Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Vlada Khomenko",
+      "Christoph Schommer",
+      "Salima Lamsiyah"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-05-13",
+    "abs_url": "https://doi.org/10.5220/0014480000004052",
+    "pdf_url": "",
+    "comment": "SCITEPRESS - Science and Technology Publications"
+  },
+  {
+    "paper_id": "10.2139/ssrn.5907882",
+    "title": "Privacy Meets Retrieval: The Performance Consequences of De-Identification in Retrieval-Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Yuxin Geng",
+      "Xuan Bi",
+      "De Liu"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-01-08",
+    "abs_url": "https://doi.org/10.2139/ssrn.5907882",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.31274/cc-20260223-73",
+    "title": "Benchmarking the Impact of Retrieval Augmented Generation on HPC Source Code",
+    "summary": "",
+    "authors": [
+      "Sayan Das"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-08-01",
+    "updated": "2026-02-24",
+    "abs_url": "https://doi.org/10.31274/cc-20260223-73",
+    "pdf_url": "",
+    "comment": "Iowa State University"
+  },
+  {
+    "paper_id": "10.5220/0014249400004052",
+    "title": "Retrieval-Augmented Generation for Procurement Validation",
+    "summary": "",
+    "authors": [
+      "Daiga Deksne",
+      "Raivis Skadiņš",
+      "Mārcis Pinnis",
+      "Andris Hohbergs",
+      "Rūdolfs Jaunzars",
+      "Andrejs Petrovs",
+      "Justīne Rūdule"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-05-14",
+    "abs_url": "https://doi.org/10.5220/0014249400004052",
+    "pdf_url": "",
+    "comment": "SCITEPRESS - Science and Technology Publications"
+  },
+  {
+    "paper_id": "10.33140/adci.02.01.17",
+    "title": "Automated Admission Booking via WhatsApp Using a Retrieval-Augmented Generation System",
+    "summary": "In recent years, the integration of Natural Language Processing (NLP) with web scraping techniques has enabled intelligent automated systems that can improve user engagement and operational efficiency in educational institutions. This paper presents a novel approach to automate the admission inquiry and booking process for universities by extracting relevant course and fee information from official documents and dynamically scraping contact details from the university website. The system leverages transformer-based models for question answering (QA) on admission brochures and utilizes WhatsApp web URL schemes to facilitate direct communication between prospective students and admission offices. This approach significantly reduces manual intervention, enhances user experience, and streamlines the admission workflow.",
+    "authors": [
+      "Neha Gupta",
+      "Bhawna Singla"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-06-30",
+    "updated": "2026-07-13",
+    "abs_url": "https://doi.org/10.33140/adci.02.01.17",
+    "pdf_url": "",
+    "comment": "Opast Group LLC"
+  },
+  {
+    "paper_id": "10.1002/9781394336128.ch8",
+    "title": "Role of Transfer Learning and Machine Translation Techniques in Retrieval‐Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Gagandeep Kaur",
+      "Satish Saini",
+      "Monika Mehra",
+      "Ranjeev Kumar Chopra"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-10-22",
+    "updated": "2026-08-03",
+    "abs_url": "https://doi.org/10.1002/9781394336128.ch8",
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/9781394336128.ch8",
+    "comment": "Wiley"
+  },
+  {
+    "paper_id": "10.2139/ssrn.6530458",
+    "title": "Question Answering in the Construction Domain Using Retrieval-Augmented Generation",
+    "summary": "This study examines the use of Retrieval-Augmented Generation (RAG) for question answering (QA) in the construction domain. The purpose of the study is to analyze a RAG architecture and compare its retrieval quality with previously reported results for earlier retrieval-based QA approaches. Methodologically, the study first reviews earlier retrieval-based QA approaches used in the construction field. A RAG-based prototype was then implemented and evaluated on 86 construction-related questions. Retrieval quality was measured with Mean Reciprocal Rank (MRR), while answer correctness was evaluated manually using answer accuracy. The system combines vector-based passage retrieval with answer generation by a GPT model. The findings show that the prototype achieved an MRR of 0.65 for passage retrieval, which is slightly higher than previously reported values of about 0.55 for earlier retrieval-based QA in the same domain. The answer accuracy was 0.79. These results indicate that even a simple RAG architecture can provide useful answers in a specialized domain. The originality of the study lies in a methodological comparison between RAG-based and earlier retrieval-based QA results in the construction domain. In practical terms, the results highlight the value of RAG for professional information systems and digital libraries by enabling users to obtain direct answers instead of full documents. At the same time, expert verification remains important because generated answers may include unsupported details.",
+    "authors": [
+      "Dimitri Busch"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-04-22",
+    "abs_url": "https://doi.org/10.2139/ssrn.6530458",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.1088/2515-7647/ae7491/v1/review3",
+    "title": "Review for \"OptoChat: A large language model with retrieval augmented generation for optics\"",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-03-09",
+    "updated": "2026-05-29",
+    "abs_url": "https://doi.org/10.1088/2515-7647/ae7491/v1/review3",
+    "pdf_url": "",
+    "comment": "IOP Publishing"
+  },
+  {
+    "paper_id": "10.1101/2024.11.04.621950",
+    "title": "Hippocampo-neocortical interaction as compressive retrieval-augmented generation",
+    "summary": "Abstract Many aspects of learning, memory, and problem solving involve interplay between episodic (hippocampal) and semantic (neocortical) systems, but the neural mechanisms supporting this are unclear. We present a computational model in which sequential experiences are encoded in hippocampus in compressed form and replayed to train a neocortical generative network. This network captures the gist of specific episodes and extracts statistical patterns that generalise to new situations, enabling efficient reconstruction of the past and prediction of the future. The two systems interact during encoding, recall and problem solving, with the hippocampus retrieving relevant episodic information into working memory as a basis for generation using the ‘general knowledge’ of the neocortical network. We simulate this interaction as ‘retrieval-augmented generation’, with the addition of mechanisms to compress episodic memories into hippocampus and to consolidate them into neocortex. The model explains changes to memories over time, including schema-based distortions, and shows how episodic and semantic memory contribute to problem solving.",
+    "authors": [
+      "Eleanor Spens",
+      "Neil Burgess"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-11-04",
+    "updated": "2026-04-11",
+    "abs_url": "https://doi.org/10.1101/2024.11.04.621950",
+    "pdf_url": "",
+    "comment": "openRxiv"
+  },
+  {
+    "paper_id": "10.1142/9789819827602_0009",
+    "title": "Generation Techniques",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-06-01",
+    "updated": "2026-07-17",
+    "abs_url": "https://doi.org/10.1142/9789819827602_0009",
+    "pdf_url": "",
+    "comment": "WORLD SCIENTIFIC"
+  },
+  {
+    "paper_id": "10.1088/2515-7647/ae7491/v3/review1",
+    "title": "Review for \"OptoChat: A large language model with retrieval augmented generation for optics\"",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-05-16",
+    "updated": "2026-05-29",
+    "abs_url": "https://doi.org/10.1088/2515-7647/ae7491/v3/review1",
+    "pdf_url": "",
+    "comment": "IOP Publishing"
+  },
+  {
+    "paper_id": "10.31274/cc-20250502-71",
+    "title": "CoralAI: A Retrieval-Augmented Generation Model for Coral-Related Queries",
+    "summary": "",
+    "authors": [
+      "Mohammad Ahnaf Sadat"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-12-01",
+    "updated": "2025-05-03",
+    "abs_url": "https://doi.org/10.31274/cc-20250502-71",
+    "pdf_url": "",
+    "comment": "Iowa State University"
+  },
+  {
+    "paper_id": "10.2139/ssrn.6211238",
+    "title": "A Governance-First Architecture for Multi-Tenant Retrieval-Augmented Generation",
+    "summary": "As Retrieval-Augmented Generation (RAG) systems enter regulated enterprise environments, architectural assumptions optimized for speed and simplicity increasingly conflict with legal, compliance, and audit requirements. Most existing RAG implementations denormalize permissions onto vector data and apply access controls after retrieval, introducing hidden risks such as permission drift, delayed legal holds, and accidental exposure of sensitive content to generative models. This paper introduces TenantSage™, a governance-first reference architecture for multitenant RAG systems. TenantSage proposes a novel Real-Time Inheritance Retrieval pattern in which vector data possesses no independent authority. Instead, all governance constraints-tenant scope, role visibility, temporal validity, legal hold status, and override precedence-are resolved dynamically at query time via authoritative parent sources. By embedding governance directly into the retrieval path, TenantSage creates an intentional AI Blind Spot for quarantined or unauthorized data, ensuring that large language models only ever receive compliant context. This approach enables immediate suppression of sensitive information without re-indexing and provides deterministic, auditable behavior suitable for compliance-critical environments.",
+    "authors": [
+      "Arthit Pukhampuang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-03-26",
+    "abs_url": "https://doi.org/10.2139/ssrn.6211238",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.1088/2515-7647/ae7491/v1/review2",
+    "title": "Review for \"OptoChat: A large language model with retrieval augmented generation for optics\"",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-12-04",
+    "updated": "2026-05-29",
+    "abs_url": "https://doi.org/10.1088/2515-7647/ae7491/v1/review2",
+    "pdf_url": "",
+    "comment": "IOP Publishing"
+  },
+  {
+    "paper_id": "10.1088/2515-7647/ae7491/v2/review1",
+    "title": "Review for \"OptoChat: A large language model with retrieval augmented generation for optics\"",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-04-12",
+    "updated": "2026-05-29",
+    "abs_url": "https://doi.org/10.1088/2515-7647/ae7491/v2/review1",
+    "pdf_url": "",
+    "comment": "IOP Publishing"
+  },
+  {
+    "paper_id": "10.70675/d674545fzad62z4631z9327zab503346771d",
+    "title": "Towards efficient Knowledge Graph-based Retrieval Augmented Generation for conversational agents",
+    "summary": "Vers une génération augmentée de récupération basée sur des graphes de connaissances efficace pour les agents conversationnels Les agents conversationnels se sont largement répandus ces dernières années. Aujourd'hui, ils ont dépassé leur objectif initial de simuler une conversation avec un programme informatique et sont désormais des outils précieux pour accéder à l'information et effectuer diverses tâches, allant du service client à l'assistance personnelle. Avec l'essor des modèles génératifs et des grands modèles de langage (LLM), les capacités des agents conversationnels ont été décuplées. Cependant, ils sont désormais sujets à des hallucinations, générant ainsi des informations erronées. Une technique populaire pour limiter le risque d'hallucinations est la génération augmentée par récupération (RAG), qui permet d'injecter des connaissances lors de la génération de texte. Ces connaissances peuvent être extraites de graphes de connaissances (KG), qui sont des représentations structurées et accessibles pour les systèmes informatiques. Ainsi, nous explorons les architectures de KG-RAG pour construire des agents conversationnels de confiance. Nous démontrons l'intérêt de notre approche pour un cas d'usage réel de support citoyen·ne en construisant un agent conversationnel traitant les mesures autour du handicap dans des villes françaises. Nous présentons d'abord un historique des agents conversationnels, en introduisant les méthodes mises en œuvre au fil des années et les techniques d'évaluation. Nous définissons ensuite les KG et les ontologies, et explorons les techniques de construction et d'évaluation. Ne trouvant pas de KG directement exploitable, notre première contribution introduit OLAF : Ontology Learning Applied Framework. Ce système modulaire est conçu pour une construction automatisée et reproductible de KG à partir de textes non structurés. OLAF intègre des techniques linguistiques, statistiques et basées sur des LLM pour générer des ontologies minimales viables sur des domaines spécifiques. Appliqué à des ensembles de données réels, OLAF démontre des performances robustes grâce à des évaluations basées sur des ontologies de référence et des questions de compétence spécifiques à une tâche. Nous détaillons le processus de construction d'un KG sur la thématique du handicap dans une ville française. Nous proposons ensuite une architecture pour les systèmes de KG-RAG afin d'améliorer la recherche d'information en alignant les requêtes des utilisateur·rice·s avec les structures des graphes via la liaison d'entités, les patrons de requêtes et les méthodes de récupération basées sur les LLM. Nous démontrons l'intérêt de notre architecture sur différents cas d'utilisation, que nous évaluons selon des critères tels que la performance, les préférences humaines et l'impact environnemental. Bien que les préférences des utilisateur·rice·s avantagent l'architecture de Text-RAG, l'impact environnemental réduit de l'architecture de KG-RAG souligne son potentiel pour des pratiques d'IA durables. Enfin, nous identifions comme élément clé de l'architecture la partie concernant la recherche d'information. Nous abordons donc cette tâche dans notre architecture en explorant les techniques de vectorisation dans divers contextes, c'est-à-dire en améliorant la liaison d'entités, la recherche des données contextuelles et en fournissant un système de cache. Nous proposons également des mécanismes pour gérer les conversations multi-tours. Ce travail établit un cadre complet pour les systèmes de KG-RAG, combinant la sémantique des KG avec les capacités génératives des LLM pour construire des agents conversationnels précis, spécialisés et durables. Les contributions incluent OLAF pour une construction automatisée de KG, un pipeline de KG-RAG robuste, et des améliorations basées sur des représentations vectorielles pour la précision de la recherche d'information et la qualité des interactions. En répondant aux défis industriels des agents conversationnels, ces travaux posent les bases du déploiement de systèmes de KG-RAG dans des domaines spécialisés et variés.",
+    "authors": [
+      "Marion Schaeffer"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "",
+    "updated": "2026-07-30",
+    "abs_url": "https://doi.org/10.70675/d674545fzad62z4631z9327zab503346771d",
+    "pdf_url": "",
+    "comment": "Agence Bibliographique de l'Enseignement Supérieur"
+  },
+  {
+    "paper_id": "10.21203/rs.3.rs-10020935/v1",
+    "title": "UAMG-RAG: Adaptive Multi-Granularity Retrieval-Augmented Generation with Uncertainty-Guided Re-Retrieval",
+    "summary": "Abstract Retrieval-Augmented Generation (RAG) has shown itself as a promising approach to ground large language models using external knowledge bases. However, in most current RAG designs, retrieval depth and document granularity are predetermined and remain static regardless of the complexity of each individual question. It results in sub-optimal retrievals and insufficiency of the covered context for more complicated reasoning tasks as well as higher hallucination rates. In this paper, we propose the UAMG-RAG framework, a retrieval-augmented generator with Adaptive Multi-Granularity retrieval based on uncertainty-guided refinement for reliable answering questions. Our framework is capable of dynamically adjusting retrieval depth and document granularity depending on the complexity of the question and reasoning efforts needed, while the lightweight uncertainty estimator can trigger additional iterations to retrieve more relevant documents in case the output lacks proper evidential support. Experimental results on the HotpotQA and WikiHow datasets indicate that the proposed framework achieves improved performance relative to the evaluated baselines, obtaining F1 scores of 24.9% on HotpotQA and 27.6% on WikiHow while reducing hallucination rates on procedural questions to 14.2%. Ablation study suggests that adaptation of the granularity is the major factor responsible for the performance gain with removal of this component dropping performance by 19.5 points.",
+    "authors": [
+      "Shreya B S",
+      "Kayarvizhy N"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-07-03",
+    "updated": "2026-07-03",
+    "abs_url": "https://doi.org/10.21203/rs.3.rs-10020935/v1",
+    "pdf_url": "",
+    "comment": "Springer Science and Business Media LLC"
+  },
+  {
+    "paper_id": "10.18653/v1/2026.magmar-main.12",
+    "title": "Decoupling Semantics and Logic: A Training-Free Coarse-to-Fine Pipeline for Video Retrieval-Augmented Generation",
+    "summary": "",
+    "authors": [
+      "JiaXin Dai",
+      "Zehang Wei",
+      "Jiamin Yan",
+      "Xiang Xiang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-07-01",
+    "abs_url": "https://doi.org/10.18653/v1/2026.magmar-main.12",
+    "pdf_url": "",
+    "comment": "Association for Computational Linguistics"
+  },
+  {
+    "paper_id": "10.21203/rs.3.rs-3978298/v1",
+    "title": "Merging Mixture of Experts and Retrieval Augmented Generation for Enhanced Information Retrieval and Reasoning",
+    "summary": "Abstract This study investigates the integration of Retrieval Augmented Generation (RAG) into the Mistral 8x7B Large Language Model (LLM), which already uses Mixture of Experts (MoE), to address its existing limitations in complex information retrieval and reasoning tasks. By leveraging the Google BIG-Bench dataset, we conducted extensive quantitative and qualitative analyses to evaluate the augmented model's performance. The results demonstrate significant improvements in accuracy, precision, recall, and F1 score, highlighting the enhanced model's superior capability to generate contextually rich, accurate, and nuanced responses. This integration showcases a promising approach to overcoming the intrinsic limitations of traditional LLMs, marking a pivotal advancement in artificial intelligence research. Our findings contribute to the ongoing development of more adaptable, efficient, and intelligent AI systems, opening new avenues for AI application across various fields. The study acknowledges limitations related to dataset scope and computational demands, suggesting directions for future research to further refine and expand the model's applicability.",
+    "authors": [
+      "Xingyu Xiong",
+      "Mingliang Zheng"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-02-23",
+    "updated": "2026-02-11",
+    "abs_url": "https://doi.org/10.21203/rs.3.rs-3978298/v1",
+    "pdf_url": "",
+    "comment": "Springer Science and Business Media LLC"
+  },
+  {
+    "paper_id": "10.21203/rs.3.rs-10252606/v1",
+    "title": "Retrieval-Augmented Generation in Mental Health: A Systematic Review",
+    "summary": "Abstract Background: Retrieval-augmented generation (RAG) grounds large language model outputs in external knowledge. Systematic reviews have examined RAG in healthcare and generative AI in mental health as separate topics. Objective: To systematically identify and synthesize empirical studies applying RAG to mental health, stress, anxiety, depression, psychological assessment, and digital therapeutics. Methods: Searches followed PRISMA 2020 reporting guidelines.20 PubMed was searched on 4 July 2026 (56 records). Additional records were identified through IEEE Xplore, ACM Digital Library, Scopus, Web of Science, and forward/backward citation tracking. One reviewer (E.F.) screened records, extracted data, and assessed study quality using a structured LLM-RAG framework adapted from prior reviews, with verification steps described in Methods. Outcomes were too heterogeneous for valid quantitative pooling; synthesis was qualitative. Results: Fifteen studies met inclusion criteria (2022–2026). Naïve RAG was reported in 5 studies, advanced RAG in 7, and modular RAG in 3. Depression and general psychological distress were the most common conditions. Six studies reported direct RAG-versus-baseline comparisons with published metrics; in each, RAG or knowledge-augmented configurations outperformed the stated comparator on the study's primary reported outcome. Crisis-management documentation appeared in 2 studies. No included study indexed multimodal behavioral, VR, or wearable physiological stress signals as retrievable context. Conclusions: RAG is increasingly reported in mental health applications, but evaluation methods remain heterogeneous and safety reporting is sparse. Based on the literature identified through our systematic search, we did not identify a review that explicitly applied RAG-specific inclusion criteria to synthesize primary mental health studies under PRISMA 2020.",
+    "authors": [
+      "Emma Fransson"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-07-07",
+    "updated": "2026-07-07",
+    "abs_url": "https://doi.org/10.21203/rs.3.rs-10252606/v1",
+    "pdf_url": "",
+    "comment": "Springer Science and Business Media LLC"
+  },
+  {
+    "paper_id": "10.1088/2515-7647/ae7491/v1/review1",
+    "title": "Review for \"OptoChat: A large language model with retrieval augmented generation for optics\"",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-12-03",
+    "updated": "2026-05-29",
+    "abs_url": "https://doi.org/10.1088/2515-7647/ae7491/v1/review1",
+    "pdf_url": "",
+    "comment": "IOP Publishing"
+  },
+  {
+    "paper_id": "10.31979/etd.fenk-k7vc",
+    "title": "Optimizing Web Design Code Generation",
+    "summary": "",
+    "authors": [
+      "Srinivas Rao Chavan"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "",
+    "updated": "2026-01-15",
+    "abs_url": "https://doi.org/10.31979/etd.fenk-k7vc",
+    "pdf_url": "",
+    "comment": "San Jose State University Library"
+  },
+  {
+    "paper_id": "10.2139/ssrn.6702638",
+    "title": "Evaluating hallucination Mitigation in Retrieval-Augmented Generation Systems through Guarded Response Strategies, Embedding Comparison, and Retrieval Depth Analysis",
+    "summary": "Retrieval-Augmented Generation systems are widely used to improve the factual reliability of large language model outputs by grounding responses in retrieved external documents. However, despite retrieval grounding, RAG systems can still generate unsupported or partially supported claims, especially when retrieved context is incomplete, irrelevant, or semantically weak. This paper presents a structured evaluation of hallucination behavior in RAG systems under different embedding models, retrieval depths, and response-generation strategies. We compare baseline generation, where the model answers regardless of retrieval confidence, with a guarded response strategy that selectively refuses to answer when the retrieved evidence is insufficient. The study evaluates three embedding models: BGE, E5, and MiniLM, across retrieval depths of k = 1, 3, and 5. A JSON-based structured hallucination scoring framework is used to measure supported answers, hallucination rate, refusal rate, grounded precision, and average judge confidence. Results show that guarded generation reduces unsupported claims and improves reliability, but introduces a measurable precision-refusal tradeoff. The results indicate that hallucination prevention in RAG is not just about the retrieval process but also involves response control and evaluation as well. This study provides practical insights for deploying reliable RAG systems in critical settings where factuality, refusal behavior, and answer coverage must be balanced.",
+    "authors": [
+      "Jahnavi Bellapukonda"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-07-29",
+    "abs_url": "https://doi.org/10.2139/ssrn.6702638",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.5220/0014482700004052",
+    "title": "A Retrieval-Augmented Generation Based Approach for Contextualized &amp; Complete Explanations",
+    "summary": "",
+    "authors": [
+      "Salma Kishk",
+      "Nourhan Ehab",
+      "Mervat Abu-Elkheir"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-05-14",
+    "abs_url": "https://doi.org/10.5220/0014482700004052",
+    "pdf_url": "",
+    "comment": "SCITEPRESS - Science and Technology Publications"
+  },
+  {
+    "paper_id": "10.18653/v1/2025.magmar-1",
+    "title": "Proceedings of the 1st Workshop on Multimodal Augmented Generation via Multimodal Retrieval (MAGMaR 2025)",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2026-05-09",
+    "abs_url": "https://doi.org/10.18653/v1/2025.magmar-1",
+    "pdf_url": "",
+    "comment": "Association for Computational Linguistics"
+  },
+  {
+    "paper_id": "10.1002/9781394374717.ch01",
+    "title": "Information Retrieval",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-06-30",
+    "updated": "2026-07-22",
+    "abs_url": "https://doi.org/10.1002/9781394374717.ch01",
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/9781394374717.ch01",
+    "comment": "Wiley"
+  },
+  {
+    "paper_id": "10.18653/v1/2026.magmar-main",
+    "title": "Proceedings of the 2nd Workshop on Multimodal Augmented Generation via Multimodal Retrieval (MAGMaR 2026)",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-07-01",
+    "abs_url": "https://doi.org/10.18653/v1/2026.magmar-main",
+    "pdf_url": "",
+    "comment": "Association for Computational Linguistics"
+  },
+  {
+    "paper_id": "10.1002/eng2.70249/v1/review1",
+    "title": "Review for \"Text2SQL Business Intelligence System Based on Retrieval-Augmented Generation (RAG)\"",
+    "summary": "",
+    "authors": [],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-02-20",
+    "updated": "2026-05-21",
+    "abs_url": "https://doi.org/10.1002/eng2.70249/v1/review1",
+    "pdf_url": "",
+    "comment": "Wiley"
+  },
+  {
+    "paper_id": "10.2139/ssrn.5384166",
+    "title": "Oscillation Analysis Using Retrieval-Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Abhijeet Singh",
+      "Mohammadhossein Modir Rousta",
+      "Biao Huang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2025-08-15",
+    "abs_url": "https://doi.org/10.2139/ssrn.5384166",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.26434/chemrxiv-2024-qjx32",
+    "title": "Retrieval augmented generation for building datasets from scientific literature",
+    "summary": "In this work, we show that employing Retrieval Augmented Generation (RAG) with a Large Language Model (LLM) enables one to extract accurate data from scientific literature and construct datasets. The pipeline developed is simple and transferable to other scientific domains and can automate accu- rate structured data extraction. Quantization enables us to run LLMs on consumer hardware. Both Llama3-8B and Gemma2-9B with RAG give structured output consistently and with high accuracy as compared to direct prompting. Using the newly developed protocol, a dataset of metal hydrides for solid-state hydrogen storage was created. The accuracy obtained was &gt; 93% in the cases tested. Thus, we demonstrate a pipeline to create datasets from scientific literature at minimal computational cost and high accuracy.",
+    "authors": [
+      "Piyush Ranjan Maharana",
+      "Kavita Joshi"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2024-11-20",
+    "updated": "2026-07-03",
+    "abs_url": "https://doi.org/10.26434/chemrxiv-2024-qjx32",
+    "pdf_url": "",
+    "comment": "American Chemical Society (ACS)"
+  },
+  {
+    "paper_id": "10.18653/v1/2026.rag4reports-1.8",
+    "title": "A Pipeline to Bootstrap the Evaluation of Retrieval-Augmented Generation for the Automation of Systematic Reviews in Computer Science",
+    "summary": "",
+    "authors": [
+      "Pierre Achkar",
+      "Tim Gollub",
+      "Arno Simons",
+      "Harrisen Scells",
+      "Maik Fröbe",
+      "Martin Potthast"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-01-01",
+    "updated": "2026-07-01",
+    "abs_url": "https://doi.org/10.18653/v1/2026.rag4reports-1.8",
+    "pdf_url": "",
+    "comment": "Association for Computational Linguistics"
+  },
+  {
+    "paper_id": "10.31224/5781",
+    "title": "Retrieval-Augmented Generation",
+    "summary": "Retrieval-augmented generation (RAG) is a hybrid architecture that combines the generative power of large language models (LLMs) with the factual reliability of information retrieval systems. Although the emergence of large language models (LLMs) has significantly improved the performance of natural language understanding and generation tasks. However, these models often suffer from information distortion, outdated information, and lack of transparency. Retrieval-augmented generation (RAG) addresses these limitations by introducing an external retrieval mechanism into the generation process. RAG systems follow the retrieve first, then generate paradigm, which retrieves relevant documents from knowledge sources and uses them as input to the language model. This approach enables the model to generate more accurate, solid, and timely responses. RAG has become an infrastructure for knowledge-intensive natural language processing (NLP) and LLM. In this review, we comprehensively review the basic architecture of RAG systems, analyze key components such as retrievers and generators, compare mainstream implementations, and evaluate their performance on various tasks. We also discuss challenges in the RAG pipeline, including latency, hallucinations, context filtering, and knowledge freshness. Finally, we highlight future research directions in terms of scalability, personalization, and integration with structured knowledge sources.",
+    "authors": [
+      "Charles Liu"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-11-10",
+    "updated": "2026-04-25",
+    "abs_url": "https://doi.org/10.31224/5781",
+    "pdf_url": "",
+    "comment": "Open Engineering Inc"
+  },
+  {
+    "paper_id": "10.2139/ssrn.5401755",
+    "title": "Oscillation Analysis Using Retrieval-Augmented Generation",
+    "summary": "",
+    "authors": [
+      "Abhijeet Singh",
+      "Mohammadhossein Modir Rousta",
+      "Biao Huang"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2025-01-01",
+    "updated": "2025-08-22",
+    "abs_url": "https://doi.org/10.2139/ssrn.5401755",
+    "pdf_url": "",
+    "comment": "Elsevier BV"
+  },
+  {
+    "paper_id": "10.7190/shu-thesis-00719",
+    "title": "Synthesising Summaries: A novel Retrieval-Augmented Generation-based pipeline for multi-document summarisation",
+    "summary": "The rapid growth of scientific literature in recent years has created a requirement for efficient methods to synthesise information from multiple related documents. This thesis addresses this challenge by developing and evaluating novel approaches to multi-document summarisation (MDS) of scientific papers, with a focus on hybrid and deep learning techniques leveraging both extractive and abstractive methods. The research explores the application of state-of-the-art large language models (LLMs), specifically Google's Gemma 2B and 7B models, to the task of scientific literature summarisation. A key innovative approach is the integration of Retrieval-Augmented Generation (RAG) techniques to enhance the summarisation process. The study employs a mixed-methods approach, combining quantitative evaluation metrics with qualitative human assessment and the recently developed novel LLM-as-judge methodology. A comprehensive literature review provides the theoretical foundation, covering the evolution of summarisation techniques, the emergence of transformer-based models, and recent advances in LLMs and related tools and techniques. The experimental design involves fine-tuning embedding models, optimising chunking strategies, and developing a RAG pipeline that integrates retrieval mechanisms with generative LLMs. Results demonstrate significant improvements in summary quality, coherence, and factual accuracy compared to baseline methods. The fine-tuned Gemma models, coupled with RAG techniques, show promise in handling the complexities of scientific text. The study also shows interesting trade-offs between model size and performance, with implications for resource-constrained applications. This research contributes to the field by advancing the state-of-the-art in scientific literature summarisation, providing insights into the effective application of LLMs to this area, and suggesting improved evaluation methodologies. The findings have potential implications for enhancing scientific communication, accelerating literature reviews, and improving access to scientific knowledge.",
+    "authors": [
+      "Martin Callaghan"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "",
+    "updated": "2025-11-12",
+    "abs_url": "https://doi.org/10.7190/shu-thesis-00719",
+    "pdf_url": "",
+    "comment": "Sheffield Hallam University"
+  },
+  {
+    "paper_id": "10.5121/csit.2026.1601307",
+    "title": "ADAPTIVE MULTI-STAGE VECTOR RETRIEVAL FOR RETRIEVAL-AUGMENTED GENERATION",
+    "summary": "Retrieval-Augmented Generation (RAG) is the standard for grounding Large Language Models (LLMs), but its parts' embeddings, lexical scoring, query expansion, reranking, and adaptive sizing do not always compose additively. Under default configurations, adding naïve hybrid retrieval with Reciprocal Rank Fusion degrades NDCG@10 by up to 5.6% on scientific corpora; temperature-sampled query expansion with a small LLM further degrades it by 16.8%. To address this, we propose the Adaptive Multi-Stage Vector Retrieval (AMSVR) framework, prioritising weighted, drift-resistant composition over uniform fusion. Rather than a one-sizefits-all system, AMSVR offers tailored configurations: AMSVR-Scientific (dense + tuned hybrid) peaks at NDCG@10 = 0.7570 on SciFact, while AMSVR-Full (seven stages) targets broader, noisier corpora where Recall@100 matters most. We evaluate on three BEIR benchmarks (SciFact, NFCorpus, FIQA), release an offline configuration-diagnostic tool, and provide a per-corpus recipe for selecting which stages to enable.",
+    "authors": [
+      "Samsudeen Alabi Bankole",
+      "Yakub Kayode Saheed"
+    ],
+    "categories": [],
+    "primary_category": "",
+    "published": "2026-07-16",
+    "updated": "2026-08-01",
+    "abs_url": "https://doi.org/10.5121/csit.2026.1601307",
+    "pdf_url": "",
+    "comment": "Academy and Industry Research Collaboration Center (AIRCC)"
+  }
+]
