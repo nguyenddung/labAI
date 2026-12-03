@@ -1,0 +1,40 @@
+service: day13-observability-lab
+window: 28d
+target_semantics: percent_of_measurement_windows_meeting_objective
+slis:
+  latency_p95_ms:
+    description: P95 end-to-end response latency
+    dashboard_panel: latency
+    aggregation: p95
+    operator: lte
+    objective: 3000
+    unit: ms
+    measurement_window_minutes: 5
+    target: 99.5
+  error_rate_pct:
+    description: Failed requests as a percentage of received requests
+    dashboard_panel: errors
+    aggregation: error_rate_pct
+    operator: lte
+    objective: 2
+    unit: percent
+    measurement_window_minutes: 5
+    target: 99.0
+  cost_per_hour_usd:
+    description: Total model cost in a rolling 60-minute window
+    dashboard_panel: cost
+    aggregation: total
+    operator: lte
+    objective: 2.5
+    unit: usd
+    measurement_window_minutes: 60
+    target: 100.0
+  quality_score_avg:
+    description: Mean response quality proxy score
+    dashboard_panel: quality
+    aggregation: mean
+    operator: gte
+    objective: 0.75
+    unit: score_0_to_1
+    measurement_window_minutes: 10
+    target: 95.0
