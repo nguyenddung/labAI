@@ -1,0 +1,7 @@
+# Upstream pins used for this workshop (do not git pull casually in class)
+# langgraph-101
+8980930e164769d0becef94b3fb921ddadba2b52
+# mcp-python-sdk
+a4f4ccd091138771535e17191123f20b30fda68e
+# a2a-samples
+6603ba3f2c31a7ef33e70b9d8b5b5f8be42ac9a3
