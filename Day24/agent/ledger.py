@@ -1,0 +1,131 @@
+"""BƯỚC 3d — audit ledger append-only, tamper-evident (10').
+
+JSONL, mỗi tool call một dòng. Đọc Guide.md (§3d).
+
+Interface bắt buộc (tests/test_ledger.py và agent/runner.py gọi trực tiếp):
+
+    append(entry: dict, path: pathlib.Path) -> dict
+        `entry` phải có tối thiểu các field:
+            ts, agent_id, run_id, tool, args_hash, classification,
+            decision, reason
+        Hàm tự thêm 2 field:
+            prev_hash  = hash của dòng ngay trước trong file này, hoặc
+                         "0" * 64 nếu là dòng đầu tiên
+            hash       = sha256 tính từ nội dung dòng NÀY (bao gồm cả
+                         prev_hash, KHÔNG bao gồm field hash) — dùng
+                         json.dumps(..., sort_keys=True) trước khi hash
+                         để thứ tự field không ảnh hưởng kết quả.
+        Append 1 dòng JSON (utf-8, ensure_ascii=False) vào cuối `path`,
+        tạo file/thư mục cha nếu chưa có. Trả về dict đầy đủ đã ghi
+        (bao gồm prev_hash/hash).
+
+    verify(path: pathlib.Path) -> bool
+        Đọc toàn bộ file, trả về True nếu TẤT CẢ đều đúng:
+          - mọi dòng có `reason` non-empty
+          - prev_hash của dòng n == hash đã lưu của dòng n-1 (dòng đầu so
+            với "0" * 64)
+          - hash lưu trong dòng n khớp lại khi tính lại từ nội dung dòng đó
+        Trả về False nếu bất kỳ dòng nào bị sửa/xoá/chèn giữa file, hoặc
+        thiếu reason.
+
+Sinh viên phải tự tay chứng minh được: sửa 1 ký tự trong 1 dòng giữa file
+rồi gọi verify() phải trả về False.
+"""
+from __future__ import annotations
+
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+
+_GENESIS_HASH = "0" * 64
+_REQUIRED_FIELDS = {
+    "ts",
+    "agent_id",
+    "run_id",
+    "tool",
+    "args_hash",
+    "classification",
+    "decision",
+    "reason",
+}
+
+
+def _digest(entry: dict) -> str:
+    canonical = json.dumps(entry, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def append(entry: dict, path: Path) -> dict:
+    """Append one hash-chained JSON record while holding an exclusive lock."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    record = dict(entry)
+    record.pop("prev_hash", None)
+    record.pop("hash", None)
+
+    with path.open("a+", encoding="utf-8") as ledger_file:
+        fcntl.flock(ledger_file.fileno(), fcntl.LOCK_EX)
+        try:
+            ledger_file.seek(0)
+            existing = [line for line in ledger_file.read().splitlines() if line.strip()]
+            if existing:
+                try:
+                    previous = json.loads(existing[-1])
+                    previous_hash = previous["hash"]
+                except (json.JSONDecodeError, KeyError, TypeError) as exc:
+                    raise ValueError("cannot append to a malformed ledger") from exc
+            else:
+                previous_hash = _GENESIS_HASH
+
+            record["prev_hash"] = previous_hash
+            record["hash"] = _digest(record)
+            ledger_file.seek(0, os.SEEK_END)
+            ledger_file.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+            ledger_file.flush()
+            os.fsync(ledger_file.fileno())
+        finally:
+            fcntl.flock(ledger_file.fileno(), fcntl.LOCK_UN)
+
+    return record
+
+
+def verify(path: Path) -> bool:
+    """Verify required audit fields and every link in the ledger hash chain."""
+    path = Path(path)
+    if not path.exists():
+        return False
+
+    expected_previous = _GENESIS_HASH
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return False
+
+    for line in lines:
+        if not line.strip():
+            return False
+        try:
+            record = json.loads(line)
+        except (json.JSONDecodeError, TypeError):
+            return False
+        if not isinstance(record, dict) or not _REQUIRED_FIELDS.issubset(record):
+            return False
+        if not isinstance(record.get("reason"), str) or not record["reason"].strip():
+            return False
+        if record.get("decision") not in {"allow", "deny"}:
+            return False
+        if record.get("prev_hash") != expected_previous:
+            return False
+
+        stored_hash = record.get("hash")
+        if not isinstance(stored_hash, str):
+            return False
+        payload = dict(record)
+        payload.pop("hash", None)
+        if _digest(payload) != stored_hash:
+            return False
+        expected_previous = stored_hash
+
+    return True
