@@ -1,0 +1,34 @@
+{
+  "project": "K3 Day 09 Multi-Agent E-commerce Dispute Resolution",
+  "policy_version": "EC_POLICY_V2",
+  "model": {
+    "name": "gpt-4o-mini",
+    "parameter_size": "not_publicly_disclosed",
+    "parameter_limit_status": "unverified",
+    "api": "OpenAI Responses API",
+    "used_in_this_run": false
+  },
+  "framework": "custom-python-multi-agent + OpenAI Responses API",
+  "runtime": {
+    "language": "Python",
+    "python_version": "3.13.5",
+    "executable": "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "operating_system": "Windows-11-10.0.26200-SP0"
+  },
+  "run": {
+    "started_at": "2026-08-05T08:13:44.683008+00:00",
+    "finished_at": "2026-08-05T08:13:45.875647+00:00",
+    "input_count": 50,
+    "output_count": 50,
+    "failure_count": 0,
+    "issue_counts": {
+      "canceled_order_paid": 8,
+      "late_delivery_logistics": 10,
+      "late_delivery_seller": 10,
+      "unavailable_order_paid": 6,
+      "unsupported_late_claim": 8,
+      "valid_split_payment": 8
+    },
+    "failures": []
+  }
+}
