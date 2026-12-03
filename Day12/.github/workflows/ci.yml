@@ -1,0 +1,71 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test CP1-CP4
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run automated tests
+        env:
+          API_TOKEN: ci-dummy
+          REDIS_URL: fake://
+        run: >-
+          python -m pytest tests/
+          --ignore=tests/test_cp5.py
+          --ignore=tests/test_bonus_cicd.py
+          -m "not docker"
+
+  build:
+    name: Build Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+      - name: Build production image
+        run: docker build -t day12-chat:multi .
+      - name: Verify production image size
+        run: docker images day12-chat:multi --format "multi-stage {{.Size}}"
+
+  deploy:
+    name: Deploy to Railway
+    needs: [test, build]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+      - name: Install Railway CLI
+        if: env.RAILWAY_TOKEN != ''
+        run: npm install --global @railway/cli
+      - name: Deploy
+        if: env.RAILWAY_TOKEN != ''
+        run: railway up --service day12-chat --detach
+      - name: Explain skipped deployment
+        if: env.RAILWAY_TOKEN == ''
+        run: echo "Deployment skipped because RAILWAY_TOKEN is not configured."
+      - name: Smoke test
+        if: env.RAILWAY_TOKEN != '' && env.PUBLIC_URL != ''
+        run: |
+          sleep 45
+          curl --fail --show-error --silent "${PUBLIC_URL}/healthz"
