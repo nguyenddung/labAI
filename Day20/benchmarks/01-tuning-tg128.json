@@ -1,0 +1,33 @@
+{
+  "metric": "tg128",
+  "cores": {
+    "physical": 16,
+    "logical": 22
+  },
+  "rows": [
+    {
+      "threads": 1,
+      "tok_s": 17.89
+    },
+    {
+      "threads": 8,
+      "tok_s": 39.35
+    },
+    {
+      "threads": 16,
+      "tok_s": 34.97
+    },
+    {
+      "threads": 22,
+      "tok_s": 26.21
+    },
+    {
+      "threads": 44,
+      "tok_s": 16.9
+    }
+  ],
+  "best": {
+    "threads": 8,
+    "tok_s": 39.35
+  }
+}
