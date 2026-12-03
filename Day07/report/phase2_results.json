@@ -1,0 +1,800 @@
+{
+  "provider": "local",
+  "backend": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "document_count": 6,
+  "benchmark_count": 5,
+  "baseline": {
+    "shopee-return-eligibility": {
+      "fixed_size": {
+        "count": 4,
+        "avg_length": 335.0
+      },
+      "by_sentences": {
+        "count": 3,
+        "avg_length": 395.0
+      },
+      "recursive": {
+        "count": 5,
+        "avg_length": 236.6
+      }
+    },
+    "shopee-return-shipping-fees": {
+      "fixed_size": {
+        "count": 4,
+        "avg_length": 341.0
+      },
+      "by_sentences": {
+        "count": 3,
+        "avg_length": 403.0
+      },
+      "recursive": {
+        "count": 5,
+        "avg_length": 241.2
+      }
+    },
+    "tiktok-inconsistent-promotion": {
+      "fixed_size": {
+        "count": 3,
+        "avg_length": 372.33
+      },
+      "by_sentences": {
+        "count": 2,
+        "avg_length": 506.5
+      },
+      "recursive": {
+        "count": 4,
+        "avg_length": 252.75
+      }
+    }
+  },
+  "strategies": [
+    {
+      "member": "Nguyễn Đức Dũng",
+      "student_id": "2A202601096",
+      "strategy": "fixed_500_overlap_50",
+      "chunk_count": 18,
+      "avg_chunk_length": 415.0,
+      "hit_at_1": 5,
+      "hit_at_3": 5,
+      "mrr": 1.0,
+      "score": 10,
+      "queries": [
+        {
+          "id": "q1",
+          "query": "Thời hạn yêu cầu trả hàng Shopee đối với đơn thông thường và thực phẩm tươi sống hoặc đông lạnh là bao lâu?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Đơn thực phẩm tươi sống và đông lạnh phải được gửi yêu cầu trong vòng 24 giờ từ khi đơn được cập nhật giao thành công, trừ lý do chưa nhận được hàng. Nếu hàng nhận được khác mô tả, hư hỏng hoặc có vấn đề, người mua có thể từ chối nhận khi đồng kiểm đối với đơn được hỗ trợ đồng kiểm, hoặc gửi yêu cầu trả hàng và hoàn tiền sau khi nhận hàng. Nếu không đồng ý với quyết định hoàn tiền, chưa nhận được hàng hoàn trả, hoặc hàng hoàn trả không đủ điều kiện, hư hỏng hay mất mát, người bán cần phản hồi trong vòng 02 ngày lịch kể từ khi nhận thông báo của Shopee, trừ khi Shopee quy định thời hạn khác. # Điều kiện và thời hạn yêu cầu trả hàng Shopee Người bán chịu chi phí vận chuyển chiều hoàn trả đối với yêu cầu được Shopee chấp thuậ Shopee chưa hỗ trợ yêu cầu đổi hàng. Đơn do người bán tự vận chuyển có thời hạn 15 ngày từ lúc người mua bấm “Đã nhận được hàng”, hoặc 20 ngày từ lúc đơn được cập nhật “Lấy hàng thành công” nếu người mua không bấm xác nhận. ## Thời hạn gửi yêu cầu Các đơn hàng khác có thời hạn 15 ngày từ lúc được cập nhật giao hàng thành công. Các lý do gồm chưa nhận được hàng, thiếu hàng hoặc phụ kiện, người bán gửi sai hàng, hàng bể vỡ, rò rỉ, hàng lỗi không hoạt động, khác rõ ràng với mô tả, có dấu hiệu đã qua sử Hết thời gian này mà không có phản hồi, Shopee có thể hiểu rằng người bán đồng ý với quyết định xử lý. Đơn do người bán tự vận c do chưa nhận được hàng.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-return-eligibility",
+              "chunk_index": 0,
+              "score": 0.70585,
+              "preview": "# Điều kiện và thời hạn yêu cầu trả hàng Shopee ## Nguyên tắc chung Shopee chưa hỗ trợ yêu cầu đổi hàng. Nếu hàng nhận được khác mô tả, hư hỏng hoặc có vấn đề, người mua có thể từ "
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-return-eligibility",
+              "chunk_index": 1,
+              "score": 0.610115,
+              "preview": "do chưa nhận được hàng. Đơn do người bán tự vận chuyển có thời hạn 15 ngày từ lúc người mua bấm “Đã nhận được hàng”, hoặc 20 ngày từ lúc đơn được cập nhật “Lấy hàng thành công” nếu"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 1,
+              "score": 0.579061,
+              "preview": ". ## Phản hồi của người bán Nếu không đồng ý với quyết định hoàn tiền, chưa nhận được hàng hoàn trả, hoặc hàng hoàn trả không đủ điều kiện, hư hỏng hay mất mát, người bán cần phản "
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "query": "Người mua phải đóng gói và cung cấp bằng chứng gì khi hoàn trả sản phẩm Shopee?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Người mua cũng phải quay video hoặc chụp ảnh sản phẩm khi nhận và trong lúc đóng gói hàng hoàn trả để làm bằng chứng đối chiếu hoặc khiếu nại. Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. trả toàn bộ sản phẩm trong đơn và được Shopee hoặc người bán đồng ý hoàn đầy đủ giá trị đã thanh toán, phí vận chuyển ban đầu được hoàn lại. iều hoàn trả đối với yêu cầu được Shopee chấp thuận mà không do lỗi của người mua hay đơn vị vận chuyển, đơn giao không thành công và một số trường hợp ngoại lệ do Shopee quyết định. Với đơn không thuộc Shopee Mall, khoản hỗ trợ được hoàn bằng Shopee Xu khi yêu cầu được chấp nhận và đáp ứng điều kiện: 25.000 Xu nếu địa chỉ cùng tỉnh hoặc # Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả Kiện trả cần có toàn bộ phụ kiện đi kèm, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu có; sản phẩm phải còn nguyên vẹn như khi nhận. Một số tình huống như hoàn tiền ngay không cần trả hàng hoặc người mua tự sắp xếp việc trả hàng được xử lý theo quy định riêng của chính sách. Nếu chỉ yêu cầu trả một số sản phẩm trong đơn, phí vận chuyển ban đầu không được hoàn lại. Với đơn Shopee Mall, Shopee hoàn lại phí tự sắp xếp sau khi yêu cầu được chấp nhận. ## Phản hồi của người bán Nếu không đồng ý với > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved_at`; khi áp dụng thực tế phải đối chiếu trang chính sách gốc.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 0,
+              "score": 0.755347,
+              "preview": "# Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn"
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 2,
+              "score": 0.709144,
+              "preview": "iều hoàn trả đối với yêu cầu được Shopee chấp thuận mà không do lỗi của người mua hay đơn vị vận chuyển, đơn giao không thành công và một số trường hợp ngoại lệ do Shopee quyết địn"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-return-shipping-fees",
+              "chunk_index": 1,
+              "score": 0.691481,
+              "preview": "trả toàn bộ sản phẩm trong đơn và được Shopee hoặc người bán đồng ý hoàn đầy đủ giá trị đã thanh toán, phí vận chuyển ban đầu được hoàn lại. Nếu chỉ yêu cầu trả một số sản phẩm tro"
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "query": "Phí vận chuyển ban đầu được xử lý thế nào khi trả toàn bộ sản phẩm so với chỉ trả một số sản phẩm trong đơn Shopee?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "trả toàn bộ sản phẩm trong đơn và được Shopee hoặc người bán đồng ý hoàn đầy đủ giá trị đã thanh toán, phí vận chuyển ban đầu được hoàn lại. Nếu chỉ yêu cầu trả một số sản phẩm trong đơn, phí vận chuyển ban đầu không được hoàn lại. Nếu người mua yêu cầu trả toàn bộ sản phẩm trong đơn và được Shopee hoặ Người mua có thể chọn đơn vị vận chuyển đến lấy hàng hoặc trả hàng tại bưu cục; hai hình thức này được miễn phí trả hàng theo hướng dẫn trên ứng dụng. Nếu tự sắp xếp, người mua phải thanh toán trước phí gửi, lưu hóa đơn và cung cấp đầy đủ mã vận đơn, số điện thoại cùng địa chỉ người nhận; kiện hàng không được gửi thu hộ. Với đơn không thuộc Shopee Mall, khoản hỗ trợ được hoàn bằng Shopee Xu khi yêu cầu được chấp nhận và đáp ứng điều kiện: 25.000 Xu nếu địa chỉ cùng tỉnh hoặc Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn bộ phụ kiện đi kèm, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu có; sản phẩm phải còn nguyên vẹn như khi nhận. Với đơn Shopee Mall, Shopee hoàn lại phí tự sắp xếp sau khi yêu cầu được chấp nhận. ## Phí vận chuyển ban đầu ## Yêu cầu đối với sản phẩm hoàn trả # Phương thức gửi hàng hoàn trả và phí hoàn trả Shopee Người mua cũng phải quay video hoặc chụp ảnh sản phẩm khi nhận và trong lúc đóng gói hàng hoàn trả để làm bằng chứng đối chiếu hoặc khiếu nại. # Chính sách trả hàng và hoàn tiền Shopee ## Hỗ trợ phí tự sắp xếp ## Hình thức gửi trả ## Phản hồi của người bán Nếu không đồng ý với",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-return-shipping-fees",
+              "chunk_index": 1,
+              "score": 0.706226,
+              "preview": "trả toàn bộ sản phẩm trong đơn và được Shopee hoặc người bán đồng ý hoàn đầy đủ giá trị đã thanh toán, phí vận chuyển ban đầu được hoàn lại. Nếu chỉ yêu cầu trả một số sản phẩm tro"
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-return-shipping-fees",
+              "chunk_index": 0,
+              "score": 0.653989,
+              "preview": "# Phương thức gửi hàng hoàn trả và phí hoàn trả Shopee ## Hình thức gửi trả Người mua có thể chọn đơn vị vận chuyển đến lấy hàng hoặc trả hàng tại bưu cục; hai hình thức này được m"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 0,
+              "score": 0.647,
+              "preview": "# Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn"
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "query": "TikTok Shop phân biệt sản phẩm bị cấm và sản phẩm không được hỗ trợ như thế nào?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "# Sản phẩm bị cấm và không được hỗ trợ trên TikTok Shop Sản phẩm không được hỗ trợ là sản phẩm TikTok Shop không cho phép bán trên nền tảng, ngay cả khi người bán có thể có đủ điều kiện hoặc chứng nhận để bán hợp pháp tại Việt Nam. TikTok Shop có quyền đánh giá tính phù hợp của bài niêm yết và có thể gỡ sản phẩm bị cấm, có khả năng bất hợp pháp hoặc không phù hợp. dung giới thiệu sản phẩm bị cấm hoặc không được hỗ trợ không được phép đăng. Người bán không được niêm yết các sản phẩm bất hợp pháp, không đáp ứng quy định, chứng nhận, tiêu chuẩn kỹ thuật hoặc bị cơ quan có thẩm quyền xá TikTok Shop cũng không cho phép nội dung chứa hoặc khuyến khích hoạt động bất hợp pháp, xâm phạm quyền sở hữu trí tuệ hoặc quyền cá nhân, và các hoạt động cờ bạc không phù hợp chính sách. ## Phân biệt hai nhóm sản phẩm Sản phẩm bị cấm là sản phẩm bị pháp luật Việt Nam cấm bán. Sản phẩm bị hạn chế chỉ được quảng bá khi người bán đã có phê duyệt bổ sung theo yêu cầu. Nhóm này còn bao gồm hàng không được nhập khẩu hợp pháp, hàng giả, hàng gian lận hoặc hàng xâm phạm quyền sở hữu trí tuệ. Nội dung tạo bởi AI chỉ được dùng khi tuân thủ Tiêu chuẩn Cộng đồng, chính sách nội dung và yêu cầu gắn nhãn AIGC áp dụng. êu chuẩn kỹ thuật hoặc bị cơ quan có thẩm quyền xác định là không an toàn. Nếu cho rằng biện pháp thực thi được áp dụng nhầm, người bán có thể khiếu nại qua Seller Center theo hướng dẫn của nền tảng.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "tiktok-prohibited-products",
+              "chunk_index": 0,
+              "score": 0.837332,
+              "preview": "# Sản phẩm bị cấm và không được hỗ trợ trên TikTok Shop ## Phân biệt hai nhóm sản phẩm Sản phẩm bị cấm là sản phẩm bị pháp luật Việt Nam cấm bán. Sản phẩm không được hỗ trợ là sản "
+            },
+            {
+              "rank": 2,
+              "doc_id": "tiktok-content-policy",
+              "chunk_index": 1,
+              "score": 0.789677,
+              "preview": "dung giới thiệu sản phẩm bị cấm hoặc không được hỗ trợ không được phép đăng. Sản phẩm bị hạn chế chỉ được quảng bá khi người bán đã có phê duyệt bổ sung theo yêu cầu. TikTok Shop c"
+            },
+            {
+              "rank": 3,
+              "doc_id": "tiktok-prohibited-products",
+              "chunk_index": 1,
+              "score": 0.73141,
+              "preview": "êu chuẩn kỹ thuật hoặc bị cơ quan có thẩm quyền xác định là không an toàn. Nhóm này còn bao gồm hàng không được nhập khẩu hợp pháp, hàng giả, hàng gian lận hoặc hàng xâm phạm quyền"
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "query": "Trong tài liệu dành cho người bán, nội dung mô tả sản phẩm do AI tạo phải đáp ứng yêu cầu gì?",
+          "metadata_filter": {
+            "customer_role": "seller"
+          },
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Nội dung mô tả sản phẩm do AI tạo phải phản ánh chính xác sản phẩm thực tế được bán và trùng khớp với bài niêm yết về các thuộc tính như hình thức, tính năng, màu sắc và kích thước. Sản phẩm bị hạn chế chỉ được quảng bá khi người bán đã có phê duyệt bổ sung theo yêu cầu. Nội dung tạo bởi AI chỉ được dùng khi tuân thủ Tiêu chuẩn Cộng đồng, chính sách nội dung và yêu cầu gắn nhãn AIGC áp dụng. Quảng bá sản phẩm không nhất quán xảy ra khi sản phẩm được hiển thị hoặc quảng bá trong video ngắn không trùng khớp với sản phẩm được đăng bán trên TikTok Shop. TikTok Shop có quyền đánh giá tính phù hợp của bài niêm yết và có thể gỡ sản phẩm bị cấm, có khả năng bất hợp pháp hoặc không phù hợp. Nếu cho rằng biện pháp thực thi được áp dụng nhầm, người bán có thể khiếu nại qua Seller Center theo hướng dẫn của nền tảng. dung giới thiệu sản phẩm bị cấm hoặc không được hỗ trợ không được phép đăng. TikTok Shop cũng không cho phép nội dung chứa hoặc khuyến khích hoạt động bất hợp pháp, xâm phạm quyền sở hữu trí tuệ hoặc quyền cá nhân, và các hoạt động cờ bạc không phù hợp chính sách. # Tránh quảng bá sản phẩm không nhất quán trên TikTok Shop Sự khác biệt có thể gây hiểu lầm cho người mua và dẫn đến vi phạm chính sách. > Bản tóm lược phục vụ benchmark tại thời Nhóm này còn bao gồm hàng không được nhập khẩu hợp pháp, hàng giả, hàng gian lận hoặc hàng xâm phạm quyền sở hữu trí tuệ. > Bản tóm lược phục",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "tiktok-inconsistent-promotion",
+              "chunk_index": 0,
+              "score": 0.551337,
+              "preview": "# Tránh quảng bá sản phẩm không nhất quán trên TikTok Shop ## Khái niệm Quảng bá sản phẩm không nhất quán xảy ra khi sản phẩm được hiển thị hoặc quảng bá trong video ngắn không trù"
+            },
+            {
+              "rank": 2,
+              "doc_id": "tiktok-prohibited-products",
+              "chunk_index": 1,
+              "score": 0.506658,
+              "preview": "êu chuẩn kỹ thuật hoặc bị cơ quan có thẩm quyền xác định là không an toàn. Nhóm này còn bao gồm hàng không được nhập khẩu hợp pháp, hàng giả, hàng gian lận hoặc hàng xâm phạm quyền"
+            },
+            {
+              "rank": 3,
+              "doc_id": "tiktok-content-policy",
+              "chunk_index": 1,
+              "score": 0.48516,
+              "preview": "dung giới thiệu sản phẩm bị cấm hoặc không được hỗ trợ không được phép đăng. Sản phẩm bị hạn chế chỉ được quảng bá khi người bán đã có phê duyệt bổ sung theo yêu cầu. TikTok Shop c"
+            }
+          ]
+        }
+      ],
+      "filter_comparison_q5": {
+        "unfiltered_doc_ids": [
+          "tiktok-inconsistent-promotion",
+          "tiktok-prohibited-products",
+          "tiktok-content-policy"
+        ],
+        "filtered_doc_ids": [
+          "tiktok-inconsistent-promotion",
+          "tiktok-prohibited-products",
+          "tiktok-content-policy"
+        ]
+      }
+    },
+    {
+      "member": "Nguyễn Châu Thanh",
+      "student_id": "2A202601382",
+      "strategy": "recursive_450",
+      "chunk_count": 22,
+      "avg_chunk_length": 310.82,
+      "hit_at_1": 5,
+      "hit_at_3": 5,
+      "mrr": 1.0,
+      "score": 10,
+      "queries": [
+        {
+          "id": "q1",
+          "query": "Thời hạn yêu cầu trả hàng Shopee đối với đơn thông thường và thực phẩm tươi sống hoặc đông lạnh là bao lâu?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Đơn thực phẩm tươi sống và đông lạnh phải được gửi yêu cầu trong vòng 24 giờ từ khi đơn được cập nhật giao thành công, trừ lý do chưa nhận được hàng. Nếu không đồng ý với quyết định hoàn tiền, chưa nhận được hàng hoàn trả, hoặc hàng hoàn trả không đủ điều kiện, hư hỏng hay mất mát, người bán cần phản hồi trong vòng 02 ngày lịch kể từ khi nhận thông báo của Shopee, trừ khi Shopee quy định thời hạn khác. Với đơn không thuộc Shopee Mall, khoản hỗ trợ được hoàn bằng Shopee Xu khi yêu cầu được chấp nhận và đáp ứng điều kiện: 25.000 Xu nếu địa chỉ cùng tỉnh hoặc thành phố với người bán, và 40.000 Xu nếu khác tỉnh hoặc thành phố. Đơn do người bán tự vận chuyển có thời hạn 15 ngày từ lúc người mua bấm “Đã nhận được hàng”, hoặc 20 ngày từ lúc đơn được cập nhật “Lấy hàng thành công” nếu người mua không bấm xác nhận. Với đơn Shopee Mall, Shopee hoàn lại phí tự sắp xếp sau khi yêu cầu được chấp nhận. Các đơn hàng khác có thời hạn 15 ngày từ lúc được cập nhật giao hàng thành công. Hết thời gian này mà không có phản hồi, Shopee có thể hiểu rằng người bán đồng ý với quyết định xử lý. Thời gian hỗ trợ nêu trên trang là 3–5 ngày làm việc, không tính ngày nghỉ.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-return-eligibility",
+              "chunk_index": 1,
+              "score": 0.76979,
+              "preview": "Đơn thực phẩm tươi sống và đông lạnh phải được gửi yêu cầu trong vòng 24 giờ từ khi đơn được cập nhật giao thành công, trừ lý do chưa nhận được hàng. Đơn do người bán tự vận chuyển"
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-return-shipping-fees",
+              "chunk_index": 2,
+              "score": 0.610278,
+              "preview": "Với đơn Shopee Mall, Shopee hoàn lại phí tự sắp xếp sau khi yêu cầu được chấp nhận. Với đơn không thuộc Shopee Mall, khoản hỗ trợ được hoàn bằng Shopee Xu khi yêu cầu được chấp nhậ"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 2,
+              "score": 0.602561,
+              "preview": "Nếu không đồng ý với quyết định hoàn tiền, chưa nhận được hàng hoàn trả, hoặc hàng hoàn trả không đủ điều kiện, hư hỏng hay mất mát, người bán cần phản hồi trong vòng 02 ngày lịch "
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "query": "Người mua phải đóng gói và cung cấp bằng chứng gì khi hoàn trả sản phẩm Shopee?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Người mua cũng phải quay video hoặc chụp ảnh sản phẩm khi nhận và trong lúc đóng gói hàng hoàn trả để làm bằng chứng đối chiếu hoặc khiếu nại. Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn bộ phụ kiện đi kèm, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu có; sản phẩm phải còn nguyên vẹn như khi nhận. # Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả Sản phẩm thuộc danh sách hạn chế trả hàng sẽ được Shopee xem xét theo từng khiếu nại. Các lý do gồm chưa nhận được hàng, thiếu hàng hoặc phụ kiện, người bán gửi sai hàng, hàng bể vỡ, rò rỉ, hàng lỗi không hoạt động, khác rõ ràng với mô tả, có dấu hiệu đã qua sử dụng hoặc có dấu hiệu giả nhái. ## Phản hồi của người bán > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved_at`; khi tạo yêu cầu thực tế phải đối chiếu trang trợ giúp gốc.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 1,
+              "score": 0.787253,
+              "preview": "Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn bộ phụ kiện đi kèm, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu"
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 0,
+              "score": 0.721129,
+              "preview": "# Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-return-eligibility",
+              "chunk_index": 2,
+              "score": 0.689069,
+              "preview": "Các lý do gồm chưa nhận được hàng, thiếu hàng hoặc phụ kiện, người bán gửi sai hàng, hàng bể vỡ, rò rỉ, hàng lỗi không hoạt động, khác rõ ràng với mô tả, có dấu hiệu đã qua sử dụng"
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "query": "Phí vận chuyển ban đầu được xử lý thế nào khi trả toàn bộ sản phẩm so với chỉ trả một số sản phẩm trong đơn Shopee?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Nếu người mua yêu cầu trả toàn bộ sản phẩm trong đơn và được Shopee hoặc người bán đồng ý hoàn đầy đủ giá trị đã thanh toán, phí vận chuyển ban đầu được hoàn lại. Nếu chỉ yêu cầu trả một số sản phẩm trong đơn, phí vận chuyển ban đầu không được hoàn lại. Người bán chịu chi phí vận chuyển chiều hoàn trả đối với yêu cầu được Shopee chấp thuận mà không do lỗi của người mua hay đơn vị vận chuyển, đơn giao không thành công và một số trường hợp ngoại lệ do Shopee quyết định. Một số tình huống như hoàn tiền ngay không cần trả hàng hoặc người mua tự sắp xếp việc trả hàng được xử lý theo quy định riêng của chính sách. Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn bộ phụ kiện đi kèm, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu có; sản phẩm phải còn nguyên vẹn như khi nhận. Người mua cũng phải quay video hoặc chụp ảnh sản phẩm khi nhận và trong lúc đóng gói hàng hoàn trả để làm bằng chứng đối chiếu hoặc khiếu nại. ## Hỗ trợ phí tự sắp xếp ## Phản hồi của người bán",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-return-shipping-fees",
+              "chunk_index": 1,
+              "score": 0.774922,
+              "preview": "Nếu người mua yêu cầu trả toàn bộ sản phẩm trong đơn và được Shopee hoặc người bán đồng ý hoàn đầy đủ giá trị đã thanh toán, phí vận chuyển ban đầu được hoàn lại. Nếu chỉ yêu cầu t"
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 3,
+              "score": 0.717221,
+              "preview": "Người bán chịu chi phí vận chuyển chiều hoàn trả đối với yêu cầu được Shopee chấp thuận mà không do lỗi của người mua hay đơn vị vận chuyển, đơn giao không thành công và một số trư"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 1,
+              "score": 0.68943,
+              "preview": "Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn bộ phụ kiện đi kèm, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu"
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "query": "TikTok Shop phân biệt sản phẩm bị cấm và sản phẩm không được hỗ trợ như thế nào?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "# Sản phẩm bị cấm và không được hỗ trợ trên TikTok Shop Sản phẩm không được hỗ trợ là sản phẩm TikTok Shop không cho phép bán trên nền tảng, ngay cả khi người bán có thể có đủ điều kiện hoặc chứng nhận để bán hợp pháp tại Việt Nam. TikTok Shop có quyền đánh giá tính phù hợp của bài niêm yết và có thể gỡ sản phẩm bị cấm, có khả năng bất hợp pháp hoặc không phù hợp. Nội dung giới thiệu sản phẩm bị cấm hoặc không được hỗ trợ không được phép đăng. ## Phân biệt hai nhóm sản phẩm Sản phẩm bị cấm là sản phẩm bị pháp luật Việt Nam cấm bán. Sản phẩm xuất hiện trong nội dung phải tuân thủ pháp luật địa phương, quy định áp dụng và Tiêu chuẩn Cộng đồng TikTok. Sản phẩm bị hạn chế chỉ được quảng bá khi người bán đã có phê duyệt bổ sung theo yêu cầu. > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved_at`; danh mục chi tiết có thể thay đổi và phải được kiểm tra lại trên nguồn gốc. Nếu cho rằng biện pháp thực thi được áp dụng nhầm, người bán có thể khiếu nại qua Seller Center theo hướng dẫn của nền tảng.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "tiktok-prohibited-products",
+              "chunk_index": 0,
+              "score": 0.827686,
+              "preview": "# Sản phẩm bị cấm và không được hỗ trợ trên TikTok Shop ## Phân biệt hai nhóm sản phẩm Sản phẩm bị cấm là sản phẩm bị pháp luật Việt Nam cấm bán. Sản phẩm không được hỗ trợ là sản "
+            },
+            {
+              "rank": 2,
+              "doc_id": "tiktok-content-policy",
+              "chunk_index": 1,
+              "score": 0.768802,
+              "preview": "Sản phẩm xuất hiện trong nội dung phải tuân thủ pháp luật địa phương, quy định áp dụng và Tiêu chuẩn Cộng đồng TikTok. Nội dung giới thiệu sản phẩm bị cấm hoặc không được hỗ trợ kh"
+            },
+            {
+              "rank": 3,
+              "doc_id": "tiktok-prohibited-products",
+              "chunk_index": 2,
+              "score": 0.744121,
+              "preview": "TikTok Shop có quyền đánh giá tính phù hợp của bài niêm yết và có thể gỡ sản phẩm bị cấm, có khả năng bất hợp pháp hoặc không phù hợp. Nếu cho rằng biện pháp thực thi được áp dụng "
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "query": "Trong tài liệu dành cho người bán, nội dung mô tả sản phẩm do AI tạo phải đáp ứng yêu cầu gì?",
+          "metadata_filter": {
+            "customer_role": "seller"
+          },
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Nội dung mô tả sản phẩm do AI tạo phải phản ánh chính xác sản phẩm thực tế được bán và trùng khớp với bài niêm yết về các thuộc tính như hình thức, tính năng, màu sắc và kích thước. Người tạo nội dung cần mô tả trung thực tính năng, chất liệu và chức năng, đồng thời kiểm tra để mọi thuộc tính hiển thị khớp hoàn toàn với bài niêm yết trước khi đăng. Ví dụ vi phạm gồm video hiển thị gói ba áo nhưng bài bán chỉ có một áo; video có áo hoodie khóa kéo nhưng sản phẩm niêm yết không có khóa; nguồn gốc, chất liệu hoặc kích thước trong nội dung khác bài bán. Nội dung tạo bởi AI chỉ được dùng khi tuân thủ Tiêu chuẩn Cộng đồng, chính sách nội dung và yêu cầu gắn nhãn AIGC áp dụng. > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved_at`; phải kiểm tra nguồn gốc trước khi xuất bản nội dung thương mại. TikTok Shop cũng không cho phép nội dung chứa hoặc khuyến khích hoạt động bất hợp pháp, xâm phạm quyền sở hữu trí tuệ hoặc quyền cá nhân, và các hoạt động cờ bạc không phù hợp chính sách.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "tiktok-inconsistent-promotion",
+              "chunk_index": 1,
+              "score": 0.819917,
+              "preview": "Nội dung mô tả sản phẩm do AI tạo phải phản ánh chính xác sản phẩm thực tế được bán và trùng khớp với bài niêm yết về các thuộc tính như hình thức, tính năng, màu sắc và kích thước"
+            },
+            {
+              "rank": 2,
+              "doc_id": "tiktok-content-policy",
+              "chunk_index": 2,
+              "score": 0.487203,
+              "preview": "TikTok Shop cũng không cho phép nội dung chứa hoặc khuyến khích hoạt động bất hợp pháp, xâm phạm quyền sở hữu trí tuệ hoặc quyền cá nhân, và các hoạt động cờ bạc không phù hợp chín"
+            },
+            {
+              "rank": 3,
+              "doc_id": "tiktok-inconsistent-promotion",
+              "chunk_index": 2,
+              "score": 0.467769,
+              "preview": "Ví dụ vi phạm gồm video hiển thị gói ba áo nhưng bài bán chỉ có một áo; video có áo hoodie khóa kéo nhưng sản phẩm niêm yết không có khóa; nguồn gốc, chất liệu hoặc kích thước tron"
+            }
+          ]
+        }
+      ],
+      "filter_comparison_q5": {
+        "unfiltered_doc_ids": [
+          "tiktok-inconsistent-promotion",
+          "shopee-returns-policy",
+          "tiktok-content-policy"
+        ],
+        "filtered_doc_ids": [
+          "tiktok-inconsistent-promotion",
+          "tiktok-content-policy",
+          "tiktok-inconsistent-promotion"
+        ]
+      }
+    },
+    {
+      "member": "Phan Văn Tình",
+      "student_id": "2A202601430",
+      "strategy": "sentences_2",
+      "chunk_count": 23,
+      "avg_chunk_length": 297.17,
+      "hit_at_1": 4,
+      "hit_at_3": 5,
+      "mrr": 0.9,
+      "score": 9,
+      "queries": [
+        {
+          "id": "q1",
+          "query": "Thời hạn yêu cầu trả hàng Shopee đối với đơn thông thường và thực phẩm tươi sống hoặc đông lạnh là bao lâu?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Đơn thực phẩm tươi sống và đông lạnh phải được gửi yêu cầu trong vòng 24 giờ từ khi đơn được cập nhật giao thành công, trừ lý do chưa nhận được hàng. Nếu không đồng ý với quyết định hoàn tiền, chưa nhận được hàng hoàn trả, hoặc hàng hoàn trả không đủ điều kiện, hư hỏng hay mất mát, người bán cần phản hồi trong vòng 02 ngày lịch kể từ khi nhận thông báo của Shopee, trừ khi Shopee quy định thời hạn khác. Người mua cũng phải quay video hoặc chụp ảnh sản phẩm khi nhận và trong lúc đóng gói hàng hoàn trả để làm bằng chứng đối chiếu hoặc khiếu nại. ## Yêu cầu đối với sản phẩm hoàn trả Đơn do người bán tự vận chuyển có thời hạn 15 ngày từ lúc người mua bấm “Đã nhận được hàng”, hoặc 20 ngày từ lúc đơn được cập nhật “Lấy hàng thành công” nếu người mua không bấm xác nhận. ## Thời hạn gửi yêu cầu # Chính sách trả hàng và hoàn tiền Shopee Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn bộ phụ kiện đi kèm, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu có; sản phẩm phải còn nguyên vẹn như khi nhận.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-return-eligibility",
+              "chunk_index": 1,
+              "score": 0.7829,
+              "preview": "## Thời hạn gửi yêu cầu Đơn thực phẩm tươi sống và đông lạnh phải được gửi yêu cầu trong vòng 24 giờ từ khi đơn được cập nhật giao thành công, trừ lý do chưa nhận được hàng. Đơn do"
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 0,
+              "score": 0.514215,
+              "preview": "# Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 1,
+              "score": 0.507013,
+              "preview": "Người mua cũng phải quay video hoặc chụp ảnh sản phẩm khi nhận và trong lúc đóng gói hàng hoàn trả để làm bằng chứng đối chiếu hoặc khiếu nại. ## Phản hồi của người bán Nếu không đ"
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "query": "Người mua phải đóng gói và cung cấp bằng chứng gì khi hoàn trả sản phẩm Shopee?",
+          "metadata_filter": null,
+          "hit_rank": 2,
+          "answer_correct": true,
+          "points": 1,
+          "answer": "Người mua cũng phải quay video hoặc chụp ảnh sản phẩm khi nhận và trong lúc đóng gói hàng hoàn trả để làm bằng chứng đối chiếu hoặc khiếu nại. Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Người bán chịu chi phí vận chuyển chiều hoàn trả đối với yêu cầu được Shopee chấp thuận mà không do lỗi của người mua hay đơn vị vận chuyển, đơn giao không thành công và một số trường hợp ngoại lệ do Shopee quyết định. Nếu không đồng ý với quyết định hoàn tiền, chưa nhận được hàng hoàn trả, hoặc hàng hoàn trả không đủ điều kiện, hư hỏng hay mất mát, người bán cần phản hồi trong vòng 02 ngày lịch kể từ khi nhận thông báo của Shopee, trừ khi Shopee quy định thời hạn khác. # Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả Kiện trả cần có toàn bộ phụ kiện đi kèm, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu có; sản phẩm phải còn nguyên vẹn như khi nhận. Hết thời gian này mà không có phản hồi, Shopee có thể hiểu rằng người bán đồng ý với quyết định xử lý. ## Phản hồi của người bán",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 2,
+              "score": 0.722922,
+              "preview": "Hết thời gian này mà không có phản hồi, Shopee có thể hiểu rằng người bán đồng ý với quyết định xử lý. ## Trách nhiệm chi phí Người bán chịu chi phí vận chuyển chiều hoàn trả đối v"
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 0,
+              "score": 0.713104,
+              "preview": "# Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 1,
+              "score": 0.713017,
+              "preview": "Người mua cũng phải quay video hoặc chụp ảnh sản phẩm khi nhận và trong lúc đóng gói hàng hoàn trả để làm bằng chứng đối chiếu hoặc khiếu nại. ## Phản hồi của người bán Nếu không đ"
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "query": "Phí vận chuyển ban đầu được xử lý thế nào khi trả toàn bộ sản phẩm so với chỉ trả một số sản phẩm trong đơn Shopee?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Nếu người mua yêu cầu trả toàn bộ sản phẩm trong đơn và được Shopee hoặc người bán đồng ý hoàn đầy đủ giá trị đã thanh toán, phí vận chuyển ban đầu được hoàn lại. Nếu chỉ yêu cầu trả một số sản phẩm trong đơn, phí vận chuyển ban đầu không được hoàn lại. Người mua có thể chọn đơn vị vận chuyển đến lấy hàng hoặc trả hàng tại bưu cục; hai hình thức này được miễn phí trả hàng theo hướng dẫn trên ứng dụng. Nếu tự sắp xếp, người mua phải thanh toán trước phí gửi, lưu hóa đơn và cung cấp đầy đủ mã vận đơn, số điện thoại cùng địa chỉ người nhận; kiện hàng không được gửi thu hộ. Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn bộ phụ kiện đi kèm, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu có; sản phẩm phải còn nguyên vẹn như khi nhận. ## Phí vận chuyển ban đầu ## Yêu cầu đối với sản phẩm hoàn trả # Phương thức gửi hàng hoàn trả và phí hoàn trả Shopee # Chính sách trả hàng và hoàn tiền Shopee ## Hình thức gửi trả",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-return-shipping-fees",
+              "chunk_index": 1,
+              "score": 0.786522,
+              "preview": "## Phí vận chuyển ban đầu Nếu người mua yêu cầu trả toàn bộ sản phẩm trong đơn và được Shopee hoặc người bán đồng ý hoàn đầy đủ giá trị đã thanh toán, phí vận chuyển ban đầu được h"
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 0,
+              "score": 0.683293,
+              "preview": "# Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-return-shipping-fees",
+              "chunk_index": 0,
+              "score": 0.616575,
+              "preview": "# Phương thức gửi hàng hoàn trả và phí hoàn trả Shopee ## Hình thức gửi trả Người mua có thể chọn đơn vị vận chuyển đến lấy hàng hoặc trả hàng tại bưu cục; hai hình thức này được m"
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "query": "TikTok Shop phân biệt sản phẩm bị cấm và sản phẩm không được hỗ trợ như thế nào?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "# Sản phẩm bị cấm và không được hỗ trợ trên TikTok Shop Sản phẩm không được hỗ trợ là sản phẩm TikTok Shop không cho phép bán trên nền tảng, ngay cả khi người bán có thể có đủ điều kiện hoặc chứng nhận để bán hợp pháp tại Việt Nam. TikTok Shop có quyền đánh giá tính phù hợp của bài niêm yết và có thể gỡ sản phẩm bị cấm, có khả năng bất hợp pháp hoặc không phù hợp. TikTok Shop cũng không cho phép nội dung chứa hoặc khuyến khích hoạt động bất hợp pháp, xâm phạm quyền sở hữu trí tuệ hoặc quyền cá nhân, và các hoạt động cờ bạc không phù hợp chính sách. ## Phân biệt hai nhóm sản phẩm Sản phẩm bị cấm là sản phẩm bị pháp luật Việt Nam cấm bán. Sản phẩm bị hạn chế chỉ được quảng bá khi người bán đã có phê duyệt bổ sung theo yêu cầu. Nếu cho rằng biện pháp thực thi được áp dụng nhầm, người bán có thể khiếu nại qua Seller Center theo hướng dẫn của nền tảng.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "tiktok-prohibited-products",
+              "chunk_index": 0,
+              "score": 0.845271,
+              "preview": "# Sản phẩm bị cấm và không được hỗ trợ trên TikTok Shop ## Phân biệt hai nhóm sản phẩm Sản phẩm bị cấm là sản phẩm bị pháp luật Việt Nam cấm bán. Sản phẩm không được hỗ trợ là sản "
+            },
+            {
+              "rank": 2,
+              "doc_id": "tiktok-content-policy",
+              "chunk_index": 2,
+              "score": 0.774319,
+              "preview": "Sản phẩm bị hạn chế chỉ được quảng bá khi người bán đã có phê duyệt bổ sung theo yêu cầu. TikTok Shop cũng không cho phép nội dung chứa hoặc khuyến khích hoạt động bất hợp pháp, xâ"
+            },
+            {
+              "rank": 3,
+              "doc_id": "tiktok-prohibited-products",
+              "chunk_index": 2,
+              "score": 0.75157,
+              "preview": "TikTok Shop có quyền đánh giá tính phù hợp của bài niêm yết và có thể gỡ sản phẩm bị cấm, có khả năng bất hợp pháp hoặc không phù hợp. Nếu cho rằng biện pháp thực thi được áp dụng "
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "query": "Trong tài liệu dành cho người bán, nội dung mô tả sản phẩm do AI tạo phải đáp ứng yêu cầu gì?",
+          "metadata_filter": {
+            "customer_role": "seller"
+          },
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Nội dung mô tả sản phẩm do AI tạo phải phản ánh chính xác sản phẩm thực tế được bán và trùng khớp với bài niêm yết về các thuộc tính như hình thức, tính năng, màu sắc và kích thước. Người tạo nội dung cần mô tả trung thực tính năng, chất liệu và chức năng, đồng thời kiểm tra để mọi thuộc tính hiển thị khớp hoàn toàn với bài niêm yết trước khi đăng. Ví dụ vi phạm gồm video hiển thị gói ba áo nhưng bài bán chỉ có một áo; video có áo hoodie khóa kéo nhưng sản phẩm niêm yết không có khóa; nguồn gốc, chất liệu hoặc kích thước trong nội dung khác bài bán. Nội dung tạo bởi AI chỉ được dùng khi tuân thủ Tiêu chuẩn Cộng đồng, chính sách nội dung và yêu cầu gắn nhãn AIGC áp dụng. > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved_at`; phải kiểm tra nguồn gốc trước khi xuất bản nội dung thương mại. > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved_at`; phải đối chiếu chính sách gốc khi chuẩn bị nội dung.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "tiktok-inconsistent-promotion",
+              "chunk_index": 1,
+              "score": 0.770683,
+              "preview": "Nội dung mô tả sản phẩm do AI tạo phải phản ánh chính xác sản phẩm thực tế được bán và trùng khớp với bài niêm yết về các thuộc tính như hình thức, tính năng, màu sắc và kích thước"
+            },
+            {
+              "rank": 2,
+              "doc_id": "tiktok-content-policy",
+              "chunk_index": 3,
+              "score": 0.598264,
+              "preview": "Nội dung tạo bởi AI chỉ được dùng khi tuân thủ Tiêu chuẩn Cộng đồng, chính sách nội dung và yêu cầu gắn nhãn AIGC áp dụng. > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved"
+            },
+            {
+              "rank": 3,
+              "doc_id": "tiktok-inconsistent-promotion",
+              "chunk_index": 2,
+              "score": 0.486751,
+              "preview": "Người tạo nội dung cần mô tả trung thực tính năng, chất liệu và chức năng, đồng thời kiểm tra để mọi thuộc tính hiển thị khớp hoàn toàn với bài niêm yết trước khi đăng. > Bản tóm l"
+            }
+          ]
+        }
+      ],
+      "filter_comparison_q5": {
+        "unfiltered_doc_ids": [
+          "tiktok-inconsistent-promotion",
+          "tiktok-content-policy",
+          "shopee-return-eligibility"
+        ],
+        "filtered_doc_ids": [
+          "tiktok-inconsistent-promotion",
+          "tiktok-content-policy",
+          "tiktok-inconsistent-promotion"
+        ]
+      }
+    },
+    {
+      "member": "Nguyễn Mai Hoàng Anh",
+      "student_id": "2A202601118",
+      "strategy": "heading_recursive_700",
+      "chunk_count": 17,
+      "avg_chunk_length": 434.59,
+      "hit_at_1": 4,
+      "hit_at_3": 5,
+      "mrr": 0.9,
+      "score": 9,
+      "queries": [
+        {
+          "id": "q1",
+          "query": "Thời hạn yêu cầu trả hàng Shopee đối với đơn thông thường và thực phẩm tươi sống hoặc đông lạnh là bao lâu?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Đơn thực phẩm tươi sống và đông lạnh phải được gửi yêu cầu trong vòng 24 giờ từ khi đơn được cập nhật giao thành công, trừ lý do chưa nhận được hàng. Nếu không đồng ý với quyết định hoàn tiền, chưa nhận được hàng hoàn trả, hoặc hàng hoàn trả không đủ điều kiện, hư hỏng hay mất mát, người bán cần phản hồi trong vòng 02 ngày lịch kể từ khi nhận thông báo của Shopee, trừ khi Shopee quy định thời hạn khác. # Điều kiện và thời hạn yêu cầu trả hàng Shopee Với đơn không thuộc Shopee Mall, khoản hỗ trợ được hoàn bằng Shopee Xu khi yêu cầu được chấp nhận và đáp ứng điều kiện: 25.000 Xu nếu địa chỉ cùng tỉnh hoặc thành phố với người bán, và 40.000 Xu nếu khác tỉnh hoặc thành phố. Đơn do người bán tự vận chuyển có thời hạn 15 ngày từ lúc người mua bấm “Đã nhận được hàng”, hoặc 20 ngày từ lúc đơn được cập nhật “Lấy hàng thành công” nếu người mua không bấm xác nhận. # Phương thức gửi hàng hoàn trả và phí hoàn trả Shopee Với đơn Shopee Mall, Shopee hoàn lại phí tự sắp xếp sau khi yêu cầu được chấp nhận. ## Thời hạn gửi yêu cầu Các đơn hàng khác có thời hạn 15 ngày từ lúc được cập nhật giao hàng thành công. # Chính sách trả hàng và hoàn tiền Shopee Hết thời gian này mà không có phản hồi, Shopee có thể hiểu rằng người bán đồng ý với quyết định xử lý. > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved_at`; mức hỗ trợ có thể thay đổi và phải đối chiếu nguồn gốc. Thời gian hỗ trợ nêu trên trang là 3–5 ngày làm việc, không tính ngày nghỉ.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-return-eligibility",
+              "chunk_index": 1,
+              "score": 0.837489,
+              "preview": "# Điều kiện và thời hạn yêu cầu trả hàng Shopee ## Thời hạn gửi yêu cầu Đơn thực phẩm tươi sống và đông lạnh phải được gửi yêu cầu trong vòng 24 giờ từ khi đơn được cập nhật giao t"
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-return-shipping-fees",
+              "chunk_index": 2,
+              "score": 0.620606,
+              "preview": "# Phương thức gửi hàng hoàn trả và phí hoàn trả Shopee ## Hỗ trợ phí tự sắp xếp Với đơn Shopee Mall, Shopee hoàn lại phí tự sắp xếp sau khi yêu cầu được chấp nhận. Với đơn không th"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 1,
+              "score": 0.591116,
+              "preview": "# Chính sách trả hàng và hoàn tiền Shopee ## Phản hồi của người bán Nếu không đồng ý với quyết định hoàn tiền, chưa nhận được hàng hoàn trả, hoặc hàng hoàn trả không đủ điều kiện, "
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "query": "Người mua phải đóng gói và cung cấp bằng chứng gì khi hoàn trả sản phẩm Shopee?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Người mua cũng phải quay video hoặc chụp ảnh sản phẩm khi nhận và trong lúc đóng gói hàng hoàn trả để làm bằng chứng đối chiếu hoặc khiếu nại. Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Người bán chịu chi phí vận chuyển chiều hoàn trả đối với yêu cầu được Shopee chấp thuận mà không do lỗi của người mua hay đơn vị vận chuyển, đơn giao không thành công và một số trường hợp ngoại lệ do Shopee quyết định. # Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả Kiện trả cần có toàn bộ phụ kiện đi kèm, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu có; sản phẩm phải còn nguyên vẹn như khi nhận. Sản phẩm thuộc danh sách hạn chế trả hàng sẽ được Shopee xem xét theo từng khiếu nại. Một số tình huống như hoàn tiền ngay không cần trả hàng hoặc người mua tự sắp xếp việc trả hàng được xử lý theo quy định riêng của chính sách. # Điều kiện và thời hạn yêu cầu trả hàng Shopee Các lý do gồm chưa nhận được hàng, thiếu hàng hoặc phụ kiện, người bán gửi sai hàng, hàng bể vỡ, rò rỉ, hàng lỗi không hoạt động, khác rõ ràng với mô tả, có dấu hiệu đã qua sử dụng hoặc có dấu hiệu giả nhái. > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved_at`; khi tạo yêu cầu thực tế phải đối chiếu trang trợ giúp gốc. > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved_at`; khi áp dụng thực tế phải đối chiếu trang chính sách gốc.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 0,
+              "score": 0.761435,
+              "preview": "# Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn"
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-return-eligibility",
+              "chunk_index": 2,
+              "score": 0.69566,
+              "preview": "# Điều kiện và thời hạn yêu cầu trả hàng Shopee ## Một số lý do được xem xét Các lý do gồm chưa nhận được hàng, thiếu hàng hoặc phụ kiện, người bán gửi sai hàng, hàng bể vỡ, rò rỉ,"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 2,
+              "score": 0.692183,
+              "preview": "# Chính sách trả hàng và hoàn tiền Shopee ## Trách nhiệm chi phí Người bán chịu chi phí vận chuyển chiều hoàn trả đối với yêu cầu được Shopee chấp thuận mà không do lỗi của người m"
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "query": "Phí vận chuyển ban đầu được xử lý thế nào khi trả toàn bộ sản phẩm so với chỉ trả một số sản phẩm trong đơn Shopee?",
+          "metadata_filter": null,
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Nếu người mua yêu cầu trả toàn bộ sản phẩm trong đơn và được Shopee hoặc người bán đồng ý hoàn đầy đủ giá trị đã thanh toán, phí vận chuyển ban đầu được hoàn lại. Nếu chỉ yêu cầu trả một số sản phẩm trong đơn, phí vận chuyển ban đầu không được hoàn lại. Người bán chịu chi phí vận chuyển chiều hoàn trả đối với yêu cầu được Shopee chấp thuận mà không do lỗi của người mua hay đơn vị vận chuyển, đơn giao không thành công và một số trường hợp ngoại lệ do Shopee quyết định. Một số tình huống như hoàn tiền ngay không cần trả hàng hoặc người mua tự sắp xếp việc trả hàng được xử lý theo quy định riêng của chính sách. Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn bộ phụ kiện đi kèm, hóa đơn thuế giá trị gia tăng, tem hoặc phiếu bảo hành nếu có; sản phẩm phải còn nguyên vẹn như khi nhận. ## Phí vận chuyển ban đầu ## Yêu cầu đối với sản phẩm hoàn trả # Phương thức gửi hàng hoàn trả và phí hoàn trả Shopee Người mua cũng phải quay video hoặc chụp ảnh sản phẩm khi nhận và trong lúc đóng gói hàng hoàn trả để làm bằng chứng đối chiếu hoặc khiếu nại. # Chính sách trả hàng và hoàn tiền Shopee ## Trách nhiệm chi phí > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved_at`; khi áp dụng thực tế phải đối chiếu trang chính sách gốc.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "shopee-return-shipping-fees",
+              "chunk_index": 1,
+              "score": 0.783166,
+              "preview": "# Phương thức gửi hàng hoàn trả và phí hoàn trả Shopee ## Phí vận chuyển ban đầu Nếu người mua yêu cầu trả toàn bộ sản phẩm trong đơn và được Shopee hoặc người bán đồng ý hoàn đầy "
+            },
+            {
+              "rank": 2,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 2,
+              "score": 0.682797,
+              "preview": "# Chính sách trả hàng và hoàn tiền Shopee ## Trách nhiệm chi phí Người bán chịu chi phí vận chuyển chiều hoàn trả đối với yêu cầu được Shopee chấp thuận mà không do lỗi của người m"
+            },
+            {
+              "rank": 3,
+              "doc_id": "shopee-returns-policy",
+              "chunk_index": 0,
+              "score": 0.666904,
+              "preview": "# Chính sách trả hàng và hoàn tiền Shopee ## Yêu cầu đối với sản phẩm hoàn trả Người mua phải đóng gói sản phẩm hoàn trả theo chính sách vận chuyển của Shopee. Kiện trả cần có toàn"
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "query": "TikTok Shop phân biệt sản phẩm bị cấm và sản phẩm không được hỗ trợ như thế nào?",
+          "metadata_filter": null,
+          "hit_rank": 2,
+          "answer_correct": true,
+          "points": 1,
+          "answer": "# Sản phẩm bị cấm và không được hỗ trợ trên TikTok Shop TikTok Shop có quyền đánh giá tính phù hợp của bài niêm yết và có thể gỡ sản phẩm bị cấm, có khả năng bất hợp pháp hoặc không phù hợp. Sản phẩm không được hỗ trợ là sản phẩm TikTok Shop không cho phép bán trên nền tảng, ngay cả khi người bán có thể có đủ điều kiện hoặc chứng nhận để bán hợp pháp tại Việt Nam. Nội dung giới thiệu sản phẩm bị cấm hoặc không được hỗ trợ không được phép đăng. Người bán không được niêm yết các sản phẩm bất hợp pháp, không đáp ứng quy định, chứng nhận, tiêu chuẩn kỹ thuật hoặc bị cơ quan có thẩm quyền xác định là không an toàn. ## Sản phẩm và nội dung không được quảng bá TikTok Shop cũng không cho phép nội dung chứa hoặc khuyến khích hoạt động bất hợp pháp, xâm phạm quyền sở hữu trí tuệ hoặc quyền cá nhân, và các hoạt động cờ bạc không phù hợp chính sách. ## Phân biệt hai nhóm sản phẩm Sản phẩm bị cấm là sản phẩm bị pháp luật Việt Nam cấm bán. Sản phẩm xuất hiện trong nội dung phải tuân thủ pháp luật địa phương, quy định áp dụng và Tiêu chuẩn Cộng đồng TikTok. Sản phẩm bị hạn chế chỉ được quảng bá khi người bán đã có phê duyệt bổ sung theo yêu cầu. Nhóm này còn bao gồm hàng không được nhập khẩu hợp pháp, hàng giả, hàng gian lận hoặc hàng xâm phạm quyền sở hữu trí tuệ. Nếu cho rằng biện pháp thực thi được áp dụng nhầm, người bán có thể khiếu nại qua Seller Center theo hướng dẫn của nền tảng. # Chính sách nội dung TikTok Shop Nội dung tạo bởi AI chỉ được dùng khi tuân thủ Tiêu chuẩn Cộng đồng, chính sách nội dung và yêu cầu gắn nhãn AIGC áp dụng.",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "tiktok-prohibited-products",
+              "chunk_index": 1,
+              "score": 0.851962,
+              "preview": "# Sản phẩm bị cấm và không được hỗ trợ trên TikTok Shop ## Trách nhiệm của người bán Người bán không được niêm yết các sản phẩm bất hợp pháp, không đáp ứng quy định, chứng nhận, ti"
+            },
+            {
+              "rank": 2,
+              "doc_id": "tiktok-prohibited-products",
+              "chunk_index": 0,
+              "score": 0.845271,
+              "preview": "# Sản phẩm bị cấm và không được hỗ trợ trên TikTok Shop ## Phân biệt hai nhóm sản phẩm Sản phẩm bị cấm là sản phẩm bị pháp luật Việt Nam cấm bán. Sản phẩm không được hỗ trợ là sản "
+            },
+            {
+              "rank": 3,
+              "doc_id": "tiktok-content-policy",
+              "chunk_index": 1,
+              "score": 0.820823,
+              "preview": "# Chính sách nội dung TikTok Shop ## Sản phẩm và nội dung không được quảng bá Sản phẩm xuất hiện trong nội dung phải tuân thủ pháp luật địa phương, quy định áp dụng và Tiêu chuẩn C"
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "query": "Trong tài liệu dành cho người bán, nội dung mô tả sản phẩm do AI tạo phải đáp ứng yêu cầu gì?",
+          "metadata_filter": {
+            "customer_role": "seller"
+          },
+          "hit_rank": 1,
+          "answer_correct": true,
+          "points": 2,
+          "answer": "Nội dung mô tả sản phẩm do AI tạo phải phản ánh chính xác sản phẩm thực tế được bán và trùng khớp với bài niêm yết về các thuộc tính như hình thức, tính năng, màu sắc và kích thước. Người tạo nội dung cần mô tả trung thực tính năng, chất liệu và chức năng, đồng thời kiểm tra để mọi thuộc tính hiển thị khớp hoàn toàn với bài niêm yết trước khi đăng. Ví dụ vi phạm gồm video hiển thị gói ba áo nhưng bài bán chỉ có một áo; video có áo hoodie khóa kéo nhưng sản phẩm niêm yết không có khóa; nguồn gốc, chất liệu hoặc kích thước trong nội dung khác bài bán. > Bản tóm lược phục vụ benchmark tại thời điểm `retrieved_at`; phải đối chiếu chính sách gốc khi chuẩn bị nội dung. Nội dung quảng bá sản phẩm trên TikTok Shop phải chính xác, hữu ích và có thể kiểm chứng. Nguyên tắc áp dụng cho mọi loại nội dung do người dùng tạo trên nền tảng nhằm duy trì niềm tin và chất lượng trải nghiệm mua sắm. Quảng bá sản phẩm không nhất quán xảy ra khi sản phẩm được hiển thị hoặc quảng bá trong video ngắn không trùng khớp với sản phẩm được đăng bán trên TikTok Shop. # Tránh quảng bá sản phẩm không nhất quán trên TikTok Shop Sự khác biệt có thể gây hiểu lầm cho người mua và dẫn đến vi phạm chính sách. # Chính sách nội dung TikTok Shop",
+          "top_3": [
+            {
+              "rank": 1,
+              "doc_id": "tiktok-inconsistent-promotion",
+              "chunk_index": 0,
+              "score": 0.556651,
+              "preview": "# Tránh quảng bá sản phẩm không nhất quán trên TikTok Shop ## Khái niệm Quảng bá sản phẩm không nhất quán xảy ra khi sản phẩm được hiển thị hoặc quảng bá trong video ngắn không trù"
+            },
+            {
+              "rank": 2,
+              "doc_id": "tiktok-inconsistent-promotion",
+              "chunk_index": 1,
+              "score": 0.490726,
+              "preview": "# Tránh quảng bá sản phẩm không nhất quán trên TikTok Shop ## Ví dụ và cách phòng tránh Ví dụ vi phạm gồm video hiển thị gói ba áo nhưng bài bán chỉ có một áo; video có áo hoodie k"
+            },
+            {
+              "rank": 3,
+              "doc_id": "tiktok-content-policy",
+              "chunk_index": 0,
+              "score": 0.430516,
+              "preview": "# Chính sách nội dung TikTok Shop ## Nguyên tắc chất lượng Nội dung quảng bá sản phẩm trên TikTok Shop phải chính xác, hữu ích và có thể kiểm chứng. Nguyên tắc áp dụng cho mọi loại"
+            }
+          ]
+        }
+      ],
+      "filter_comparison_q5": {
+        "unfiltered_doc_ids": [
+          "tiktok-inconsistent-promotion",
+          "tiktok-inconsistent-promotion",
+          "shopee-returns-policy"
+        ],
+        "filtered_doc_ids": [
+          "tiktok-inconsistent-promotion",
+          "tiktok-inconsistent-promotion",
+          "tiktok-content-policy"
+        ]
+      }
+    }
+  ]
+}
