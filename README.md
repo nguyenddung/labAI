@@ -5,6 +5,7 @@ Các bài lab AI (mã học viên 2A202601096 – Nguyễn Đức Dũng), gộp 
 | Thư mục | Repo gốc |
 |---|---|
 | [`Day01`](Day01/) | `Day01_2A202601096_NguyenDucDung` |
+| [`Day01-LLM-API-Exploration`](Day01-LLM-API-Exploration/) | `Day01-LLM-API-Exploration` |
 | [`Day02`](Day02/) | `Day02_2A202601096_NguyenDucDung` |
 | [`Day03`](Day03/) | `Day-3-Lab-Chatbot-vs-react-agent-E402` |
 | [`Day07`](Day07/) | `DAY07_2A202601118_NguyenMaiHoangAnh` |
@@ -12,6 +13,7 @@ Các bài lab AI (mã học viên 2A202601096 – Nguyễn Đức Dũng), gộp 
 | [`Day09`](Day09/) | `K4-Day9-Multi-Agent-A2A` |
 | [`Day09-inclass`](Day09-inclass/) | `day09-inclass-activity` |
 | [`Day10`](Day10/) | `K4_Day10_2A202601096_NguyenDucDung` |
+| [`Day10-Data-Pipeline`](Day10-Data-Pipeline/) | `K4_Day10_Data-Pipeline-Data-Observability` |
 | [`Day11`](Day11/) | `K4-Day11-2A202601096-NguyenDucDung` |
 | [`Day12`](Day12/) | `K4-DAY12-2A202601096-NguyenDucDung` |
 | [`Day13`](Day13/) | `K4-DAY13-2A202601096-NguyenDucDung` |
@@ -28,6 +30,7 @@ Các bài lab AI (mã học viên 2A202601096 – Nguyễn Đức Dũng), gộp 
 | [`Day24`](Day24/) | `Track2-Day24-NguyenDucDung-2A202601096` |
 | [`Day25`](Day25/) | `Track2-Day25-NguyenDucDung-2A202601096` |
 | [`Day26`](Day26/) | `TRACK2-DAY26-2A202601096-NguyenDucDung` |
+| [`Day26-MCP-Tools`](Day26-MCP-Tools/) | `Day26-MCP-Tools-Integration` |
 | [`Day27`](Day27/) | `TRACK2-DAY27-2A202601096-NguyenDucDung` |
 | [`Day28`](Day28/) | `TRACK2-DAY28-2A202601096-NguyenDucDung` |
 
