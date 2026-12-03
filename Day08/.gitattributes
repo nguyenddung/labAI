@@ -1,0 +1,5 @@
+# Generated/binary assets should never be treated as text diffs.
+*.pdf binary
+*.docx binary
+*.bin binary
+*.sqlite3 binary

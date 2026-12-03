@@ -1,0 +1,4 @@
+# Optional: chỉ dùng cho Yêu cầu 2 (RAG Evaluation), không cần cho RAG Chatbot.
+ragas==0.1.21
+datasets>=2.14.0
+langchain-openai>=0.1.0

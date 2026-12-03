@@ -1,0 +1,18 @@
+{
+  "doc_id": "shopee-change-payment-method",
+  "url": "https://help.shopee.vn/portal/4/article/79128-Huong-Dan-Doi-Phuong-Thuc-Thanh-Toan-Cho-Don-Hang-Tra-Truoc",
+  "title": "Đổi phương thức thanh toán cho đơn hàng trả trước",
+  "topic": "payments",
+  "customer_role": "buyer",
+  "aliases": "đổi thanh toán, change payment, chờ xác nhận, đơn trả trước",
+  "content_markdown": "# Đổi phương thức thanh toán cho đơn hàng trả trước\n\nVới đơn đủ điều kiện, người mua vào **Tôi > Chờ xác nhận**, chọn đơn hàng cần xử lý, bấm **Đổi phương thức thanh toán**, chọn phương thức mới rồi hoàn tất các bước thanh toán tiếp theo. Vì vậy không phải mọi trường hợp đều cần hủy đơn và đặt lại.\n\nTính năng này áp dụng cho đơn trả trước chưa thanh toán đủ và không thuộc nhóm Nạp thẻ & Dịch vụ. Các phương thức có thể đổi gồm thẻ tín dụng/ghi nợ, thẻ NAPAS, Ví ShopeePay, chuyển khoản ngân hàng, Apple Pay hoặc Google Pay tùy điều kiện hiển thị.\n\nNếu đơn đang hưởng ưu đãi riêng của phương thức cũ, người mua có thể không đổi được. Ưu đãi của phương thức mới cũng không tự động áp dụng sau khi thay đổi. Hãy dựa vào nút và thông báo thực tế trên trang đơn hàng.",
+  "platform": "shopee_vietnam",
+  "language": "vi",
+  "verified_at": "2026-08-04",
+  "date_crawled": "2026-08-04T08:18:04.173557+00:00",
+  "source_domain": "help.shopee.vn",
+  "license_or_permission": "public_help_center_snapshot",
+  "collection_mode": "verified_snapshot",
+  "word_count": 161,
+  "content_sha256": "7cd617de748a690378bf180e8ec958e03bd3f798b78863b1eeb75ed1e1f3f31d"
+}
