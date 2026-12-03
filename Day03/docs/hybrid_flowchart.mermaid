@@ -1,0 +1,12 @@
+flowchart TD
+    A[Người dùng đặt câu hỏi] --> B{Cần dữ liệu mới hoặc nhiều bước?}
+    B -- Không --> C[LLM Chatbot Baseline]
+    C --> D[Trả lời từ kiến thức sẵn có]
+    B -- Có --> E[ReAct Agent]
+    E --> F[Thought: chọn bước tiếp theo]
+    F --> G[Action: gọi tool trong allow-list]
+    G --> H[Observation: kết quả hoặc lỗi tool]
+    H --> I{Đủ dữ liệu?}
+    I -- Chưa và dưới 3 bước --> F
+    I -- Có --> J[Final Answer]
+    I -- Không / lỗi định dạng / quá 3 bước --> K[Guardrail: dừng an toàn và thông báo]
