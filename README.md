@@ -6,6 +6,11 @@ Các bài lab AI (mã học viên 2A202601096 – Nguyễn Đức Dũng), gộp 
 |---|---|
 | [`Day01`](Day01/) | `Day01_2A202601096_NguyenDucDung` |
 | [`Day02`](Day02/) | `Day02_2A202601096_NguyenDucDung` |
+| [`Day03`](Day03/) | `Day-3-Lab-Chatbot-vs-react-agent-E402` |
+| [`Day07`](Day07/) | `DAY07_2A202601118_NguyenMaiHoangAnh` |
+| [`Day08`](Day08/) | `DAY08_2A202601118_NguyenMaiHoangAnh` |
+| [`Day09`](Day09/) | `K4-Day9-Multi-Agent-A2A` |
+| [`Day09-inclass`](Day09-inclass/) | `day09-inclass-activity` |
 | [`Day10`](Day10/) | `K4_Day10_2A202601096_NguyenDucDung` |
 | [`Day11`](Day11/) | `K4-Day11-2A202601096-NguyenDucDung` |
 | [`Day12`](Day12/) | `K4-DAY12-2A202601096-NguyenDucDung` |
