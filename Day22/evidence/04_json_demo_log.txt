@@ -1,0 +1,45 @@
+=======================================================
+  Bước 4: Guardrails AI Validators
+=======================================================
+
+=======================================================
+  Demo: JSON Formatting & Repair
+=======================================================
+
+[Valid JSON] ✅ PASS
+  Input:  {"name": "Alice", "age": 30}
+  Output: {"name": "Alice", "age": 30}
+  🔧 JSON đã được sửa thành công
+
+[Markdown fences] 🔧 FIX
+  Input:  ```json
+{"name": "Bob"}
+```
+  Output: {
+  "name": "Bob"
+}
+  🔧 JSON đã được sửa thành công
+
+[Single quotes] 🔧 FIX
+  Input:  {'name': 'Charlie', 'active': true}
+  Output: {
+  "name": "Charlie",
+  "active": true
+}
+  🔧 JSON đã được sửa thành công
+
+[Trailing comma] 🔧 FIX
+  Input:  {"items": ["a", "b",], "total": 2,}
+  Output: {
+  "items": [
+    "a",
+    "b"
+  ],
+  "total": 2
+}
+
+[Truly invalid] 🔧 FIX
+  Input:  This is not JSON at all: ??? {]
+  Output: {"error": "Không thể phân tích JSON", "input_length": 31}
+
+✅ Bước 4 hoàn thành!

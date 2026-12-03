@@ -1,0 +1,32 @@
+# ── LangChain core (Guardrails 0.11.x yêu cầu langchain-core 1.x) ──
+langchain>=1.0.0,<2.0.0
+langchain-core>=1.0.0,<2.0.0
+# RAGAS 0.4.3 still imports the VertexAI compatibility module removed in 0.4.x.
+langchain-community==0.3.31
+langchain-text-splitters>=1.0.0,<2.0.0
+
+# ── LLM Providers (cài tất cả để hỗ trợ đa provider) ─────────────
+langchain-openai>=1.0.0,<2.0.0          # OpenAI + OpenRouter
+langchain-anthropic>=1.0.0,<2.0.0       # Anthropic Claude
+langchain-google-genai>=3.0.0,<5.0.0    # Google Gemini
+langchain-ollama>=1.0.0,<2.0.0          # Ollama (local)
+
+# ── LangSmith ─────────────────────────────────────────────────────
+langsmith>=0.11.0,<0.12.0
+
+# ── Vector store ──────────────────────────────────────────────────
+faiss-cpu>=1.12.0,<2.0.0
+
+# ── RAG Evaluation ────────────────────────────────────────────────
+ragas==0.4.3
+datasets>=5.0.1,<6.0.0           # tránh advisory ở nhánh datasets 4.x
+numpy>=1.26.0,<3.0.0
+
+# ── Guardrails AI ─────────────────────────────────────────────────
+guardrails-ai==0.11.0            # bản ổn định hiện tại; tương thích langchain-core 1.x
+click>=8.3.3,<9.0.0              # ép bản đã vá advisory của Click
+
+# ── Utilities ─────────────────────────────────────────────────────
+python-dotenv>=1.0.0,<2.0.0
+openai>=2.0.0,<3.0.0             # OpenAI SDK (used by LangChain/Guardrails)
+tiktoken>=0.13.0,<1.0.0          # token counting; Guardrails 0.11 minimum

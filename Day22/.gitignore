@@ -1,0 +1,33 @@
+# API keys — KHÔNG BAO GIỜ commit file này
+.env
+.env.*
+*.env
+secrets.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Báo cáo data/ragas_report.json là deliverable bắt buộc nên phải được commit.
